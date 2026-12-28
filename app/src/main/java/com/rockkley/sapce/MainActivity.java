@@ -31,7 +31,7 @@ public final class MainActivity extends Activity {
         gameView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         gameView.setBackgroundColor(0xFF050814);
         WebSettings settings = gameView.getSettings();
-        settings.setFavascriptEnabled(true);
+        settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(true);
