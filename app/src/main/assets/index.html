@@ -433,6 +433,17 @@
     line-height: 1.48;
   }
 
+  .hangar-extra { margin-top:12px; display:grid; gap:12px; }
+  .hangar-section { border:1px solid rgba(0,240,255,.2); border-radius:12px; padding:12px; background:rgba(3,9,22,.62); }
+  .hangar-section h3 { margin:0 0 9px; font-size:13px; letter-spacing:1px; color:#9eeeff; }
+  .tree-grid,.skin-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .tree-node,.skin-choice { min-width:0; border:1px solid rgba(0,240,255,.25); border-radius:9px; padding:9px; background:rgba(15,23,42,.8); color:var(--text); text-align:left; font:inherit; }
+  .tree-node strong,.skin-choice strong { display:block; font-size:11px; margin-bottom:4px; }
+  .tree-node small,.skin-choice small { display:block; color:#9ca3af; font-size:10px; line-height:1.35; }
+  .tree-node:disabled { opacity:.48; }
+  .tree-node.ready { border-color:#10b981; }
+  .skin-choice.selected { border-color:#fde047; box-shadow:0 0 0 1px rgba(253,224,71,.35); }
+  .hangar-note { color:#9ca3af; font-size:10px; margin:6px 0 0; }
   .upg-list {
     display: flex;
     flex-direction: column;
@@ -597,6 +608,7 @@
     <h1 style="font-size:22px;margin-bottom:8px;">🛠 АНГАР</h1>
     <div class="badge shards" style="margin-bottom:10px;">💎 ОСКОЛКИ ЯДРА: <span id="hangar-shards">0</span></div>
     <div class="upg-list" id="hangar-list"></div>
+    <div class="hangar-extra" id="hangar-extra"></div>
     <button id="btn-hangar-close" class="cta-sec" type="button">НАЗАД</button>
   </div>
 </div>
@@ -976,13 +988,15 @@
 
   // ===== SAFE META-PROGRESSION STORAGE =====
   const SAVE_KEY = 'neon_rift_chronicles_inf_v2';
-  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0 });
+  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0, tree: {}, abilityLevels: { teleport: 1, repulse: 1, freeze: 1, dash: 1 }, shipSkin: 0 });
   function loadSave() {
     try {
       const raw = window.localStorage ? window.localStorage.getItem(SAVE_KEY) : null;
       if (!raw) return defaultSave();
       const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === 'object') ? { ...defaultSave(), ...parsed } : defaultSave();
+      if (!parsed || typeof parsed !== 'object') return defaultSave();
+      const base = defaultSave();
+      return { ...base, ...parsed, tree: { ...base.tree, ...(parsed.tree || {}) }, abilityLevels: { ...base.abilityLevels, ...(parsed.abilityLevels || {}) } };
     } catch (e) { return defaultSave(); }
   }
   function persistSave() {
@@ -1027,6 +1041,71 @@
       });
       card.appendChild(btn);
       list.appendChild(card);
+    });
+    renderMetaSystems();
+  }
+
+  const TREE_NODES = [
+    {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Открывает продвинутые ветки развития.',cost:35,requires:[]},
+    {id:'arsenal2',icon:'⚔',title:'Арсенал II',desc:'+12% урон и +8% скорострельность.',cost:55,requires:['core']},
+    {id:'arsenal3',icon:'☄',title:'Арсенал III',desc:'Ещё +18% урон и +12% скорострельность.',cost:90,requires:['arsenal2']},
+    {id:'teleport2',icon:'🌀',title:'Разлом II',desc:'Откат −1,5 сек., неуязвимость дольше.',cost:55,requires:['core']},
+    {id:'teleport3',icon:'🌌',title:'Разлом III',desc:'Откат ещё −1,5 сек., шире выбор точки.',cost:85,requires:['teleport2']},
+    {id:'repulse2',icon:'💠',title:'Импульс II',desc:'Радиус и сила отбрасывания +20%.',cost:55,requires:['core']},
+    {id:'repulse3',icon:'⚛',title:'Импульс III',desc:'Радиус и сила отбрасывания +35%.',cost:85,requires:['repulse2']},
+    {id:'freeze2',icon:'❄',title:'Крио II',desc:'Заморозка дольше, радиус +15%.',cost:55,requires:['core']},
+    {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['freeze2']},
+    {id:'dash2',icon:'➤',title:'Рывок II',desc:'Откат рывка −0,25 сек., волна сильнее.',cost:55,requires:['core']},
+    {id:'dash3',icon:'⚡',title:'Рывок III',desc:'Откат ещё −0,25 сек., волна сильнее.',cost:85,requires:['dash2']}
+  ];
+  const SHIP_SKINS = [
+    {name:'Полярный',desc:'Холодное голубое свечение',filter:'none',cost:0},
+    {name:'Солнечный',desc:'Золотистый корпус',filter:'hue-rotate(145deg) saturate(1.45)',cost:25},
+    {name:'Плазменный',desc:'Фиолетово-розовый корпус',filter:'hue-rotate(245deg) saturate(1.65)',cost:45},
+    {name:'Изумрудный',desc:'Зелёный спектр',filter:'hue-rotate(75deg) saturate(1.5)',cost:65},
+    {name:'Призрачный',desc:'Серебристый корпус',filter:'grayscale(1) brightness(1.35)',cost:85}
+  ];
+  function renderMetaSystems() {
+    const host = document.getElementById('hangar-extra');
+    if (!host) return;
+    host.innerHTML = '';
+    const tree = document.createElement('section'); tree.className = 'hangar-section';
+    tree.innerHTML = '<h3>ДЕРЕВО ТЕХНОЛОГИЙ</h3><p class="hangar-note">Узлы открываются последовательно. Купленные технологии сохраняются между забегами.</p><div class="tree-grid" id="tech-tree-grid"></div>';
+    host.appendChild(tree);
+    const grid = tree.querySelector('#tech-tree-grid');
+    TREE_NODES.forEach(node => {
+      const bought = !!save.tree[node.id];
+      const ready = node.requires.every(id => !!save.tree[id]);
+      const btn = document.createElement('button'); btn.type='button';
+      btn.className = 'tree-node' + (ready && !bought ? ' ready' : '');
+      btn.disabled = bought || !ready || save.shards < node.cost;
+      btn.innerHTML = '<strong>'+node.icon+' '+node.title+'</strong><small>'+node.desc+'</small><small>'+(bought?'ИЗУЧЕНО':(!ready?'НУЖНО: '+node.requires.join(', '):'ОСКОЛКИ: '+node.cost))+'</small>';
+      btn.addEventListener('click',()=>{
+        if(bought||!ready||save.shards<node.cost)return;
+        save.shards-=node.cost;save.tree[node.id]=true;
+        if(node.id.startsWith('teleport'))save.abilityLevels.teleport=Math.max(save.abilityLevels.teleport,node.id==='teleport2'?2:3);
+        if(node.id.startsWith('repulse'))save.abilityLevels.repulse=Math.max(save.abilityLevels.repulse,node.id==='repulse2'?2:3);
+        if(node.id.startsWith('freeze'))save.abilityLevels.freeze=Math.max(save.abilityLevels.freeze,node.id==='freeze2'?2:3);
+        if(node.id.startsWith('dash'))save.abilityLevels.dash=Math.max(save.abilityLevels.dash,node.id==='dash2'?2:3);
+        persistSave();Sound.lvlUp();renderHangar();
+      });
+      grid.appendChild(btn);
+    });
+    const skins = document.createElement('section'); skins.className='hangar-section';
+    skins.innerHTML='<h3>ВНЕШНИЙ ВИД КОРАБЛЯ</h3><div class="skin-grid" id="ship-skin-grid"></div>';
+    host.appendChild(skins);
+    const skinGrid=skins.querySelector('#ship-skin-grid');
+    SHIP_SKINS.forEach((skin,index)=>{
+      const owned=index===0||!!(save.skins&&save.skins[index]);
+      const btn=document.createElement('button');btn.type='button';
+      btn.className='skin-choice'+(save.shipSkin===index?' selected':'');
+      btn.disabled=!owned&&save.shards<skin.cost;
+      btn.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'ВЫБРАН':'ВЫБРАТЬ'):'💎 '+skin.cost)+'</small>';
+      btn.addEventListener('click',()=>{
+        if(!owned){if(save.shards<skin.cost)return;save.shards-=skin.cost;save.skins=save.skins||{};save.skins[index]=true;}
+        save.shipSkin=index;persistSave();renderHangar();
+      });
+      skinGrid.appendChild(btn);
     });
   }
 
@@ -1144,15 +1223,15 @@
   }
 
   function resetGame() {
-    const maxHp = 100 + (save.hull || 0) * 20;
-    const dmgMult = 1 + (save.reactor || 0) * 0.15;
+    const maxHp = 100 + (save.hull || 0) * 20 + (save.tree.arsenal3 ? 8 : 0);
+    const dmgMult = (1 + (save.reactor || 0) * 0.15) * (save.tree.arsenal2 ? 1.12 : 1) * (save.tree.arsenal3 ? 1.18 : 1);
     const spdMult = 1 + (save.engine || 0) * 0.07;
     const magMult = 1 + (save.magnet || 0) * 0.25;
 
     player = {
       x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, bank: 0, thrust: 0,
       r: 13, hp: maxHp, maxHp, invuln: 0,
-      speed: 280 * spdMult, fireRate: 3.1, fireCd: 0, damage: 16 * dmgMult, multishot: 1,
+      speed: 280 * spdMult, fireRate: 3.1 * (save.tree.arsenal2 ? 1.08 : 1) * (save.tree.arsenal3 ? 1.12 : 1), fireCd: 0, damage: 16 * dmgMult, multishot: 1,
       magnet: 115 * magMult, orbs: 0,
       lightningLvl: 0, lightningCd: 1.4,
       missileLvl: 0, missileCd: 2.0,
@@ -1161,7 +1240,9 @@
       dashWaveLvl: 0,
       level: 1, xp: 0, xpNeed: 45,
       dashTimer: 0, dashCd: 0, dashCdMax: 2.0, dashDx: 0, dashDy: -1,
-      teleportCd: 0, repulseCd: 0, freezeCd: 0
+      teleportCd: 0, repulseCd: 0, freezeCd: 0,
+      abilityLevels: { ...save.abilityLevels }, shipSkin: save.shipSkin || 0,
+      dashCdMax: Math.max(1.25, 2.0 - Math.max(0, (save.abilityLevels.dash || 1)-1)*0.25)
     };
     camX = player.x; camY = player.y;
     enemies = []; enemyBullets = []; bullets = []; missiles = []; gems = []; powerups = [];
@@ -1391,10 +1472,11 @@
 
   function triggerTeleport() {
     if (state !== 'playing' || !player || player.teleportCd > 0) return;
+    const level=player.abilityLevels.teleport||1;
     const oldX=player.x, oldY=player.y; let target=null;
     for(let n=0;n<48;n++) {
       const x=100+Math.random()*(WORLD_W-200), y=100+Math.random()*(WORLD_H-200);
-      if(Math.hypot(x-oldX,y-oldY)<Math.min(WORLD_W,WORLD_H)*.24) continue;
+      if(Math.hypot(x-oldX,y-oldY)<Math.min(WORLD_W,WORLD_H)*(.24+level*.025)) continue;
       if(covers.some(c=>Math.hypot(x-c.x,y-c.y)<c.r+player.r+35)) continue;
       target={x,y}; break;
     }
@@ -1402,20 +1484,20 @@
     addRipple(oldX,oldY,'#a855f7',170); spawnBurst(oldX,oldY,'#a855f7',22,210);
     player.x=target.x; player.y=target.y; player.vx=0; player.vy=0;
     camX=target.x; camY=target.y; player.invuln=Math.max(player.invuln,.65);
-    player.teleportCd=SUPER_COOLDOWNS.teleport; addRipple(target.x,target.y,'#d8b4fe',210);
+    player.teleportCd=Math.max(7, SUPER_COOLDOWNS.teleport-(level-1)*1.5); player.invuln=Math.max(player.invuln,.45+(level-1)*.2); addRipple(target.x,target.y,'#d8b4fe',210);
     spawnBurst(target.x,target.y,'#d8b4fe',26,230); Sound.dash(); showRadio('РАЗЛОМ ПРОСТРАНСТВА: КООРДИНАТЫ СМЕНЕНЫ','#c084fc');
   }
   function triggerRepulse() {
     if(state!=='playing'||!player||player.repulseCd>0)return;
-    const radius=SUPER_RADII.repulse; addRipple(player.x,player.y,'#00f0ff',radius); spawnBurst(player.x,player.y,'#67e8f9',22,250);
-    for(const e of enemies){const dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy)||1;if(d<radius){const force=(1-d/radius)*720+260;e.knockX=(e.knockX||0)+(dx/d)*force;e.knockY=(e.knockY||0)+(dy/d)*force;e.stagger=Math.max(e.stagger||0,.48);}}
-    player.repulseCd=SUPER_COOLDOWNS.repulse; shakeMag=Math.max(shakeMag,8); Sound.dash(); showRadio('ИМПУЛЬС ОТТОРЖЕНИЯ: ВРАГИ ОТБРОШЕНЫ','#67e8f9');
+    const level=player.abilityLevels.repulse||1; const radius=SUPER_RADII.repulse*(1+(level-1)*.2); addRipple(player.x,player.y,'#00f0ff',radius); spawnBurst(player.x,player.y,'#67e8f9',22,250);
+    for(const e of enemies){const dx=e.x-player.x,dy=e.y-player.y,d=Math.hypot(dx,dy)||1;if(d<radius){const force=((1-d/radius)*720+260)*(1+(level-1)*.22);e.knockX=(e.knockX||0)+(dx/d)*force;e.knockY=(e.knockY||0)+(dy/d)*force;e.stagger=Math.max(e.stagger||0,.48);}}
+    player.repulseCd=Math.max(6, SUPER_COOLDOWNS.repulse-(level-1)*1.1); shakeMag=Math.max(shakeMag,8); Sound.dash(); showRadio('ИМПУЛЬС ОТТОРЖЕНИЯ: ВРАГИ ОТБРОШЕНЫ','#67e8f9');
   }
   function triggerFreeze() {
     if(state!=='playing'||!player||player.freezeCd>0)return;
-    const radius=SUPER_RADII.freeze; addRipple(player.x,player.y,'#93c5fd',radius); spawnBurst(player.x,player.y,'#bfdbfe',24,205);
-    let frozen=0; for(const e of enemies){if(Math.hypot(e.x-player.x,e.y-player.y)<radius){e.freezeTimer=Math.max(e.freezeTimer||0,3.2);frozen++;}}
-    player.freezeCd=SUPER_COOLDOWNS.freeze; Sound.powerup(); showRadio(`КРИОИМПУЛЬС: ЗАМОРОЖЕНО ЦЕЛЕЙ — ${frozen}`,'#93c5fd');
+    const level=player.abilityLevels.freeze||1; const radius=SUPER_RADII.freeze*(1+(level-1)*.15); addRipple(player.x,player.y,'#93c5fd',radius); spawnBurst(player.x,player.y,'#bfdbfe',24,205);
+    let frozen=0; for(const e of enemies){if(Math.hypot(e.x-player.x,e.y-player.y)<radius){e.freezeTimer=Math.max(e.freezeTimer||0,3.2+(level-1)*.85);frozen++;}}
+    player.freezeCd=Math.max(7, SUPER_COOLDOWNS.freeze-(level-1)*1.0); Sound.powerup(); showRadio(`КРИОИМПУЛЬС: ЗАМОРОЖЕНО ЦЕЛЕЙ — ${frozen}`,'#93c5fd');
   }
   const abilityBindings=[['teleport-btn','teleport',triggerTeleport],['repulse-btn','repulse',triggerRepulse],['freeze-btn','freeze',triggerFreeze]];
   for(const [id,key,fn] of abilityBindings){const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});el.addEventListener('click',fn);}
@@ -1437,26 +1519,26 @@
     const baseDist = Math.max(W, H) * 0.58 + 60;
     let x = player.x, y = player.y;
     for (let attempt = 0; attempt < 6; attempt++) {
-      const a = Math.random() * Math.PI * 2;
-      const d = baseDist + attempt * 24;
-      const cx = Math.max(40, Math.min(WORLD_W - 40, player.x + Math.cos(a) * d));
-      const cy = Math.max(40, Math.min(WORLD_H - 40, player.y + Math.sin(a) * d));
-      x = cx; y = cy;
-      if (Math.hypot(x - player.x, y - player.y) >= MIN_SPAWN_DIST) break;
+      const a = Math.random() * Math.PI * 2, d = baseDist + attempt * 24;
+      x = Math.max(40, Math.min(WORLD_W - 40, player.x + Math.cos(a) * d));
+      y = Math.max(40, Math.min(WORLD_H - 40, player.y + Math.sin(a) * d));
+      if (Math.hypot(x-player.x,y-player.y)>=MIN_SPAWN_DIST) break;
     }
-    const b = currentBiome();
-    const diff = 1 + (sectorNum - 1) * 0.28 + timeSec * 0.008;
-    let t = type;
-    if (!t) {
-      if (b.id === 1) t = Math.random() > 0.7 ? 'tank' : 'drone';
-      else if (b.id === 2) t = Math.random() > 0.65 ? 'bomber' : 'hunter';
-      else t = Math.random() > 0.5 ? 'elite' : 'hunter';
-    }
-    if (t === 'tank') enemies.push({ x, y, type: 'tank', r: 16, hp: Math.round(44 * diff), maxHp: Math.round(44 * diff), speed: 62, xp: 24, score: 30, color: '#00f0ff', dmg: 18, hitFlash: 0, angle: 0, spawnGrace: SPAWN_GRACE_SEC });
-    else if (t === 'bomber') enemies.push({ x, y, type: 'bomber', r: 16, hp: Math.round(38 * diff), maxHp: Math.round(38 * diff), speed: 68, xp: 26, score: 36, color: '#ff7722', dmg: 18, hitFlash: 0, angle: 0, spawnGrace: SPAWN_GRACE_SEC });
-    else if (t === 'elite') enemies.push({ x, y, type: 'elite', r: 17, hp: Math.round(62 * diff), maxHp: Math.round(62 * diff), speed: 74, xp: 32, score: 45, color: '#ff3377', dmg: 20, hitFlash: 0, angle: 0, spawnGrace: SPAWN_GRACE_SEC });
-    else if (t === 'hunter') enemies.push({ x, y, type: 'hunter', r: 13, hp: Math.round(30 * diff), maxHp: Math.round(30 * diff), speed: 98, xp: 20, score: 30, color: '#ffaa22', dmg: 15, hitFlash: 0, angle: 0, spawnGrace: SPAWN_GRACE_SEC });
-    else enemies.push({ x, y, type: 'drone', r: 12, hp: Math.round(18 * diff), maxHp: Math.round(18 * diff), speed: 90, xp: 12, score: 15, color: '#00f0ff', dmg: 12, hitFlash: 0, angle: 0, spawnGrace: SPAWN_GRACE_SEC });
+    const b=currentBiome();
+    const enemyLevel=Math.min(25,1+Math.floor((sectorNum-1)*.72+timeSec/105));
+    const diff=(1+(sectorNum-1)*.28+timeSec*.008)*(1+(enemyLevel-1)*.095);
+    const speedScale=1+(enemyLevel-1)*.035, damageScale=1+(enemyLevel-1)*.055;
+    let t=type;
+    if(!t){if(b.id===1)t=Math.random()>.7?'tank':'drone';else if(b.id===2)t=Math.random()>.65?'bomber':'hunter';else t=Math.random()>.5?'elite':'hunter';}
+    const defs={
+      tank:{r:16,hp:44,speed:62,xp:24,score:30,color:'#00f0ff',dmg:18},
+      bomber:{r:16,hp:38,speed:68,xp:26,score:36,color:'#ff7722',dmg:18},
+      elite:{r:17,hp:62,speed:74,xp:32,score:45,color:'#ff3377',dmg:20},
+      hunter:{r:13,hp:30,speed:98,xp:20,score:30,color:'#ffaa22',dmg:15},
+      drone:{r:12,hp:18,speed:90,xp:12,score:15,color:'#00f0ff',dmg:12}
+    };
+    const d=defs[t]||defs.drone, hp=Math.round(d.hp*diff);
+    enemies.push({x,y,type:t,r:d.r,hp,maxHp:hp,speed:d.speed*speedScale,xp:d.xp+enemyLevel*2,score:d.score+enemyLevel*3,color:d.color,dmg:Math.round(d.dmg*damageScale),level:enemyLevel,hitFlash:0,angle:0,spawnGrace:SPAWN_GRACE_SEC});
   }
 
   function spawnBoss() {
@@ -1469,7 +1551,7 @@
     const baseHp = Math.round((b.id === 1 ? 650 : (b.id === 2 ? 980 : 1450)) * scale);
     const label = `${b.bossName}${cycleNum > 1 ? ' МК-' + toRoman(cycleNum) : ''}`;
     enemies.push({
-      x, y, type: b.bossType, bossId: b.id, name: label, isBoss: true,
+      x, y, type: b.bossType, bossId: b.id, name: label, isBoss: true, level: Math.min(30, sectorNum),
       r: b.id === 3 ? 42 : 36, hp: baseHp, maxHp: baseHp,
       speed: 52 + Math.min(48, sectorNum * 6), xp: 220, score: 500 * sectorNum,
       color: b.accent, dmg: 24, hitFlash: 0, angle: 0, atkCd: 2.1, phase: 1, dashTimer: 0, spawnGrace: 0
@@ -1523,6 +1605,10 @@
       for (let i = 0; i < 6; i++) addGem(e.x + (Math.random() - 0.5) * 46, e.y + (Math.random() - 0.5) * 46, 40);
       spawnPowerup(e.x, e.y);
       advanceSector();
+      const hazardTypes=['magnetic','radioactive','temporal'];
+      const hazardType=hazardTypes[(sectorNum+e.bossId)%hazardTypes.length];
+      anomalies.push({x:e.x,y:e.y,r:190+Math.min(55,sectorNum*4),type:hazardType,life:24+Math.min(18,sectorNum*2),maxLife:42,tick:0});
+      showRadio(hazardType==='magnetic'?'ОСТАТОЧНОЕ ПОЛЕ: МАГНИТНАЯ АНОМАЛИЯ':hazardType==='radioactive'?'ОСТАТОЧНОЕ ПОЛЕ: РАДИОАКТИВНОЕ ЗАГРЯЗНЕНИЕ':'ОСТАТОЧНОЕ ПОЛЕ: ХРОНОРАЗРЫВ','#f59e0b');
     } else {
       addGem(e.x, e.y, e.xp);
       if ((e.type === 'elite' || e.type === 'bomber') && Math.random() < 0.25) spawnPowerup(e.x, e.y);
@@ -1629,9 +1715,15 @@
       player.bank += (0 - player.bank) * Math.min(1, dt * 7);
     }
 
-    for (const an of anomalies) {
-      const dx = an.x - player.x, dy = an.y - player.y, d = Math.hypot(dx, dy);
-      if (d < an.r && d > 10) { player.vx += (dx / d) * 140 * dt; player.vy += (dy / d) * 140 * dt; }
+    for (let i=anomalies.length-1;i>=0;i--) {
+      const an=anomalies[i];an.life-=dt;an.tick=(an.tick||0)-dt;
+      if(an.life<=0){anomalies.splice(i,1);continue;}
+      const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
+      if(d<an.r){
+        if(an.type==='magnetic'&&d>10){player.vx+=(dx/d)*185*dt;player.vy+=(dy/d)*185*dt;}
+        else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
+        else if(an.type==='temporal'){player.vx*=Math.max(.88,1-dt*.8);player.vy*=Math.max(.88,1-dt*.8);}
+      }
     }
 
     if (player.dashTimer > 0) {
@@ -2100,7 +2192,8 @@
       }
       ctx.globalAlpha = 1;
 
-      for (const bl of bullets) ctx.drawImage(Sprites.bullet, bl.x - 12, bl.y - 12);
+      for(const an of anomalies){const pulse=.82+.18*Math.sin(tSec*4);ctx.save();ctx.globalAlpha=.16*(an.life/an.maxLife)*pulse;ctx.fillStyle=an.type==='magnetic'?'#a78bfa':an.type==='radioactive'?'#a3e635':'#38bdf8';ctx.beginPath();ctx.arc(an.x,an.y,an.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.55;ctx.strokeStyle=an.type==='magnetic'?'#c4b5fd':an.type==='radioactive'?'#bef264':'#7dd3fc';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(an.x,an.y,an.r*(.88+.05*Math.sin(tSec*3)),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.9;ctx.fillStyle='#f8fafc';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(an.type==='magnetic'?'МАГНИТНОЕ ПОЛЕ':an.type==='radioactive'?'РАДИАЦИЯ':'ХРОНОРАЗРЫВ',an.x,an.y-an.r-10);ctx.restore();}
+    for (const bl of bullets) ctx.drawImage(Sprites.bullet, bl.x - 12, bl.y - 12);
       for (const eb of enemyBullets) ctx.drawImage(Sprites.eBullet, eb.x - 13, eb.y - 13);
       for (const m of missiles) {
         ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.ang);
@@ -2118,6 +2211,7 @@
         if(e.freezeTimer>0){ctx.globalAlpha*=.72;ctx.fillStyle='rgba(125,211,252,.30)';ctx.beginPath();ctx.arc(e.x,e.y,e.r+8,0,Math.PI*2);ctx.fill();}
         ctx.translate(e.x, e.y); ctx.rotate(e.angle);
         ctx.drawImage(spr, -spr.width / 2, -spr.height / 2);
+        if(!e.isBoss&&e.level>1){ctx.rotate(-e.angle);ctx.fillStyle='#f8fafc';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('УР.'+e.level,0,-e.r-9);}
         if(e.freezeTimer>0){ctx.strokeStyle='#bfdbfe';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r+10,0,Math.PI*2);ctx.stroke();}
         if (e.hitFlash > 0) ctx.drawImage(Sprites.flash, -30, -30);
         ctx.restore();
@@ -2174,7 +2268,7 @@
         if (player.laserLvl > 0) {
           ctx.fillStyle = '#e0f2fe'; ctx.fillRect(18, -2, 8, 4);
         }
-        ctx.drawImage(Sprites.player, -40, -40);
+        const skin=SHIP_SKINS[player.shipSkin||0];ctx.save();if(skin&&skin.filter!=='none')ctx.filter=skin.filter;ctx.drawImage(Sprites.player,-40,-40);ctx.restore();
         if (player.lightningLvl > 0) {
           ctx.strokeStyle = 'rgba(125,211,252,0.45)'; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
