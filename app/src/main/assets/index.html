@@ -640,6 +640,14 @@
 #levelup-modal .upg-card{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:12px;text-align:left;border:1px solid rgba(103,232,249,.22);border-radius:12px;background:linear-gradient(135deg,#0c1f35,#070d1b)}#levelup-modal .upg-icon{width:60px;height:60px;border-radius:13px;display:grid;place-items:center;font-size:31px;background:radial-gradient(circle,rgba(34,211,238,.24),rgba(15,23,42,.95));border:1px solid rgba(103,232,249,.35)}#levelup-modal .upg-desc{font-size:10px;line-height:1.45;color:#b8c9dc}
 @media(max-width:540px){.tree-grid{grid-template-columns:1fr}.tree-node{min-height:96px}.hangar-tab{font-size:8px;padding:9px 3px}}
 
+
+/* Distinct new sector palettes and motion polish */
+#start-screen .menu-art-label{color:#a5f3fc;letter-spacing:1.8px}
+#start-screen .menu-stat{transition:transform .2s,border-color .2s}#start-screen .menu-stat:hover{transform:translateY(-3px);border-color:#22d3ee}
+#hangar-modal .hangar-section h3{letter-spacing:1.1px;color:#a5f3fc}
+#pickup-missile-btn{animation:missileReady 1.4s ease-in-out infinite alternate}
+@keyframes missileReady{to{box-shadow:0 0 22px rgba(251,191,36,.55),inset 0 0 18px rgba(251,191,36,.18)}}
+
 </style>
 </head>
 <body>
@@ -811,25 +819,13 @@
     return out;
   }
 
-  const BIOMES = [
-    {
-      id: 1, name: 'Орбитальные Доки', race: 'КИБЕР-ДРОНЫ',
-      bg: '#050814', accent: '#00f0ff', grid: 'rgba(0,240,255,0.085)', star: '#e0f2fe',
-      bossName: 'СТРАЖ', bossType: 'boss1',
-      intro: 'СЕКТОР {S}: ОРБИТАЛЬНЫЕ ДОКИ — РАСА: КИБЕР-ДРОНЫ'
-    },
-    {
-      id: 2, name: 'Поле Обломков', race: 'МАРОДЁРЫ',
-      bg: '#120b07', accent: '#ffaa22', grid: 'rgba(255,170,34,0.085)', star: '#fef3c7',
-      bossName: 'РАЗРУШИТЕЛЬ', bossType: 'boss2',
-      intro: 'СЕКТОР {S}: ПОЛЕ ОБЛОМКОВ — РАСА: МАРОДЁРЫ'
-    },
-    {
-      id: 3, name: 'Сингулярность', race: 'АРХОНТЫ ПУСТОТЫ',
-      bg: '#10061a', accent: '#ff3377', grid: 'rgba(255,51,119,0.09)', star: '#f5d0fe',
-      bossName: 'ОМЕГА-ЯДРО', bossType: 'boss3',
-      intro: 'СЕКТОР {S}: СИНГУЛЯРНОСТЬ — РАСА: АРХОНТЫ ПУСТОТЫ'
-    }
+  const BIOMES=[
+    {id:1,name:'Орбитальные доки',race:'КИБЕР-ДРОНЫ',bg:'#030b18',accent:'#00e5ff',grid:'rgba(0,229,255,.13)',star:'#dffaff',bossName:'СТРАЖ',bossType:'boss1',intro:'СЕКТОР {S}: ОРБИТАЛЬНЫЕ ДОКИ — КИБЕР-ДРОНЫ'},
+    {id:2,name:'Пепельный пояс',race:'МАРОДЁРЫ',bg:'#170b05',accent:'#ff9f1c',grid:'rgba(255,159,28,.14)',star:'#fff0c2',bossName:'РАЗРУШИТЕЛЬ',bossType:'boss2',intro:'СЕКТОР {S}: ПЕПЕЛЬНЫЙ ПОЯС — МАРОДЁРЫ'},
+    {id:3,name:'Сингулярность',race:'АРХОНТЫ ПУСТОТЫ',bg:'#10031d',accent:'#ff3377',grid:'rgba(255,51,119,.14)',star:'#f5d0fe',bossName:'ОМЕГА-ЯДРО',bossType:'boss3',intro:'СЕКТОР {S}: СИНГУЛЯРНОСТЬ — АРХОНТЫ ПУСТОТЫ'},
+    {id:4,name:'Ледяная могила',race:'КРИО-ФАНТОМЫ',bg:'#041a24',accent:'#7dd3fc',grid:'rgba(125,211,252,.14)',star:'#e0f2fe',bossName:'ЛЕДЯНОЙ КОЛОСС',bossType:'boss1',intro:'СЕКТОР {S}: ЛЕДЯНАЯ МОГИЛА — КРИО-ФАНТОМЫ'},
+    {id:5,name:'Звёздная кузница',race:'ТИТАНЫ-МАШИНЫ',bg:'#1a0710',accent:'#fb7185',grid:'rgba(251,113,133,.14)',star:'#ffe4e6',bossName:'КРАСНЫЙ КУЗНЕЦ',bossType:'boss2',intro:'СЕКТОР {S}: ЗВЁЗДНАЯ КУЗНИЦА — ТИТАНЫ-МАШИНЫ'},
+    {id:6,name:'Изумрудная бездна',race:'БИО-ФОРМЫ',bg:'#03180f',accent:'#4ade80',grid:'rgba(74,222,128,.14)',star:'#dcfce7',bossName:'УЛЕЙ-ПРАМАТЬ',bossType:'boss3',intro:'СЕКТОР {S}: ИЗУМРУДНАЯ БЕЗДНА — БИО-ФОРМЫ'}
   ];
 
   // ===== OFFSCREEN SPRITE CACHE (Zero ctx.shadowBlur in game loop) =====
@@ -1091,12 +1087,11 @@
       makePlanetSprite(108, '#713f12', '#1c1008', '#facc15', true)
     ],
     3: [
-      makePlanetSprite(76, '#581c87', '#1a0728', '#ff3377', true),
-      makePlanetSprite(44, '#831843', '#1f0618', '#e879f9', false),
-      makePlanetSprite(96, '#3b0764', '#12041f', '#a855f7', true),
-      makePlanetSprite(60, '#9d174d', '#240817', '#f9a8d4', false),
-      makePlanetSprite(114, '#312e81', '#100b2c', '#c4b5fd', true)
-    ]
+      makePlanetSprite(76,'#581c87','#1a0728','#ff3377',true),makePlanetSprite(44,'#831843','#1f0618','#e879f9',false),makePlanetSprite(96,'#3b0764','#12041f','#a855f7',true),makePlanetSprite(60,'#9d174d','#240817','#f9a8d4',false),makePlanetSprite(114,'#312e81','#100b2c','#c4b5fd',true)
+    ],
+    4:[makePlanetSprite(74,'#164e63','#082f49','#7dd3fc',true),makePlanetSprite(45,'#0e7490','#082f49','#bae6fd',false),makePlanetSprite(98,'#155e75','#082f49','#38bdf8',true),makePlanetSprite(56,'#334155','#0f172a','#cbd5e1',false),makePlanetSprite(118,'#1e3a8a','#0c1b34','#93c5fd',true)],
+    5:[makePlanetSprite(78,'#9f1239','#450a0a','#fb7185',true),makePlanetSprite(46,'#be123c','#4c0519','#fda4af',false),makePlanetSprite(94,'#7f1d1d','#2b0b13','#f97316',true),makePlanetSprite(58,'#9a3412','#431407','#fdba74',false),makePlanetSprite(116,'#881337','#2b0615','#fecdd3',true)],
+    6:[makePlanetSprite(78,'#166534','#052e16','#4ade80',true),makePlanetSprite(46,'#15803d','#052e16','#86efac',false),makePlanetSprite(96,'#14532d','#022c22','#34d399',true),makePlanetSprite(58,'#0f766e','#042f2e','#5eead4',false),makePlanetSprite(118,'#365314','#14210b','#bef264',true)]
   };
 
   const bgPlanets = [
@@ -1506,8 +1501,8 @@
 
   function advanceSector() {
     sectorNum++;
-    biomeIdx = (sectorNum - 1) % 3;
-    cycleNum = Math.floor((sectorNum - 1) / 3) + 1;
+    biomeIdx=(sectorNum-1)%BIOMES.length;
+    cycleNum=Math.floor((sectorNum-1)/BIOMES.length)+1;
     sectorTimer = 0;
     bossSpawnedForSector = false;
     covers = []; anomalies = [];
@@ -2302,7 +2297,7 @@
     const viewY = (state === 'start' || !player) ? WORLD_H / 2 : camY;
 
     const tSec = performance.now() * 0.001;
-    const neb = b.id === 1 ? Sprites.neb1 : (b.id === 2 ? Sprites.neb2 : Sprites.neb3);
+    const neb=([Sprites.neb1,Sprites.neb2,Sprites.neb3][(b.id-1)%3]);
     const nebDriftX = ((tSec * 10) % 260) - 130;
     const nebDriftY = ((tSec * 6) % 190) - 95;
     ctx.drawImage(neb,W*.25-viewX*.06+nebDriftX-160,H*.25-viewY*.06+nebDriftY-160);
@@ -2512,9 +2507,8 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(player.angle);
-        ctx.scale(1, 1 - Math.abs(player.bank) * 0.24);
-        ctx.transform(1,0,player.bank*0.22,1,0,0);
+        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.62);
+        ctx.scale(1,1-Math.abs(player.bank)*.18);
         if (player.thrust > 0 || player.dashTimer > 0) {
           const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
           ctx.fillStyle = player.dashTimer > 0 ? '#fde047' : '#00f0ff';
