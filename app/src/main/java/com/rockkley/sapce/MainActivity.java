@@ -2,7 +2,6 @@ package com.rockkley.sapce;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -12,13 +11,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.util.zip.GZIPInputStream;
 
 public final class MainActivity extends Activity {
     private static final String TAG = "NeonRift";
@@ -73,24 +68,11 @@ public final class MainActivity extends Activity {
     }
 
     private String readBundledGame() throws IOException {
-        StringBuilder encoded = new StringBuilder();
-        for (int part = 0; part < 5; part++) {
-            try (InputStream input = getAssets().open("game-" + part + ".b64");
-                 InputStreamReader reader = new InputStreamReader(input, StandardCharsets.US_ASCII)) {
-                char[] buffer = new char[4096];
-                int count;
-                while ((count = reader.read(buffer)) != -1) {
-                    encoded.append(buffer, 0, count);
-                }
-            }
-        }
-
-        byte[] compressed = Base64.decode(encoded.toString(), Base64.DEFAULT);
-        try (GZIPInputStream gzip = new GZIPInputStream(new ByteArrayInputStream(compressed));
+        try (InputStream input = getAssets().open("index.html");
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
             int count;
-            while ((count = gzip.read(buffer)) != -1) {
+            while ((count = input.read(buffer)) != -1) {
                 output.write(buffer, 0, count);
             }
             return output.toString("UTF-8");
