@@ -621,6 +621,25 @@
 #levelup-modal .upg-desc{font-size:10px;line-height:1.45;color:#b8c9dc}
 @media(max-width:540px){.tree-grid{grid-template-columns:1fr}.tree-node{min-height:96px}.hangar-tab{font-size:8px;padding:9px 3px}.ability-icon{width:42px;height:42px}}
 
+
+/* Illustrated, uncluttered upgrade interface */
+#start-screen .start-card{background:radial-gradient(ellipse at 78% 38%,rgba(9,125,180,.22),transparent 45%),linear-gradient(145deg,#07182c,#080b1c 70%);border:1px solid rgba(80,220,255,.35);box-shadow:0 22px 70px #000a,inset 0 0 35px #0e749022}
+#start-screen .menu-ship{filter:drop-shadow(0 0 18px #22d3ee);animation:shipHover 3.4s ease-in-out infinite,menuPulse 2.8s ease-in-out infinite}
+@keyframes menuPulse{50%{filter:drop-shadow(0 0 32px #22d3ee) brightness(1.25)}}
+#start-screen .cta,#start-screen .cta-sec{position:relative;overflow:hidden;transition:transform .18s,filter .18s}
+#start-screen .cta:before,#start-screen .cta-sec:before{content:"";position:absolute;top:-80%;bottom:-80%;left:-35%;width:28%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:buttonSweep 4.2s ease-in-out infinite}
+@keyframes buttonSweep{0%,55%{left:-35%}85%,100%{left:130%}}
+#hangar-modal .card{background:radial-gradient(ellipse at 88% 0%,rgba(34,211,238,.11),transparent 42%),linear-gradient(145deg,#08182b,#080b1b);border:1px solid rgba(103,232,249,.24)}
+.tree-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tree-node{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px 9px;align-items:center;text-align:left;min-height:108px;padding:10px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:linear-gradient(145deg,rgba(13,34,58,.96),rgba(7,13,27,.96));color:#e0f2fe;transition:transform .18s,border-color .18s;overflow:hidden}
+.tree-node:before{content:attr(data-icon);grid-column:1;grid-row:1/4;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:25px;background:radial-gradient(circle,rgba(34,211,238,.25),rgba(8,47,73,.65));border:1px solid rgba(103,232,249,.28);box-shadow:inset 0 0 18px rgba(34,211,238,.12)}
+.tree-node strong{grid-column:2;grid-row:1;font-size:11px;line-height:1.3}.tree-node small:nth-of-type(1){grid-column:2;grid-row:2;font-size:9px;line-height:1.4;color:#a8bfd4}.tree-node small:nth-of-type(2){grid-column:2;grid-row:3;font-size:8px;color:#67e8f9;letter-spacing:.3px;font-weight:900}
+.tree-node.ready{border-color:rgba(34,211,238,.65);box-shadow:inset 0 0 20px rgba(8,145,178,.12)}.tree-node:disabled{opacity:.65}.tree-node.is-bought{border-color:rgba(74,222,128,.45)}.tree-node.is-bought:before{background:radial-gradient(circle,rgba(74,222,128,.22),rgba(6,50,40,.6))}
+.ability-card{padding:12px;border:1px solid rgba(103,232,249,.2);border-radius:13px;background:linear-gradient(140deg,rgba(12,31,53,.94),rgba(7,13,27,.96))}.ability-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:radial-gradient(circle,rgba(34,211,238,.2),rgba(15,23,42,.9));border:1px solid currentColor;font-size:25px;box-shadow:0 0 16px currentColor}.ability-card p{font-size:10px;line-height:1.5;color:#b8c9dc}.ability-actions{display:flex;gap:6px;flex-wrap:wrap}.ability-actions .slot-equip{flex:1;min-width:110px;min-height:39px}
+.ship-preview-wrap{border:1px solid rgba(103,232,249,.18);border-radius:13px;background:radial-gradient(ellipse at center,rgba(34,211,238,.12),rgba(4,11,24,.9));padding:8px}.skin-card{border:1px solid rgba(103,232,249,.18);border-radius:12px;background:rgba(8,20,38,.9);overflow:hidden}.skin-card.previewing{border-color:#22d3ee;box-shadow:0 0 18px #0891b233}.skin-choice{min-height:82px!important;background:radial-gradient(circle at 20% 50%,rgba(34,211,238,.18),transparent 55%),linear-gradient(135deg,#0b2138,#090f20)!important}
+#levelup-modal .upg-card{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:12px;text-align:left;border:1px solid rgba(103,232,249,.22);border-radius:12px;background:linear-gradient(135deg,#0c1f35,#070d1b)}#levelup-modal .upg-icon{width:60px;height:60px;border-radius:13px;display:grid;place-items:center;font-size:31px;background:radial-gradient(circle,rgba(34,211,238,.24),rgba(15,23,42,.95));border:1px solid rgba(103,232,249,.35)}#levelup-modal .upg-desc{font-size:10px;line-height:1.45;color:#b8c9dc}
+@media(max-width:540px){.tree-grid{grid-template-columns:1fr}.tree-node{min-height:96px}.hangar-tab{font-size:8px;padding:9px 3px}}
+
 </style>
 </head>
 <body>
@@ -991,7 +1010,8 @@
     pwNova: makePowerupSprite('#ff3377', '💥'),
     pwSlow: makePowerupSprite('#00f0ff', '⏳'),
     pwMagnet: makePowerupSprite('#a855f7', '🧲'),
-    pwHeal: makePowerupSprite('#10b981', '💚')
+    pwHeal: makePowerupSprite('#10b981', '💚'),
+    pwMissile: makePowerupSprite('#fbbf24','🚀')
   };
 
   // 3-Layer Continuously Drifting Parallax Starfield
@@ -1262,8 +1282,8 @@
     const buildTree=(parent,nodes,title,note)=>{
       if(!nodes.length)return;const sec=makeSection(parent,title,note),grid=document.createElement('div');grid.className='tree-grid';sec.appendChild(grid);
       nodes.forEach(node=>{
-        const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]),btn=document.createElement('button');btn.type='button';btn.className='tree-node'+(ready&&!bought?' ready':'');btn.disabled=bought||!ready||save.shards<node.cost;
-        const titleEl=document.createElement('strong');titleEl.textContent=node.icon+' '+node.title;const descEl=document.createElement('small');descEl.textContent=node.desc;const stateEl=document.createElement('small');stateEl.textContent=bought?'ИЗУЧЕНО':(!ready?'НУЖНО: '+node.requires.join(', '):'ОСКОЛКИ: '+node.cost);btn.append(titleEl,descEl,stateEl);
+        const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]),btn=document.createElement('button');btn.type='button';btn.className='tree-node'+(ready&&!bought?' ready':'')+(bought?' is-bought':'');btn.dataset.icon=node.icon;btn.disabled=bought||!ready||save.shards<node.cost;
+        const titleEl=document.createElement('strong');titleEl.textContent=node.icon+' '+node.title;const descEl=document.createElement('small');descEl.textContent=node.desc;const stateEl=document.createElement('small');stateEl.textContent=bought?'✓ ИЗУЧЕНО · ЭФФЕКТ АКТИВЕН':(!ready?'🔒 СНАЧАЛА: '+node.requires.map(id=>TREE_NODES.find(x=>x.id===id)?.title||id).join(', '):'💎 '+node.cost+' ОСКОЛКОВ · '+(save.shards>=node.cost?'МОЖНО ИССЛЕДОВАТЬ':'НЕ ХВАТАЕТ '+(node.cost-save.shards)));btn.append(titleEl,descEl,stateEl);
         btn.addEventListener('click',()=>{
           if(bought||!ready||save.shards<node.cost)return;save.shards-=node.cost;save.tree[node.id]=true;
           if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
@@ -1388,15 +1408,15 @@
   };
 
   // ===== 8 WEAPON EVOLUTIONS =====
-  const UPGRADES = [
-    { id: 'fan', icon: '🔫', tag: 'ОРУЖИЕ', title: 'Плазма-веер', desc: '+1 ствол в залпе и выше темп огня', apply: p => { p.multishot = Math.min(6, p.multishot + 1); p.fireRate *= 1.1; } },
-    { id: 'chain', icon: '⚡', tag: 'ЭВОЛЮЦИЯ', title: 'Цепная молния', desc: 'Электрические дуги бьют по 3–5 врагам', apply: p => { p.lightningLvl = Math.min(5, p.lightningLvl + 1); } },
-    { id: 'missiles', icon: '🚀', tag: 'ЭВОЛЮЦИЯ', title: 'Самонаводящиеся ракеты', desc: 'Ракеты наводятся на ближайшие цели', apply: p => { p.missileLvl = Math.min(5, p.missileLvl + 1); } },
-    { id: 'laser', icon: '🔦', tag: 'ЛУЧ', title: 'Квантовый лазер', desc: 'Пробивает всех врагов на одной линии', apply: p => { p.laserLvl = Math.min(5, p.laserLvl + 1); } },
-    { id: 'orbs', icon: '🛡️', tag: 'ЗАЩИТА', title: 'Орбитальные клинки', desc: 'Вращающиеся клинки вокруг корабля', apply: p => { p.orbs = Math.min(6, p.orbs + 1); } },
-    { id: 'drone', icon: '🤖', tag: 'СОЮЗНИК', title: 'Боевой дрон', desc: 'Автономный союзник ведёт огонь рядом', apply: p => { p.droneLvl = Math.min(4, p.droneLvl + 1); } },
-    { id: 'dash', icon: '💨', tag: 'МОБИЛЬНОСТЬ', title: 'Турбо-рывок', desc: 'Быстрее откат и взрывная волна', apply: p => { p.dashCdMax = Math.max(0.7, p.dashCdMax * 0.8); p.dashWaveLvl++; p.speed *= 1.06; } },
-    { id: 'magnet', icon: '🧲', tag: 'БОНУС', title: 'Мега-магнит', desc: '+30% сбор опыта и +12% скорострельность', apply: p => { p.magnet = Math.round(p.magnet * 1.3); p.fireRate *= 1.12; } }
+  const UPGRADES=[
+    {id:'fan',icon:'🔫',tag:'ОРУЖИЕ',title:'Плазма-веер',desc:'Добавляет стволы и увеличивает залп. Максимум 5 уровней.',max:5,rank:p=>p.multishot-1,apply:p=>{p.multishot=Math.min(6,p.multishot+1);p.fireRate*=1.06;}},
+    {id:'chain',icon:'⚡',tag:'ЭВОЛЮЦИЯ',title:'Цепная молния',desc:'Дуга перескакивает между врагами. Максимум 5 уровней.',max:5,rank:p=>p.lightningLvl,apply:p=>{p.lightningLvl=Math.min(5,p.lightningLvl+1);}},
+    {id:'missiles',icon:'🚀',tag:'ОРУЖИЕ',title:'Ракетный модуль',desc:'Усиливает автоматическую поддержку. Максимум 5 уровней; отдельные ракеты можно подбирать и запускать вручную.',max:5,rank:p=>p.missileLvl,apply:p=>{p.missileLvl=Math.min(5,p.missileLvl+1);}},
+    {id:'laser',icon:'🔦',tag:'ЛУЧ',title:'Квантовый лазер',desc:'Пробивает линию врагов. Максимум 5 уровней.',max:5,rank:p=>p.laserLvl,apply:p=>{p.laserLvl=Math.min(5,p.laserLvl+1);}},
+    {id:'orbs',icon:'🛡️',tag:'ЗАЩИТА',title:'Орбитальные клинки',desc:'Добавляет вращающиеся клинки вокруг корабля. Максимум 6.',max:5,rank:p=>p.orbs,apply:p=>{p.orbs=Math.min(6,p.orbs+1);}},
+    {id:'drone',icon:'🤖',tag:'СОЮЗНИК',title:'Боевой дрон',desc:'Автономный дрон атакует ближайшие цели. Максимум 4 уровня.',max:4,rank:p=>p.droneLvl,apply:p=>{p.droneLvl=Math.min(4,p.droneLvl+1);}},
+    {id:'dash',icon:'💨',tag:'МОБИЛЬНОСТЬ',title:'Турбо-рывок',desc:'Сокращает перезарядку и усиливает волну. Максимум 5 уровней.',max:5,rank:p=>p.dashWaveLvl,apply:p=>{p.dashCdMax=Math.max(.9,p.dashCdMax*.88);p.dashWaveLvl=Math.min(5,p.dashWaveLvl+1);p.speed=Math.min(360,p.speed*1.035);}},
+    {id:'magnet',icon:'🧲',tag:'СБОР',title:'Мега-магнит',desc:'Радиус сбора опыта +18%, скорострельность +5%. Максимум 5 уровней.',max:5,rank:p=>p.magnetLvl||0,apply:p=>{p.magnetLvl=Math.min(5,(p.magnetLvl||0)+1);p.magnet=Math.round(p.magnet*1.18);p.fireRate*=1.05;}}
   ];
 
   // ===== GAME STATE =====
@@ -1446,7 +1466,7 @@
       x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, bank: 0, thrust: 0,
       r: 13, hp: maxHp, maxHp, invuln: 0,
       speed: 280 * spdMult, fireRate: 3.1 * (save.tree.arsenal2 ? 1.08 : 1) * (save.tree.arsenal3 ? 1.12 : 1), fireCd: 0, damage: 16 * dmgMult, multishot: 1,
-      magnet: 115 * magMult, orbs: 0,
+      magnet: 115 * magMult, magnetLvl: 0, missileCharges: 0, orbs: 0,
       lightningLvl: 0, lightningCd: 1.4,
       missileLvl: 0, missileCd: 2.0,
       laserLvl: 0, laserCd: 2.5,
@@ -1548,7 +1568,7 @@
     gems.push({ x, y, val, tier: val >= 90 ? 2 : (val >= 36 ? 1 : 0), bob: Math.random() * 6 });
   }
   function spawnPowerup(x, y) {
-    const types = ['overdrive', 'nova', 'slow', 'magnet', 'heal'];
+    const types = ['overdrive','nova','slow','magnet','heal','missile'];
     powerups.push({ x, y, type: types[Math.floor(Math.random() * types.length)], life: 18, maxLife: 18, bob: Math.random() * 6 });
   }
 
@@ -1592,22 +1612,14 @@
     document.getElementById('hud').classList.remove('show');
     document.getElementById('gameover-screen').style.display = 'flex';
   }
-  function openLevelUp() {
-    state = 'levelup'; Sound.lvlUp();
-    const list = document.getElementById('upg-list'); list.innerHTML = '';
-    [...UPGRADES].sort(() => Math.random() - 0.5).slice(0, 3).forEach(u => {
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'upg-card';
-      btn.innerHTML = `<div class="upg-icon">${u.icon}</div><div class="upg-meta"><div class="upg-top"><span class="upg-title">${u.title}</span><span class="upg-tag">${u.tag}</span></div><div class="upg-desc">${u.desc}</div></div>`;
-      btn.addEventListener('click', () => {
-        u.apply(player);
-        document.getElementById('levelup-modal').style.display = 'none';
-        state = 'playing';
-        addRipple(player.x, player.y, '#10b981', 190);
-      });
-      list.appendChild(btn);
-    });
-    document.getElementById('levelup-modal').style.display = 'flex';
+  function openLevelUp(){
+    state='levelup';Sound.lvlUp();const list=document.getElementById('upg-list');list.innerHTML='';
+    const available=UPGRADES.filter(u=>u.rank(player)<u.max),picks=available.sort(()=>Math.random()-.5).slice(0,Math.min(3,available.length));
+    if(!picks.length){state='playing';showRadio('ВСЕ МОДУЛИ ДОСТИГЛИ МАКСИМУМА. БОЕВАЯ КОНФИГУРАЦИЯ ЗАВЕРШЕНА.','#67e8f9');return;}
+    picks.forEach(u=>{const level=u.rank(player)+1,btn=document.createElement('button');btn.type='button';btn.className='upg-card';
+      btn.innerHTML=`<div class="upg-icon">${u.icon}</div><div class="upg-meta"><div class="upg-top"><span class="upg-title">${u.title}</span><span class="upg-tag">${u.tag} · ${level}/${u.max}</span></div><div class="upg-desc">${u.desc}</div></div>`;
+      btn.addEventListener('click',()=>{if(u.rank(player)>=u.max)return;u.apply(player);document.getElementById('levelup-modal').style.display='none';state='playing';addRipple(player.x,player.y,'#10b981',190);showRadio(u.title+' · УРОВЕНЬ '+u.rank(player)+'/'+u.max,'#67e8f9');});list.appendChild(btn);
+    });document.getElementById('levelup-modal').style.display='flex';
   }
 
   let lastStartGuard = 0;
@@ -1680,7 +1692,12 @@
       }
     }
   }
-  const dashBtn = document.getElementById('dash-btn');
+  const dashBtn=document.getElementById('dash-btn');
+  let missileButton=null;
+  function refreshMissileButton(){if(!missileButton)return;const count=player?.missileCharges||0;missileButton.style.display=count>0&&state==='playing'?'flex':'none';missileButton.innerHTML='<span class="icon">🚀</span><span class="lbl">РАКЕТА ×'+count+'</span>';missileButton.setAttribute('aria-label','Запустить ракету. Зарядов: '+count);}
+  function firePickupMissile(){if(state!=='playing'||!player||player.missileCharges<=0)return;const target=findNearestEnemy(player.x,player.y,900);if(!target){showRadio('НЕТ ЦЕЛИ В РАДИУСЕ РАКЕТЫ','#fbbf24');return;}const ang=Math.atan2(target.y-player.y,target.x-player.x);missiles.push({x:player.x,y:player.y,ang,spd:470,dmg:170+player.level*12,life:4.2,manual:true});player.missileCharges--;refreshMissileButton();Sound.missile();showRadio('РАКЕТА ЗАПУЩЕНА · ЦЕЛЬ ЗАХВАЧЕНА','#fbbf24');}
+  function ensureMissileButton(){if(missileButton)return;missileButton=document.createElement('button');missileButton.type='button';missileButton.id='pickup-missile-btn';missileButton.className='ability-slot-btn';missileButton.style.cssText='display:none;position:absolute;right:calc(18px + var(--sar));bottom:calc(120px + var(--sab));width:72px;height:62px;border-radius:16px;border-color:#fbbf24;background:linear-gradient(145deg,rgba(69,39,10,.98),rgba(20,13,5,.98));z-index:14;touch-action:manipulation;pointer-events:auto;align-items:center;justify-content:center;flex-direction:column;color:#fef3c7;';missileButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();firePickupMissile();},{passive:false});document.getElementById('hud').appendChild(missileButton);refreshMissileButton();}
+  ensureMissileButton();
 
   function triggerTeleport() {
     if (state !== 'playing' || !player || player.teleportCd > 0) return;
@@ -1879,6 +1896,7 @@
   // ===== UPDATE =====
   function update(dt) {
     if (!player) return;
+    refreshMissileButton();
     if (hitstop > 0) { hitstop -= dt; return; }
     timeSec += dt;
     sectorTimer += dt;
@@ -2221,6 +2239,7 @@
         else if (pw.type === 'overdrive') { overdriveTimer = 5; player.invuln = Math.max(player.invuln, 5); showRadio('БОНУС: ОВЕРДРАЙВ (5с)', '#fde047'); }
         else if (pw.type === 'magnet') { magnetAllTimer = 4; showRadio('БОНУС: МЕГА-МАГНИТ', '#a855f7'); }
         else if (pw.type === 'heal') { player.hp = Math.min(player.maxHp, player.hp + 40); updateHpUI(); showRadio('БОНУС: РЕМОНТ (+40 HP)', '#10b981'); }
+        else if(pw.type==='missile'){player.missileCharges=Math.min(3,(player.missileCharges||0)+1);refreshMissileButton();showRadio('РАКЕТА ПОДОБРАНА · НАЖМИТЕ 🚀 ДЛЯ ЗАПУСКА','#fbbf24');}
         else if (pw.type === 'nova') {
           addRipple(player.x, player.y, '#ff3377', 420); shakeMag = 14;
           for (let k = enemies.length - 1; k >= 0; k--) {
@@ -2401,7 +2420,7 @@
         ctx.drawImage(spr, g.x - spr.width / 2, g.y + Math.sin(g.bob) * 2.5 - spr.height / 2);
       }
       for (const pw of powerups) {
-        const spr = pw.type === 'slow' ? Sprites.pwSlow : (pw.type === 'nova' ? Sprites.pwNova : (pw.type === 'overdrive' ? Sprites.pwOverdrive : (pw.type === 'magnet' ? Sprites.pwMagnet : Sprites.pwHeal)));
+        const spr = pw.type === 'slow' ? Sprites.pwSlow : (pw.type === 'nova' ? Sprites.pwNova : (pw.type === 'overdrive' ? Sprites.pwOverdrive : (pw.type === 'magnet' ? Sprites.pwMagnet : (pw.type==='missile'?Sprites.pwMissile:Sprites.pwHeal))));
         ctx.save(); ctx.globalAlpha=Math.min(1,Math.max(0,pw.life/Math.min(5,pw.maxLife))); ctx.drawImage(spr, pw.x - 30, pw.y + Math.sin(pw.bob) * 4 - 30); ctx.restore();
       }
       for (const mn of mines) ctx.drawImage(Sprites.mine, mn.x - 21, mn.y - 21);
