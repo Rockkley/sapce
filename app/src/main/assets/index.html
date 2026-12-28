@@ -535,6 +535,56 @@
   }
   .stat-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
   .stat-val { font-size: 18px; font-weight: 900; margin-top: 2px; color: #f0f9ff; font-variant-numeric: tabular-nums; }
+
+  /* ===== REBUILT COMMAND DECK / HANGAR ===== */
+  #start-screen{padding:clamp(12px,2.6vw,30px);background:radial-gradient(ellipse at 78% 45%,rgba(8,145,178,.22),transparent 42%),radial-gradient(ellipse at 12% 8%,rgba(124,58,237,.18),transparent 36%),linear-gradient(135deg,#030712 0%,#071427 52%,#09091b 100%)}
+  #start-screen .card.start-card{width:min(1080px,96vw);max-height:94vh;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(300px,.98fr);grid-template-areas:"copy art" "stats art" "actions art" "footer footer";gap:12px 26px;text-align:left;padding:clamp(18px,3vw,34px);border:1px solid rgba(103,232,249,.28);border-left:3px solid #22d3ee;border-radius:22px;background:linear-gradient(135deg,rgba(7,18,36,.97),rgba(5,9,23,.97));box-shadow:0 28px 90px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.05)}
+  .start-copy{grid-area:copy;align-self:end}.start-copy .eyebrow{color:#67e8f9;letter-spacing:2.5px;font-size:9px}
+  #start-screen h1{font-size:clamp(28px,4.5vw,48px);max-width:560px;line-height:.98;letter-spacing:-1px;margin:9px 0 12px;background:linear-gradient(100deg,#fff 5%,#67e8f9 55%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #start-screen .tagline{font-size:clamp(12px,1.35vw,15px);line-height:1.55;color:#b5c7dc;max-width:520px;margin:0}
+  .start-art-panel{grid-area:art;min-height:270px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(103,232,249,.16);border-radius:18px;background:radial-gradient(ellipse at 50% 52%,rgba(8,145,178,.23),transparent 52%),linear-gradient(145deg,rgba(14,29,55,.72),rgba(5,10,25,.7))}
+  .start-art-panel:before,.start-art-panel:after{content:"";position:absolute;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.4),transparent)}
+  .start-art-panel:before{top:18%}.start-art-panel:after{bottom:18%}
+  .menu-ship-art{height:200px;width:100%;margin:0;overflow:visible;background:transparent;position:relative;display:grid;place-items:center}
+  .menu-ship{font-size:clamp(86px,12vw,132px);color:#cffafe;text-shadow:0 0 15px #22d3ee,0 0 42px #0891b2,0 0 85px rgba(34,211,238,.55);transform:rotate(-22deg);animation:shipHover 4s ease-in-out infinite}
+  @keyframes shipHover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .menu-orbit{width:190px;height:66px;border-color:rgba(103,232,249,.42);box-shadow:0 0 18px rgba(34,211,238,.08)}.orbit-b{width:250px;height:86px;border-color:rgba(192,132,252,.3)}
+  .menu-star{z-index:2}.menu-art-label{position:absolute;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px;color:#8da8c4;font-size:8px;letter-spacing:1.5px;font-weight:900}
+  .menu-stat-grid{grid-area:stats;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .menu-stat{padding:10px 11px;border:1px solid rgba(103,232,249,.16);border-radius:11px;background:rgba(8,22,42,.72);min-width:0}
+  .menu-stat span{display:block;font-size:8px;color:#8da8c4;font-weight:800;letter-spacing:1px}.menu-stat strong{display:block;margin-top:5px;font-size:18px;color:#e0f2fe;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+  .menu-actions{grid-area:actions;display:grid;grid-template-columns:1.2fr 1fr;gap:9px;align-items:stretch}
+  #start-screen .cta,#start-screen .cta-sec{min-height:48px;border-radius:12px;margin:0;font-size:12px;letter-spacing:1px}
+  #start-screen .cta{background:linear-gradient(110deg,#0e7490,#22d3ee);color:#03121b;box-shadow:0 9px 28px rgba(6,182,212,.2)}
+  #start-screen .cta-sec{background:linear-gradient(120deg,rgba(88,28,135,.25),rgba(15,23,42,.7));border:1px solid rgba(192,132,252,.4);color:#e9d5ff}
+  .start-footer{grid-area:footer;border-top:1px solid rgba(148,163,184,.13);padding-top:11px;color:#8398b1;font-size:9px;line-height:1.55;letter-spacing:.25px}
+  #start-screen .menu-feature-row{justify-content:flex-start;margin:0;gap:6px}#start-screen .menu-feature-row span{font-size:8px}
+  #hangar-modal{padding:10px}#hangar-modal .card{width:min(900px,98vw);max-height:96vh;padding:14px 16px;text-align:left;border-radius:18px;display:flex;flex-direction:column;gap:9px}
+  #hangar-modal .card>h1{font-size:22px!important;margin:0 0 2px!important}#hangar-modal .card>.eyebrow{margin:0}#hangar-modal .card>.badge{align-self:flex-start;margin:0 0 2px!important}#hangar-modal #btn-hangar-close{flex-shrink:0;margin-top:2px}
+  .hangar-extra{display:flex;flex-direction:column;gap:9px;margin:0;min-height:0}.hangar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .hangar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;min-width:0}
+  .hangar-tab,.hangar-stats-toggle,.hangar-stats-back{border:1px solid rgba(103,232,249,.22);border-radius:9px;background:rgba(15,23,42,.82);color:#a9bdd2;font-weight:900;font-size:9px;letter-spacing:.45px;padding:10px 6px;min-height:38px}
+  .hangar-tab.active{color:#e0faff;border-color:#22d3ee;background:linear-gradient(120deg,rgba(8,145,178,.28),rgba(30,41,59,.86));box-shadow:inset 0 -2px #22d3ee}
+  .hangar-stats-toggle,.hangar-stats-back{white-space:nowrap;border-color:rgba(192,132,252,.45);color:#e9d5ff}
+  .hangar-tab-content{display:grid;gap:9px;max-height:min(58vh,540px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
+  .hangar-tab-panel{display:none;gap:9px}.hangar-tab-panel.active{display:grid}.hangar-tab-panel>.hangar-section{margin:0}
+  .hangar-stats-panel{display:none;gap:9px;max-height:min(58vh,540px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px}.hangar-stats-panel.active{display:grid}
+  .ship-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .ship-stat{padding:10px;border:1px solid rgba(103,232,249,.18);border-radius:10px;background:rgba(8,22,42,.72);min-width:0}
+  .ship-stat span{display:block;font-size:8px;line-height:1.3;color:#8da8c4;letter-spacing:.55px;font-weight:900}
+  .ship-stat strong{display:block;margin-top:5px;font-size:15px;color:#e0f2fe;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .ship-stat small{display:block;margin-top:3px;font-size:8px;color:#8298b2;line-height:1.35}
+  .hangar-stats-heading{font-size:11px;letter-spacing:1px;color:#a5f3fc;font-weight:900;margin:2px 0}
+  .ship-preview-wrap{min-height:150px}#ship-preview{width:min(58%,280px);height:150px;max-width:280px;filter:drop-shadow(0 0 15px rgba(34,211,238,.2))}
+  .skin-card .slot-equip,.skin-card .skin-choice{min-height:42px}.tree-node{min-height:86px}.ability-card{min-height:106px}.hangar-note{line-height:1.45}
+  @media(max-width:720px){#start-screen .card.start-card{grid-template-columns:1fr;grid-template-areas:"copy" "art" "stats" "actions" "footer";gap:10px;padding:16px;width:min(560px,96vw)}.start-art-panel{min-height:126px}.menu-ship-art{height:112px}.menu-ship{font-size:75px}.menu-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-stat{padding:8px}.menu-stat strong{font-size:14px}#hangar-modal .card{padding:11px;gap:7px}.hangar-tab-content,.hangar-stats-panel{max-height:55vh}.ship-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-height:500px){#start-screen .card.start-card{max-height:95vh;padding:12px;gap:8px}.start-art-panel{min-height:115px}.menu-ship-art{height:92px}.menu-ship{font-size:65px}#hangar-modal .card{max-height:98vh;padding:8px 12px;gap:5px}.hangar-tab-content,.hangar-stats-panel{max-height:48vh}}
+  /* The two equipped skills keep the legacy dash control's 82px hit area. */
+  #hud .ability-slot-btn{width:82px;height:82px;bottom:calc(24px + var(--sab));border-radius:50%;pointer-events:auto!important;z-index:12;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-width:1.5px;box-shadow:0 0 0 4px rgba(2,6,23,.4),0 7px 24px rgba(0,0,0,.45),inset 0 0 20px rgba(34,211,238,.08)}
+  #hud #ability-slot-1{right:calc(18px + var(--sar));border-color:rgba(34,211,238,.78)}#hud #ability-slot-2{right:calc(112px + var(--sar));border-color:rgba(192,132,252,.78)}
+  #hud .ability-slot-btn .icon{font-size:27px;line-height:29px}#hud .ability-slot-btn .lbl{font-size:9px;letter-spacing:.6px}#hud .ability-slot-btn .cd{font-size:9px}
+  #hud .ability-slot-btn:disabled{opacity:.5;pointer-events:auto}#hud .ability-slot-btn.cooldown{opacity:.72;filter:saturate(.72)}
+
 </style>
 </head>
 <body>
@@ -596,21 +646,32 @@
 
 </div>
 
-<!-- Start Screen (ONLY visible overlay on load) -->
+<!-- Rebuilt command-deck main menu -->
 <div id="start-screen" class="overlay">
-  <div class="card">
-    <div class="eyebrow">2D NEON ARENA · 60 FPS</div>
-    <h1>НЕОНОВЫЙ РИФТ: ХРОНИКИ</h1>
-    <p class="tagline">Бесконечные биомы, вражеские расы и растущие боссы МК-I / МК-II / МК-III. Улучшайте корабль в Ангаре и рвите блокаду.</p>
-    <div class="badges-row">
-      <div class="badge">🏆 РЕКОРД: <span id="start-best">0</span></div>
-      <div class="badge shards">💎 ОСКОЛКИ: <span id="start-shards">0</span></div>
+  <div class="card start-card">
+    <div class="start-copy">
+      <div class="eyebrow">NEON RIFT // COMMAND DECK · MK-I</div>
+      <h1>НЕОНОВЫЙ РИФТ:<br>ХРОНИКИ</h1>
+      <p class="tagline">Арена меняется. Враги эволюционируют. Корабль остаётся с тобой — собирай осколки, открывай технологии и собирай собственную боевую конфигурацию.</p>
     </div>
-    <button id="btn-start" class="cta" type="button">ИГРАТЬ</button>
-    <button id="btn-hangar" class="cta-sec" type="button">🛠 АНГАР</button>
-    <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship">✦</div><div class="menu-star star-a">✧</div><div class="menu-star star-b">·</div></div>
-    <div class="menu-feature-row"><span>✦ 2 БОЕВЫХ СЛОТА</span><span>◈ ДЕРЕВО ТЕХНОЛОГИЙ</span></div>
-    <div class="hint">Android: джойстик слева · два выбранных умения справа<br>ПК: WASD / стрелки · Space — слот 1 · Q — слот 2 · P — пауза</div>
+    <div class="start-art-panel">
+      <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship">✦</div><div class="menu-star star-a">✧</div><div class="menu-star star-b">✦</div></div>
+      <div class="menu-art-label"><span>SHIP SYSTEM // ONLINE</span><span>CORE 01</span></div>
+    </div>
+    <div class="menu-stat-grid">
+      <div class="menu-stat"><span>РЕКОРД</span><strong id="start-best">0</strong></div>
+      <div class="menu-stat"><span>ОСКОЛКИ</span><strong id="start-shards">0</strong></div>
+      <div class="menu-stat"><span>ТЕХНОЛОГИИ</span><strong id="start-tech-count">0</strong></div>
+      <div class="menu-stat"><span>СКИНЫ</span><strong id="start-skin-count">1/5</strong></div>
+    </div>
+    <div class="menu-actions">
+      <button id="btn-start" class="cta" type="button">▶ НАЧАТЬ ЗАБЕГ</button>
+      <button id="btn-hangar" class="cta-sec" type="button">◈ АНГАР КОРАБЛЯ</button>
+    </div>
+    <div class="start-footer">
+      <div class="menu-feature-row"><span>✦ 2 БОЕВЫХ СЛОТА</span><span>◈ ТЕХНОЛОГИЧЕСКОЕ ДЕРЕВО</span><span>⬡ ПОСТОЯННАЯ ПРОКАЧКА</span></div>
+      Android: движение — виртуальный джойстик · умения — две кнопки справа. ПК: WASD / стрелки · Space или Q — слот 1 · E — слот 2 · P — пауза.
+    </div>
   </div>
 </div>
 
@@ -1001,7 +1062,7 @@
 
   // ===== SAFE META-PROGRESSION STORAGE =====
   const SAVE_KEY = 'neon_rift_chronicles_inf_v2';
-  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0, tree: {}, abilityLevels: { teleport: 1, repulse: 1, freeze: 1, dash: 1 }, unlockedAbilities: { dash: true }, equippedAbilities: ['dash', null], shipSkin: 0, skins: {} });
+  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0, tree: {}, abilityLevels: { teleport: 1, repulse: 1, freeze: 1, dash: 1, overdrive: 1, shield: 1 }, unlockedAbilities: { dash: true }, equippedAbilities: ['dash', null], shipSkin: 0, skins: {} });
   function loadSave() {
     try {
       const raw = window.localStorage ? window.localStorage.getItem(SAVE_KEY) : null;
@@ -1016,7 +1077,14 @@
     try { if (window.localStorage) window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
   }
   const save = loadSave();
-  const ABILITIES = { dash:{id:'dash',name:'Импульсный рывок',short:'РЫВОК',icon:'⚡',desc:'Короткий ускоренный бросок с окном неуязвимости.',color:'#22d3ee',cooldown:2.0,unlockCost:0}, teleport:{id:'teleport',name:'Разлом пространства',short:'РАЗЛОМ',icon:'🌀',desc:'Мгновенно переносит корабль в безопасную случайную точку арены.',color:'#c084fc',cooldown:14,unlockCost:90}, repulse:{id:'repulse',name:'Импульс отторжения',short:'ИМПУЛЬС',icon:'✴',desc:'Отбрасывает всех врагов в большом радиусе.',color:'#67e8f9',cooldown:11,unlockCost:85}, freeze:{id:'freeze',name:'Криоимпульс',short:'КРИО',icon:'❄',desc:'Ненадолго замораживает врагов вокруг корабля.',color:'#93c5fd',cooldown:13,unlockCost:85} };
+  const ABILITIES = {
+    dash:{id:'dash',name:'Импульсный рывок',short:'РЫВОК',icon:'⚡',desc:'Короткий ускоренный бросок с окном неуязвимости.',color:'#22d3ee',cooldown:2.0,unlockCost:0},
+    teleport:{id:'teleport',name:'Разлом пространства',short:'РАЗЛОМ',icon:'🌀',desc:'Мгновенно переносит корабль в безопасную случайную точку арены.',color:'#c084fc',cooldown:14,unlockCost:90},
+    repulse:{id:'repulse',name:'Импульс отторжения',short:'ИМПУЛЬС',icon:'✴',desc:'Отбрасывает всех врагов в большом радиусе.',color:'#67e8f9',cooldown:11,unlockCost:85},
+    freeze:{id:'freeze',name:'Криоимпульс',short:'КРИО',icon:'❄',desc:'Ненадолго замораживает врагов вокруг корабля.',color:'#93c5fd',cooldown:13,unlockCost:85},
+    overdrive:{id:'overdrive',name:'Овердрайв реактора',short:'ОВЕРДРАЙВ',icon:'☀',desc:'На несколько секунд ускоряет скорострельность корабля в 2,5 раза.',color:'#fde047',cooldown:22,unlockCost:85},
+    shield:{id:'shield',name:'Фазовый щит',short:'ЩИТ',icon:'⬡',desc:'Даёт короткое окно полной неуязвимости и отражает опасность визуальным контуром.',color:'#86efac',cooldown:18,unlockCost:85}
+  };
   save.unlockedAbilities = { dash:true, ...(save.unlockedAbilities || {}) };
   save.equippedAbilities = Array.isArray(save.equippedAbilities) ? [save.equippedAbilities[0] || null, save.equippedAbilities[1] || null] : ['dash',null];
   for(let i=0;i<2;i++){const id=save.equippedAbilities[i];if(id && (!ABILITIES[id] || !save.unlockedAbilities[id]))save.equippedAbilities[i]=null;}
@@ -1033,9 +1101,11 @@
   ];
 
   function refreshMenuBadges() {
-    document.getElementById('start-best').textContent = save.best;
-    document.getElementById('start-shards').textContent = save.shards;
-    document.getElementById('hangar-shards').textContent = save.shards;
+    document.getElementById('start-best').textContent=save.best;
+    document.getElementById('start-shards').textContent=save.shards;
+    document.getElementById('hangar-shards').textContent=save.shards;
+    const tech=document.getElementById('start-tech-count');if(tech)tech.textContent=Object.values(save.tree||{}).filter(Boolean).length;
+    const skins=document.getElementById('start-skin-count');if(skins)skins.textContent=(1+Object.values(save.skins||{}).filter(Boolean).length)+'/5';
   }
   refreshMenuBadges();
 
@@ -1077,7 +1147,13 @@
     {id:'repulse3',icon:'⚛',title:'Импульс III',desc:'Радиус и сила отбрасывания +35%.',cost:85,requires:['repulse2']},
     {id:'unlock_freeze',icon:'❄',title:'Открыть: Криоимпульс',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:85,requires:['core']},
     {id:'freeze2',icon:'🧊',title:'Крио II',desc:'Заморозка дольше, радиус +15%.',cost:55,requires:['unlock_freeze']},
-    {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['freeze2']},
+    {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['unlock_freeze']},
+    {id:'unlock_overdrive',icon:'☀',title:'Открыть: Овердрайв реактора',desc:'Временно увеличивает скорострельность в 2,5 раза.',cost:85,requires:['core']},
+    {id:'overdrive2',icon:'☀',title:'Овердрайв II',desc:'Длительность эффекта +1,5 сек.',cost:55,requires:['unlock_overdrive']},
+    {id:'overdrive3',icon:'☀',title:'Овердрайв III',desc:'Ещё +1,5 сек. действия и быстрее восстановление.',cost:85,requires:['overdrive2']},
+    {id:'unlock_shield',icon:'⬡',title:'Открыть: Фазовый щит',desc:'Дарует кратковременную полную неуязвимость.',cost:85,requires:['core']},
+    {id:'shield2',icon:'⬡',title:'Фазовый щит II',desc:'Продолжительность защиты +0,5 сек.',cost:55,requires:['unlock_shield']},
+    {id:'shield3',icon:'⬡',title:'Фазовый щит III',desc:'Продолжительность защиты ещё +0,5 сек. и откат короче.',cost:85,requires:['shield2']},
     {id:'dash2',icon:'➤',title:'Рывок II',desc:'Откат рывка −0,25 сек., волна сильнее.',cost:55,requires:['core']},
     {id:'dash3',icon:'⚡',title:'Рывок III',desc:'Откат ещё −0,25 сек., волна сильнее.',cost:85,requires:['dash2']}
   ];
@@ -1106,58 +1182,108 @@
     });
   }
   function drawShipPreview(root,previewIndex=save.shipSkin||0) {
-    const canvas=root.querySelector('#ship-preview');if(!canvas)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
-    const skin=SHIP_SKINS[previewIndex];root.querySelector('#skin-preview-name').textContent=skin.name+(previewIndex===save.shipSkin?' · УСТАНОВЛЕН':' · ПРЕДПРОСМОТР');root.querySelector('#skin-preview-desc').textContent=skin.desc;
-    const spr=Sprites.player;if(spr&&spr.complete&&spr.naturalWidth){ctx.save();ctx.translate(110,72);ctx.filter=skin.filter||'none';ctx.shadowBlur=25;ctx.shadowColor=skin.name==='Солнечный'?'#facc15':skin.name==='Плазменный'?'#e879f9':skin.name==='Изумрудный'?'#4ade80':skin.name==='Призрачный'?'#e2e8f0':'#22d3ee';ctx.drawImage(spr,-62,-62,124,124);ctx.restore();}else{ctx.fillStyle='#22d3ee';ctx.font='54px sans-serif';ctx.textAlign='center';ctx.fillText('✦',110,92);}
-    ctx.strokeStyle='rgba(34,211,238,.22)';ctx.beginPath();ctx.ellipse(110,75,88,56,0,0,Math.PI*2);ctx.stroke();
+    const canvas=root.querySelector('#ship-preview');if(!canvas)return;
+    const ctx=canvas.getContext('2d');if(!ctx)return;
+    const skin=SHIP_SKINS[previewIndex]||SHIP_SKINS[0];
+    const colors=['#22d3ee','#fbbf24','#e879f9','#4ade80','#e2e8f0'];
+    const glow=colors[previewIndex]||colors[0];
+    const hullLvl=save.hull||0,reactorLvl=save.reactor||0,engineLvl=save.engine||0,magnetLvl=save.magnet||0,drone=!!save.startDrone;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const bg=ctx.createRadialGradient(110,74,8,110,74,110);bg.addColorStop(0,'rgba(34,211,238,.13)');bg.addColorStop(1,'rgba(2,6,23,0)');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,220,150);ctx.save();ctx.translate(110,76);
+    ctx.strokeStyle='rgba(103,232,249,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,91,57,-.12,0,Math.PI*2);ctx.stroke();ctx.save();ctx.rotate(-.18);
+    const flame=(x,y,w,h,a)=>{const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,glow);g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x,y+h);ctx.lineTo(x+w/2,y);ctx.closePath();ctx.fill();ctx.globalAlpha=1;};
+    flame(-13,27,10,32,.8);flame(13,27,10,32,.8);if(engineLvl>=2){flame(-4,31,7,25,.55);flame(4,31,7,25,.55);}
+    ctx.shadowBlur=22;ctx.shadowColor=glow;const body=ctx.createLinearGradient(-42,-24,42,28);body.addColorStop(0,'#e2e8f0');body.addColorStop(.38,glow);body.addColorStop(1,'#14253d');
+    ctx.fillStyle=body;ctx.strokeStyle=glow;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(0,-55);ctx.lineTo(14,-24);ctx.lineTo(43,7);ctx.lineTo(34,28);ctx.lineTo(15,22);ctx.lineTo(0,39);ctx.lineTo(-15,22);ctx.lineTo(-34,28);ctx.lineTo(-43,7);ctx.lineTo(-14,-24);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(3,12,28,.92)';ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(9,-7);ctx.lineTo(0,10);ctx.lineTo(-9,-7);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=glow;ctx.globalAlpha=.95;ctx.beginPath();ctx.ellipse(0,9,5,9,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.moveTo(-27,4);ctx.lineTo(-14,-16);ctx.lineTo(-12,15);ctx.lineTo(-27,20);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(27,4);ctx.lineTo(14,-16);ctx.lineTo(12,15);ctx.lineTo(27,20);ctx.closePath();ctx.fill();
+    if(hullLvl>0){ctx.strokeStyle='rgba(226,232,240,.88)';ctx.lineWidth=1.5+hullLvl*.35;ctx.beginPath();ctx.moveTo(-37,5);ctx.lineTo(-29,27);ctx.lineTo(-14,25);ctx.moveTo(37,5);ctx.lineTo(29,27);ctx.lineTo(14,25);ctx.stroke();}
+    if(reactorLvl>0){ctx.fillStyle='#64748b';ctx.strokeStyle=glow;ctx.lineWidth=1.5;for(const side of [-1,1]){ctx.beginPath();ctx.rect(side*23-4,-4,8,19);ctx.fill();ctx.stroke();ctx.fillStyle=glow;ctx.beginPath();ctx.arc(side*23,5,2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#64748b';}}
+    if(magnetLvl>0){ctx.strokeStyle='rgba(192,132,252,.8)';ctx.lineWidth=1.2+magnetLvl*.22;ctx.beginPath();ctx.ellipse(0,0,54+magnetLvl*2,34+magnetLvl,0,0,Math.PI*2);ctx.stroke();for(let n=0;n<Math.min(4,magnetLvl);n++){const a=n*Math.PI/2;ctx.fillStyle='#c4b5fd';ctx.beginPath();ctx.arc(Math.cos(a)*54,Math.sin(a)*34,2.5,0,Math.PI*2);ctx.fill();}}
+    if(drone){ctx.fillStyle='#c4b5fd';ctx.strokeStyle='#e9d5ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(61,-23);ctx.lineTo(69,-18);ctx.lineTo(61,-12);ctx.lineTo(55,-18);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(196,181,253,.5)';ctx.beginPath();ctx.moveTo(42,-2);ctx.lineTo(58,-17);ctx.stroke();}
+    ctx.restore();ctx.restore();
+    ctx.fillStyle='#8da8c4';ctx.font='8px system-ui';ctx.textAlign='left';ctx.fillText('HULL '+hullLvl+'/5',8,139);ctx.textAlign='center';ctx.fillText('REACTOR '+reactorLvl+'/5',110,139);ctx.textAlign='right';ctx.fillText('ENGINE '+engineLvl+'/5',212,139);
+    root.querySelector('#skin-preview-name').textContent=skin.name+(previewIndex===save.shipSkin?' · УСТАНОВЛЕН':' · ПРЕДПРОСМОТР');
+    root.querySelector('#skin-preview-desc').textContent=skin.desc+' · модули показаны по текущим улучшениям';
   }
   function renderMetaSystems() {
-    const host = document.getElementById('hangar-extra');
-    if (!host) return;
-    host.innerHTML = '';
-    const tree = document.createElement('section'); tree.className = 'hangar-section';
-    tree.innerHTML = '<h3>ДЕРЕВО ТЕХНОЛОГИЙ</h3><p class="hangar-note">Узлы открываются последовательно. Купленные технологии сохраняются между забегами.</p><div class="tree-grid" id="tech-tree-grid"></div>';
-    host.appendChild(tree);
-    const grid = tree.querySelector('#tech-tree-grid');
-    TREE_NODES.forEach(node => {
-      const bought = !!save.tree[node.id];
-      const ready = node.requires.every(id => !!save.tree[id]);
-      const btn = document.createElement('button'); btn.type='button';
-      btn.className = 'tree-node' + (ready && !bought ? ' ready' : '');
-      btn.disabled = bought || !ready || save.shards < node.cost;
-      btn.innerHTML = '<strong>'+node.icon+' '+node.title+'</strong><small>'+node.desc+'</small><small>'+(bought?'ИЗУЧЕНО':(!ready?'НУЖНО: '+node.requires.join(', '):'ОСКОЛКИ: '+node.cost))+'</small>';
-      btn.addEventListener('click',()=>{
-        if(bought||!ready||save.shards<node.cost)return;
-        save.shards-=node.cost;save.tree[node.id]=true;
-        if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;
-        if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;
-        if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
-        if(node.id.startsWith('teleport'))save.abilityLevels.teleport=Math.max(save.abilityLevels.teleport,node.id==='teleport2'?2:3);
-        if(node.id.startsWith('repulse'))save.abilityLevels.repulse=Math.max(save.abilityLevels.repulse,node.id==='repulse2'?2:3);
-        if(node.id.startsWith('freeze'))save.abilityLevels.freeze=Math.max(save.abilityLevels.freeze,node.id==='freeze2'?2:3);
-        if(node.id.startsWith('dash'))save.abilityLevels.dash=Math.max(save.abilityLevels.dash,node.id==='dash2'?2:3);
-        persistSave();Sound.lvlUp();renderHangar();
-      });
-      grid.appendChild(btn);
+    const host=document.getElementById('hangar-extra');if(!host)return;host.innerHTML='';
+    const toolbar=document.createElement('div');toolbar.className='hangar-toolbar';
+    const tabs=document.createElement('div');tabs.className='hangar-tabs';tabs.setAttribute('role','tablist');
+    const tabContent=document.createElement('div');tabContent.className='hangar-tab-content';tabContent.id='hangar-tab-content';
+    const statsPanel=document.createElement('section');statsPanel.className='hangar-stats-panel';statsPanel.id='hangar-stats-panel';
+    const statsButton=document.createElement('button');statsButton.type='button';statsButton.className='hangar-stats-toggle';statsButton.textContent='ХАРАКТЕРИСТИКИ';
+    const tabDefs=[['special','СПЕЦ. УМЕНИЯ'],['basic','БАЗОВЫЕ УЛУЧШЕНИЯ'],['appearance','ВНЕШНИЙ ВИД']],panels={};
+    tabDefs.forEach(([id,label],index)=>{
+      const b=document.createElement('button');b.type='button';b.className='hangar-tab'+(index===0?' active':'');b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',index===0?'true':'false');
+      b.addEventListener('click',()=>{Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',active?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
+      tabs.appendChild(b);const panel=document.createElement('div');panel.className='hangar-tab-panel'+(index===0?' active':'');panel.dataset.tab=id;panels[id]=panel;tabContent.appendChild(panel);
     });
-    const abilitySection=document.createElement('section');abilitySection.className='hangar-section';
-    abilitySection.innerHTML='<h3>БОЕВАЯ КОНФИГУРАЦИЯ</h3><p class="hangar-note">В бою одновременно работают только два слота. Изначально открыт только стандартный рывок. Второй слот заполните после покупки нового умения.</p><div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="ability-catalog" id="ability-catalog"></div>';
-    host.appendChild(abilitySection);renderAbilityLoadout(abilitySection);
-    const skins = document.createElement('section'); skins.className='hangar-section';
-    skins.innerHTML='<h3>ВНЕШНИЙ ВИД КОРАБЛЯ</h3><div class="ship-preview-wrap"><canvas id="ship-preview" width="220" height="150"></canvas><div><strong id="skin-preview-name">Полярный</strong><p class="hangar-note" id="skin-preview-desc">Предпросмотр корпуса</p></div></div><div class="skin-grid" id="ship-skin-grid"></div>';
-    host.appendChild(skins);
-    drawShipPreview(skins);
-    const skinGrid=skins.querySelector('#ship-skin-grid');
+    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);host.append(toolbar,tabContent,statsPanel);
+    const makeSection=(parent,title,note)=>{const sec=document.createElement('section');sec.className='hangar-section';const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);if(note){const p=document.createElement('p');p.className='hangar-note';p.textContent=note;sec.appendChild(p);}parent.appendChild(sec);return sec;};
+    const buildTree=(parent,nodes,title,note)=>{
+      if(!nodes.length)return;const sec=makeSection(parent,title,note),grid=document.createElement('div');grid.className='tree-grid';sec.appendChild(grid);
+      nodes.forEach(node=>{
+        const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]),btn=document.createElement('button');btn.type='button';btn.className='tree-node'+(ready&&!bought?' ready':'');btn.disabled=bought||!ready||save.shards<node.cost;
+        const titleEl=document.createElement('strong');titleEl.textContent=node.icon+' '+node.title;const descEl=document.createElement('small');descEl.textContent=node.desc;const stateEl=document.createElement('small');stateEl.textContent=bought?'ИЗУЧЕНО':(!ready?'НУЖНО: '+node.requires.join(', '):'ОСКОЛКИ: '+node.cost);btn.append(titleEl,descEl,stateEl);
+        btn.addEventListener('click',()=>{
+          if(bought||!ready||save.shards<node.cost)return;save.shards-=node.cost;save.tree[node.id]=true;
+          if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
+          if(node.id==='unlock_overdrive')save.unlockedAbilities.overdrive=true;if(node.id==='unlock_shield')save.unlockedAbilities.shield=true;
+          if(node.id.startsWith('teleport'))save.abilityLevels.teleport=Math.max(save.abilityLevels.teleport,node.id==='teleport2'?2:3);
+          if(node.id.startsWith('repulse'))save.abilityLevels.repulse=Math.max(save.abilityLevels.repulse,node.id==='repulse2'?2:3);
+          if(node.id.startsWith('freeze'))save.abilityLevels.freeze=Math.max(save.abilityLevels.freeze,node.id==='freeze2'?2:3);
+          if(node.id.startsWith('dash'))save.abilityLevels.dash=Math.max(save.abilityLevels.dash,node.id==='dash2'?2:3);
+          if(node.id.startsWith('overdrive'))save.abilityLevels.overdrive=Math.max(save.abilityLevels.overdrive,node.id==='overdrive2'?2:3);
+          if(node.id.startsWith('shield'))save.abilityLevels.shield=Math.max(save.abilityLevels.shield,node.id==='shield2'?2:3);
+          persistSave();Sound.lvlUp();renderHangar();
+        });grid.appendChild(btn);
+      });
+    };
+    const specialNodes=TREE_NODES.filter(n=>n.id==='core'||/^(unlock_|dash|teleport|repulse|freeze|overdrive|shield)/.test(n.id));
+    const basicNodes=TREE_NODES.filter(n=>n.id.startsWith('arsenal'));
+    buildTree(panels.special,specialNodes,'ТЕХНОЛОГИИ СПЕЦИАЛЬНЫХ УМЕНИЙ','Сначала исследуйте ядро, затем открывайте умения и улучшайте их уровни.');
+    const abilitySection=makeSection(panels.special,'БОЕВАЯ КОНФИГУРАЦИЯ','В бою одновременно активны только два умения. Из коробки доступен только стандартный рывок.');
+    abilitySection.innerHTML+='<div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="ability-catalog" id="ability-catalog"></div>';
+    renderAbilityLoadout(abilitySection);
+    const basicSection=makeSection(panels.basic,'УСТАНОВЛЕННЫЕ МОДУЛИ','Покупки навсегда меняют параметры и внешний вид корабля.');
+    const list=document.getElementById('hangar-list');if(list){basicSection.appendChild(list);list.style.marginTop='8px';}
+    buildTree(panels.basic,basicNodes,'ОГНЕВАЯ СИСТЕМА','Постоянные бонусы к урону и скорострельности.');
+    const skinSection=makeSection(panels.appearance,'КОНФИГУРАТОР КОРПУСА','Сначала выберите вариант для предпросмотра. Покупка и установка выполняются отдельной кнопкой.');
+    skinSection.innerHTML+='<div class="ship-preview-wrap"><canvas id="ship-preview" width="220" height="150"></canvas><div><strong id="skin-preview-name">Полярный</strong><p class="hangar-note" id="skin-preview-desc">Предпросмотр корпуса</p></div></div><div class="skin-grid" id="ship-skin-grid"></div>';
+    drawShipPreview(skinSection);const skinGrid=skinSection.querySelector('#ship-skin-grid');
     SHIP_SKINS.forEach((skin,index)=>{
-      const owned=index===0||!!(save.skins&&save.skins[index]);
-      const card=document.createElement('div');card.className='skin-card'+(save.shipSkin===index?' selected':'');
-      const preview=document.createElement('button');preview.type='button';preview.className='skin-choice';
-      preview.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'УСТАНОВЛЕН':'ОТКРЫТ'):'ЗАКРЫТ')+'</small>';
-      preview.addEventListener('click',()=>{drawShipPreview(skins,index);skinGrid.querySelectorAll('.skin-card').forEach(x=>x.classList.remove('previewing'));card.classList.add('previewing');});
-      const action=document.createElement('button');action.type='button';action.className='slot-equip';action.textContent=owned?(save.shipSkin===index?'УСТАНОВЛЕН':'УСТАНОВИТЬ'):'КУПИТЬ · 💎 '+skin.cost;
-      action.disabled=save.shipSkin===index||(!owned&&save.shards<skin.cost);
+      const owned=index===0||!!(save.skins&&save.skins[index]),card=document.createElement('div');card.className='skin-card'+(save.shipSkin===index?' selected':'');
+      const preview=document.createElement('button');preview.type='button';preview.className='skin-choice';preview.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'УСТАНОВЛЕН':'ОТКРЫТ'):'ЗАКРЫТ')+'</small>';
+      preview.addEventListener('click',()=>{drawShipPreview(skinSection,index);skinGrid.querySelectorAll('.skin-card').forEach(x=>x.classList.remove('previewing'));card.classList.add('previewing');});
+      const action=document.createElement('button');action.type='button';action.className='slot-equip';action.textContent=owned?(save.shipSkin===index?'УСТАНОВЛЕН':'УСТАНОВИТЬ'):'КУПИТЬ · 💎 '+skin.cost;action.disabled=save.shipSkin===index||(!owned&&save.shards<skin.cost);
       action.addEventListener('click',()=>{if(!owned){if(save.shards<skin.cost)return;save.shards-=skin.cost;save.skins=save.skins||{};save.skins[index]=true;}save.shipSkin=index;persistSave();renderHangar();});
-      card.appendChild(preview);card.appendChild(action);skinGrid.appendChild(card);
+      card.append(preview,action);skinGrid.appendChild(card);
+    });
+    const technologies=()=>Object.values(save.tree||{}).filter(Boolean).length,ownedSkins=()=>1+Object.values(save.skins||{}).filter(Boolean).length;
+    const totalMods=()=>['hull','reactor','engine','magnet','startDrone'].reduce((n,k)=>n+(Number(save[k])||0),0);
+    const metric=(label,value,sub)=>{const d=document.createElement('div');d.className='ship-stat';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);if(sub){const sm=document.createElement('small');sm.textContent=sub;d.appendChild(sm);}return d;};
+    statsButton.addEventListener('click',()=>{
+      const open=!statsPanel.classList.contains('active');statsPanel.classList.toggle('active',open);tabContent.style.display=open?'none':'grid';tabs.style.display=open?'none':'grid';statsButton.textContent=open?'НАЗАД К МОДУЛЯМ':'ХАРАКТЕРИСТИКИ';if(!open)return;
+      statsPanel.innerHTML='';const hp=100+(save.hull||0)*20+(save.tree.arsenal3?8:0);
+      const dmg=(1+(save.reactor||0)*.15)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
+      const rate=3.1*(save.tree.arsenal2?1.08:1)*(save.tree.arsenal3?1.12:1),speed=280*(1+(save.engine||0)*.07),magnet=115*(1+(save.magnet||0)*.25);
+      const equipped=save.equippedAbilities.filter(Boolean).map(id=>ABILITIES[id]?.name||id),ownedAbilities=Object.keys(ABILITIES).filter(id=>save.unlockedAbilities[id]).length;
+      const h=document.createElement('div');h.className='hangar-stats-heading';h.textContent='БОЕВЫЕ ПАРАМЕТРЫ';statsPanel.appendChild(h);
+      const grid=document.createElement('div');grid.className='ship-stat-grid';
+      grid.append(metric('МАКС. ПРОЧНОСТЬ',String(hp),'Очки корпуса'));grid.append(metric('УРОН СНАРЯДА',(16*dmg).toFixed(1),'Базовый урон за выстрел'));
+      grid.append(metric('СКОРОСТРЕЛЬНОСТЬ',rate.toFixed(2)+'/с','Выстрелов в секунду'));grid.append(metric('СКОРОСТЬ',Math.round(speed)+' ед./с','Базовая скорость полёта'));
+      grid.append(metric('РАДИУС МАГНИТА',Math.round(magnet),'Дальность сбора опыта'));grid.append(metric('БОНУС К УРОНУ','+'+Math.round((dmg-1)*100)+'%','Реактор и огневая технология'));
+      grid.append(metric('ОСКОЛКИ',String(save.shards||0),'Доступно для модернизации'));grid.append(metric('РЕКОРД',String(save.best||0),'Лучший результат забега'));
+      grid.append(metric('ТЕХНОЛОГИИ',technologies()+'/'+TREE_NODES.length,'Изучено узлов дерева'));statsPanel.appendChild(grid);
+      const h2=document.createElement('div');h2.className='hangar-stats-heading';h2.textContent='КОМПЛЕКТАЦИЯ И ПРОГРЕСС';statsPanel.appendChild(h2);
+      const grid2=document.createElement('div');grid2.className='ship-stat-grid';
+      grid2.append(metric('УСТАНОВЛЕНО МОДУЛЕЙ',String(totalMods()),'Корпус, реактор, двигатель, магнит, дрон'));
+      grid2.append(metric('ОТКРЫТО УМЕНИЙ',ownedAbilities+'/'+Object.keys(ABILITIES).length,'Можно назначать в боевые слоты'));
+      grid2.append(metric('АКТИВНЫЕ СЛОТЫ',equipped.length+'/2',equipped.join(' · ')||'Нет назначенных умений'));
+      grid2.append(metric('СОБРАНО СКИНОВ',ownedSkins()+'/'+SHIP_SKINS.length,'Доступные корпуса'));statsPanel.appendChild(grid2);
     });
   }
 
@@ -1292,7 +1418,7 @@
       dashWaveLvl: 0,
       level: 1, xp: 0, xpNeed: 45,
       dashTimer: 0, dashCd: 0, dashCdMax: 2.0, dashDx: 0, dashDy: -1,
-      teleportCd: 0, repulseCd: 0, freezeCd: 0,
+      teleportCd: 0, repulseCd: 0, freezeCd: 0, overdriveCd: 0, shieldCd: 0,
       abilityLevels: { ...save.abilityLevels }, equippedAbilities: [...save.equippedAbilities], shipSkin: save.shipSkin || 0,
       dashCdMax: Math.max(1.25, 2.0 - Math.max(0, (save.abilityLevels.dash || 1)-1)*0.25)
     };
@@ -1549,9 +1675,35 @@
     let frozen=0; for(const e of enemies){if(Math.hypot(e.x-player.x,e.y-player.y)<radius){e.freezeTimer=Math.max(e.freezeTimer||0,3.2+(level-1)*.85);frozen++;}}
     player.freezeCd=Math.max(7, SUPER_COOLDOWNS.freeze-(level-1)*1.0); Sound.powerup(); showRadio(`КРИОИМПУЛЬС: ЗАМОРОЖЕНО ЦЕЛЕЙ — ${frozen}`,'#93c5fd');
   }
-  function activateAbility(slot){if(state!=='playing'||!player)return;const id=save.equippedAbilities[slot];if(!id)return;if(id==='dash')triggerDash();else if(id==='teleport')triggerTeleport();else if(id==='repulse')triggerRepulse();else if(id==='freeze')triggerFreeze();}
-  function refreshAbilityButtons(){for(let slot=0;slot<2;slot++){const el=document.getElementById(slot===0?'ability-slot-1':'ability-slot-2'),id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null;const icon=el.querySelector('.icon'),lbl=el.querySelector('.lbl'),cd=el.querySelector('.cd');icon.textContent=a?a.icon:'＋';lbl.textContent=a?a.short:'ПУСТО';const cdKey=id==='dash'?'dashCd':id?id+'Cd':null,remaining=cdKey?(player?.[cdKey]||0):0;cd.textContent=a?(remaining>0?remaining.toFixed(1)+'s':'ГОТОВО'):'АНГАР';el.disabled=!a;el.classList.toggle('cooldown',remaining>0);el.style.borderColor=a?a.color:'rgba(148,163,184,.2)';}}
-  for(const [slot,id] of [[0,'ability-slot-1'],[1,'ability-slot-2']]){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();activateAbility(slot);});}
+  function triggerOverdrive(){
+    if(state!=='playing'||!player||player.overdriveCd>0)return;
+    const level=player.abilityLevels.overdrive||1;overdriveTimer=Math.max(overdriveTimer,5.5+(level-1)*1.5);
+    player.overdriveCd=Math.max(12,22-(level-1)*2.5);addRipple(player.x,player.y,'#fde047',190+(level-1)*20);spawnBurst(player.x,player.y,'#fde047',24,220);
+    shakeMag=Math.max(shakeMag,5);Sound.powerup();showRadio('ОВЕРДРАЙВ: РЕАКТОР В РЕЖИМЕ ПРЕДЕЛЬНОЙ МОЩНОСТИ','#fde047');
+  }
+  function triggerShield(){
+    if(state!=='playing'||!player||player.shieldCd>0)return;
+    const level=player.abilityLevels.shield||1,duration=1.5+(level-1)*.5;player.invuln=Math.max(player.invuln,duration);
+    player.shieldCd=Math.max(10,18-(level-1)*2.5);addRipple(player.x,player.y,'#86efac',115+(level-1)*18);spawnBurst(player.x,player.y,'#86efac',18,180);
+    Sound.powerup();showRadio('ФАЗОВЫЙ ЩИТ: НЕУЯЗВИМОСТЬ АКТИВНА','#86efac');
+  }
+  function activateAbility(slot){
+    if(state!=='playing'||!player)return;const id=save.equippedAbilities[slot];if(!id)return;
+    if(id==='dash')triggerDash();else if(id==='teleport')triggerTeleport();else if(id==='repulse')triggerRepulse();else if(id==='freeze')triggerFreeze();else if(id==='overdrive')triggerOverdrive();else if(id==='shield')triggerShield();
+  }
+  function refreshAbilityButtons(){
+    for(let slot=0;slot<2;slot++){
+      const el=document.getElementById(slot===0?'ability-slot-1':'ability-slot-2'),id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null;if(!el)continue;
+      const icon=el.querySelector('.icon'),lbl=el.querySelector('.lbl'),cd=el.querySelector('.cd');
+      icon.textContent=a?a.icon:'＋';lbl.textContent=a?a.short:'ПУСТО';
+      const cdKey=id==='dash'?'dashCd':id?id+'Cd':null,remaining=cdKey?(player?.[cdKey]||0):0;
+      cd.textContent=a?(remaining>0?remaining.toFixed(1)+'s':'ГОТОВО'):'АНГАР';el.disabled=!a;el.classList.toggle('cooldown',remaining>0);
+      el.style.borderColor=a?a.color:'rgba(148,163,184,.2)';el.setAttribute('aria-label',a?('Слот '+(slot+1)+': '+a.name):('Боевой слот '+(slot+1)+': пусто'));
+    }
+  }
+  for(const [slot,id] of [[0,'ability-slot-1'],[1,'ability-slot-2']]){
+    const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();activateAbility(slot);},{passive:false});
+  }
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -2298,7 +2450,7 @@
         ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(player.angle);
         ctx.scale(1, 1 - Math.abs(player.bank) * 0.24);
         if (player.thrust > 0 || player.dashTimer > 0) {
-          const fl = (player.dashTimer > 0 ? 22 : 12) + Math.random() * 6;
+          const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
           ctx.fillStyle = player.dashTimer > 0 ? '#fde047' : '#00f0ff';
           ctx.beginPath(); ctx.moveTo(-15, -9); ctx.lineTo(-15 - fl, -7); ctx.lineTo(-15, -5); ctx.fill();
           ctx.beginPath(); ctx.moveTo(-15, 5); ctx.lineTo(-15 - fl, 7); ctx.lineTo(-15, 9); ctx.fill();
@@ -2315,6 +2467,9 @@
           ctx.fillStyle = '#e0f2fe'; ctx.fillRect(18, -2, 8, 4);
         }
         const skin=SHIP_SKINS[player.shipSkin||0];ctx.save();if(skin&&skin.filter!=='none')ctx.filter=skin.filter;ctx.drawImage(Sprites.player,-40,-40);ctx.restore();
+        if((save.hull||0)>0){ctx.strokeStyle='rgba(226,232,240,.72)';ctx.lineWidth=1+(save.hull||0)*.35;ctx.beginPath();ctx.moveTo(-31,7);ctx.lineTo(-23,25);ctx.lineTo(-10,22);ctx.moveTo(31,7);ctx.lineTo(23,25);ctx.lineTo(10,22);ctx.stroke();}
+        if((save.reactor||0)>0){ctx.fillStyle='#67e8f9';for(const side of [-1,1]){ctx.beginPath();ctx.arc(side*(19+(save.reactor||0)),5,2+(save.reactor||0)*.35,0,Math.PI*2);ctx.fill();}}
+        if((save.magnet||0)>0){ctx.strokeStyle='rgba(192,132,252,.42)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,29+(save.magnet||0)*1.5,22+(save.magnet||0),0,0,Math.PI*2);ctx.stroke();}
         if (player.lightningLvl > 0) {
           ctx.strokeStyle = 'rgba(125,211,252,0.45)'; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
@@ -2346,16 +2501,12 @@
     }
   }
 
-  let lastTs = performance.now();
-  function loop(ts) {
-    const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
-    lastTs = ts;
-    try {
-      if (state === 'playing') update(dt);
-    } catch (e) {}
-    try {
-      render();
-    } catch (e) {}
+  let lastTs=performance.now(),lastRenderTs=0;
+  function loop(ts){
+    const dt=Math.min(0.05,Math.max(0.001,(ts-lastTs)/1000));lastTs=ts;
+    try{if(state==='playing')update(dt);}catch(e){}
+    const renderInterval=state==='playing'?0:(state==='paused'?1000/20:1000/30);
+    if(renderInterval===0||ts-lastRenderTs>=renderInterval){try{render();}catch(e){}lastRenderTs=ts;}
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
