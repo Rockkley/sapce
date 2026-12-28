@@ -444,7 +444,7 @@
   }
 
   .hangar-extra { margin-top:12px; display:grid; gap:12px; }
-  .loadout-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}.loadout-slot{border:1px solid rgba(103,232,249,.35);border-radius:12px;padding:10px;background:linear-gradient(145deg,rgba(8,47,73,.45),rgba(15,23,42,.75));text-align:left;min-width:0;}.loadout-slot strong,.loadout-slot small,.slot-label{display:block;overflow-wrap:anywhere;}.slot-label{font-size:8px;letter-spacing:1px;color:#67e8f9;margin-bottom:6px;}.loadout-slot strong{font-size:11px;margin-bottom:5px;}.loadout-slot small{font-size:9px;color:#9ca3af;line-height:1.4;}.slot-remove,.slot-equip{border:1px solid rgba(103,232,249,.24);background:rgba(8,47,73,.35);color:#cffafe;border-radius:8px;padding:7px;font-size:9px;font-weight:800;}.slot-remove{margin-top:8px;width:100%;}.ability-catalog{display:grid;gap:8px;}.ability-card{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;background:rgba(15,23,42,.65);text-align:left;}.ability-card.locked{opacity:.82;border-style:dashed;}.ability-card-head{display:flex;align-items:center;gap:9px;}.ability-icon{font-size:25px;}.ability-card-head strong,.ability-card-head small{display:block;}.ability-card-head strong{font-size:11px;}.ability-card-head small{font-size:9px;color:#94a3b8;margin-top:3px;}.ability-card p{font-size:10px;line-height:1.4;color:#cbd5e1;margin:7px 0;}.ability-actions{display:flex;gap:6px;flex-wrap:wrap;}.ability-actions button{flex:1;min-width:105px;}.ship-preview-wrap{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:radial-gradient(ellipse,rgba(34,211,238,.1),rgba(15,23,42,.65));padding:8px;margin-bottom:10px;text-align:left;}#ship-preview{width:54%;max-width:220px;height:auto;filter:drop-shadow(0 0 12px rgba(34,211,238,.25));}.skin-choice{text-align:center;}
+  .loadout-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}.loadout-slot{border:1px solid rgba(103,232,249,.35);border-radius:12px;padding:10px;background:linear-gradient(145deg,rgba(8,47,73,.45),rgba(15,23,42,.75));text-align:left;min-width:0;}.loadout-slot strong,.loadout-slot small,.slot-label{display:block;overflow-wrap:anywhere;}.slot-label{font-size:8px;letter-spacing:1px;color:#67e8f9;margin-bottom:6px;}.loadout-slot strong{font-size:11px;margin-bottom:5px;}.loadout-slot small{font-size:9px;color:#9ca3af;line-height:1.4;}.slot-remove,.slot-equip{border:1px solid rgba(103,232,249,.24);background:rgba(8,47,73,.35);color:#cffafe;border-radius:8px;padding:7px;font-size:9px;font-weight:800;}.slot-remove{margin-top:8px;width:100%;}.ability-catalog{display:grid;gap:8px;}.ability-card{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;background:rgba(15,23,42,.65);text-align:left;}.ability-card.locked{opacity:.82;border-style:dashed;}.ability-card-head{display:flex;align-items:center;gap:9px;}.ability-icon{font-size:25px;}.ability-card-head strong,.ability-card-head small{display:block;}.ability-card-head strong{font-size:11px;}.ability-card-head small{font-size:9px;color:#94a3b8;margin-top:3px;}.ability-card p{font-size:10px;line-height:1.4;color:#cbd5e1;margin:7px 0;}.ability-actions{display:flex;gap:6px;flex-wrap:wrap;}.ability-actions button{flex:1;min-width:105px;}.ship-preview-wrap{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:radial-gradient(ellipse,rgba(34,211,238,.1),rgba(15,23,42,.65));padding:8px;margin-bottom:10px;text-align:left;}#ship-preview{width:54%;max-width:220px;height:auto;filter:drop-shadow(0 0 12px rgba(34,211,238,.25));}.skin-choice{text-align:center;width:100%;}.skin-card{display:grid;gap:5px;border:1px solid rgba(148,163,184,.15);border-radius:10px;padding:6px;background:rgba(15,23,42,.45);}.skin-card.selected,.skin-card.previewing{border-color:rgba(103,232,249,.55);background:rgba(8,145,178,.1);}.skin-card .slot-equip{width:100%;}
   .hangar-section { border:1px solid rgba(0,240,255,.2); border-radius:12px; padding:12px; background:rgba(3,9,22,.62); }
   .hangar-section h3 { margin:0 0 9px; font-size:13px; letter-spacing:1px; color:#9eeeff; }
   .tree-grid,.skin-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -1100,14 +1100,14 @@
       const card=document.createElement('article');card.className='ability-card '+(unlocked?'unlocked':'locked');
       card.innerHTML='<div class="ability-card-head"><span class="ability-icon" style="color:'+a.color+'">'+a.icon+'</span><div><strong>'+a.name+'</strong><small>УР. '+level+' · БАЗОВЫЙ ОТКАТ '+a.cooldown+' С</small></div></div><p>'+a.desc+'</p>';
       const controls=document.createElement('div');controls.className='ability-actions';
-      if(!unlocked){const buy=document.createElement('button');buy.className='buy-btn';buy.textContent='ОТКРЫТЬ · 💎 '+a.unlockCost;buy.disabled=save.shards<a.unlockCost;buy.addEventListener('click',()=>{if(save.shards<a.unlockCost)return;save.shards-=a.unlockCost;save.unlockedAbilities[a.id]=true;persistSave();Sound.lvlUp();renderHangar();});controls.appendChild(buy);}
+      if(!unlocked){const note=document.createElement('small');note.className='hangar-note';note.textContent='ДОСТУПНО ЧЕРЕЗ ДЕРЕВО ТЕХНОЛОГИЙ';controls.appendChild(note);}
       else [0,1].forEach(slot=>{const b=document.createElement('button');b.className='slot-equip';b.textContent=save.equippedAbilities[slot]===a.id?'В СЛОТЕ '+(slot+1):'УСТАНОВИТЬ · СЛОТ '+(slot+1);b.disabled=save.equippedAbilities[slot]===a.id||save.equippedAbilities[1-slot]===a.id;b.addEventListener('click',()=>{save.equippedAbilities[slot]=a.id;persistSave();renderHangar();});controls.appendChild(b);});
       card.appendChild(controls);catalog.appendChild(card);
     });
   }
-  function drawShipPreview(root) {
+  function drawShipPreview(root,previewIndex=save.shipSkin||0) {
     const canvas=root.querySelector('#ship-preview');if(!canvas)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
-    const skin=SHIP_SKINS[save.shipSkin||0];root.querySelector('#skin-preview-name').textContent=skin.name;root.querySelector('#skin-preview-desc').textContent=skin.desc;
+    const skin=SHIP_SKINS[previewIndex];root.querySelector('#skin-preview-name').textContent=skin.name+(previewIndex===save.shipSkin?' · УСТАНОВЛЕН':' · ПРЕДПРОСМОТР');root.querySelector('#skin-preview-desc').textContent=skin.desc;
     const spr=Sprites.player;if(spr&&spr.complete&&spr.naturalWidth){ctx.save();ctx.translate(110,72);ctx.filter=skin.filter||'none';ctx.shadowBlur=25;ctx.shadowColor=skin.name==='Солнечный'?'#facc15':skin.name==='Плазменный'?'#e879f9':skin.name==='Изумрудный'?'#4ade80':skin.name==='Призрачный'?'#e2e8f0':'#22d3ee';ctx.drawImage(spr,-62,-62,124,124);ctx.restore();}else{ctx.fillStyle='#22d3ee';ctx.font='54px sans-serif';ctx.textAlign='center';ctx.fillText('✦',110,92);}
     ctx.strokeStyle='rgba(34,211,238,.22)';ctx.beginPath();ctx.ellipse(110,75,88,56,0,0,Math.PI*2);ctx.stroke();
   }
@@ -1150,15 +1150,14 @@
     const skinGrid=skins.querySelector('#ship-skin-grid');
     SHIP_SKINS.forEach((skin,index)=>{
       const owned=index===0||!!(save.skins&&save.skins[index]);
-      const btn=document.createElement('button');btn.type='button';
-      btn.className='skin-choice'+(save.shipSkin===index?' selected':'');
-      btn.disabled=!owned&&save.shards<skin.cost;
-      btn.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'ВЫБРАН':'ВЫБРАТЬ'):'💎 '+skin.cost)+'</small>';
-      btn.addEventListener('click',()=>{
-        if(!owned){if(save.shards<skin.cost)return;save.shards-=skin.cost;save.skins=save.skins||{};save.skins[index]=true;}
-        save.shipSkin=index;persistSave();renderHangar();
-      });
-      skinGrid.appendChild(btn);
+      const card=document.createElement('div');card.className='skin-card'+(save.shipSkin===index?' selected':'');
+      const preview=document.createElement('button');preview.type='button';preview.className='skin-choice';
+      preview.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'УСТАНОВЛЕН':'ОТКРЫТ'):'ЗАКРЫТ')+'</small>';
+      preview.addEventListener('click',()=>{drawShipPreview(skins,index);skinGrid.querySelectorAll('.skin-card').forEach(x=>x.classList.remove('previewing'));card.classList.add('previewing');});
+      const action=document.createElement('button');action.type='button';action.className='slot-equip';action.textContent=owned?(save.shipSkin===index?'УСТАНОВЛЕН':'УСТАНОВИТЬ'):'КУПИТЬ · 💎 '+skin.cost;
+      action.disabled=save.shipSkin===index||(!owned&&save.shards<skin.cost);
+      action.addEventListener('click',()=>{if(!owned){if(save.shards<skin.cost)return;save.shards-=skin.cost;save.skins=save.skins||{};save.skins[index]=true;}save.shipSkin=index;persistSave();renderHangar();});
+      card.appendChild(preview);card.appendChild(action);skinGrid.appendChild(card);
     });
   }
 
@@ -1552,7 +1551,7 @@
   }
   function activateAbility(slot){if(state!=='playing'||!player)return;const id=save.equippedAbilities[slot];if(!id)return;if(id==='dash')triggerDash();else if(id==='teleport')triggerTeleport();else if(id==='repulse')triggerRepulse();else if(id==='freeze')triggerFreeze();}
   function refreshAbilityButtons(){for(let slot=0;slot<2;slot++){const el=document.getElementById(slot===0?'ability-slot-1':'ability-slot-2'),id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null;const icon=el.querySelector('.icon'),lbl=el.querySelector('.lbl'),cd=el.querySelector('.cd');icon.textContent=a?a.icon:'＋';lbl.textContent=a?a.short:'ПУСТО';const cdKey=id==='dash'?'dashCd':id?id+'Cd':null,remaining=cdKey?(player?.[cdKey]||0):0;cd.textContent=a?(remaining>0?remaining.toFixed(1)+'s':'ГОТОВО'):'АНГАР';el.disabled=!a;el.classList.toggle('cooldown',remaining>0);el.style.borderColor=a?a.color:'rgba(148,163,184,.2)';}}
-  for(const [slot,id] of [[0,'ability-slot-1'],[1,'ability-slot-2']]){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();activateAbility(slot);});el.addEventListener('click',e=>{e.preventDefault();activateAbility(slot);});}
+  for(const [slot,id] of [[0,'ability-slot-1'],[1,'ability-slot-2']]){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();activateAbility(slot);});}
 
   const keys = {};
   window.addEventListener('keydown', e => {
