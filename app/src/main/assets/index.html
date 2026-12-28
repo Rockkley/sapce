@@ -317,10 +317,12 @@
   .super-btn .cd { font-size:8px; color:#cbd5e1; }
   .super-btn:active { transform:scale(.94); }
   .super-btn.cooldown { opacity:.58; }
-  #teleport-btn { bottom:calc(118px + var(--sab)); border-color:rgba(168,85,247,.55); }
-  #repulse-btn { bottom:calc(178px + var(--sab)); border-color:rgba(0,240,255,.5); }
-  #freeze-btn { bottom:calc(238px + var(--sab)); border-color:rgba(125,211,252,.55); }
-  @media (max-height: 500px) { .super-btn { width:50px;height:46px;right:calc(16px + var(--sar)); } #teleport-btn{bottom:calc(96px + var(--sab))} #repulse-btn{bottom:calc(148px + var(--sab))} #freeze-btn{bottom:calc(200px + var(--sab))} }
+  .ability-slot-btn { bottom:calc(28px + var(--sab)); width:70px;height:64px; border-radius:18px; border-color:rgba(34,211,238,.55); background:linear-gradient(155deg,rgba(12,27,49,.97),rgba(5,10,25,.96)); }
+  #ability-slot-1 { right:calc(20px + var(--sar)); }
+  #ability-slot-2 { right:calc(100px + var(--sar)); border-color:rgba(192,132,252,.55); }
+  .ability-slot-btn .icon { font-size:22px; }.ability-slot-btn .lbl { font-size:8px; }
+  .ability-slot-btn:disabled { opacity:.35; }
+  @media (max-height: 500px) { .ability-slot-btn { width:58px;height:52px;bottom:calc(18px + var(--sab)); } #ability-slot-1{right:calc(12px + var(--sar));} #ability-slot-2{right:calc(78px + var(--sar));} }
 
   /* ===== OVERLAYS (ONLY #start-screen visible on load) ===== */
   .overlay {
@@ -334,7 +336,15 @@
     background: radial-gradient(circle at 50% 42%, rgba(9, 14, 28, 0.5), rgba(5, 8, 20, 0.86));
     pointer-events: auto;
   }
-  #start-screen { display: flex; }
+  #start-screen { display: flex; background:radial-gradient(ellipse at 50% 15%,rgba(14,116,144,.22),transparent 48%),radial-gradient(circle at 50% 80%,rgba(91,33,182,.2),rgba(3,7,18,.96) 68%); }
+  #start-screen .card { width:min(430px,94vw); border:1px solid rgba(103,232,249,.35); border-top:2px solid #67e8f9; border-radius:26px; background:linear-gradient(160deg,rgba(12,25,48,.96),rgba(5,10,25,.97)); box-shadow:0 25px 80px rgba(0,0,0,.55),0 0 45px rgba(34,211,238,.1); }
+  #start-screen h1 { background:linear-gradient(90deg,#f0fdff,#67e8f9,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent; }
+  .menu-ship-art {height:125px;position:relative;margin:4px auto 13px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse,rgba(34,211,238,.13),transparent 68%);}
+  .menu-ship {font-size:72px;color:#a5f3fc;text-shadow:0 0 12px #22d3ee,0 0 36px #0891b2;z-index:1;transform:rotate(-20deg);}
+  .menu-orbit {position:absolute;border:1px solid rgba(103,232,249,.3);border-radius:50%;width:145px;height:55px;transform:rotate(-25deg);}.orbit-b{width:190px;height:72px;transform:rotate(32deg);border-color:rgba(192,132,252,.25);}
+  .menu-star {position:absolute;color:#e0f2fe;text-shadow:0 0 10px #67e8f9;font-size:20px;}.star-a{left:22%;top:18%;}.star-b{right:20%;bottom:15%;font-size:28px;}
+  .menu-feature-row {display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;}.menu-feature-row span{font-size:8px;letter-spacing:.6px;color:#a5f3fc;border:1px solid rgba(103,232,249,.2);border-radius:99px;padding:6px 9px;background:rgba(34,211,238,.06);}
+  #start-screen .cta {box-shadow:0 7px 25px rgba(6,182,212,.22);background:linear-gradient(120deg,#0891b2,#67e8f9);border-radius:15px;} #start-screen .cta-sec{border-radius:15px;border-color:rgba(192,132,252,.35);background:rgba(91,33,182,.12);color:#e9d5ff;}
 
   .card {
     width: min(390px, 94vw);
@@ -434,6 +444,7 @@
   }
 
   .hangar-extra { margin-top:12px; display:grid; gap:12px; }
+  .loadout-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}.loadout-slot{border:1px solid rgba(103,232,249,.35);border-radius:12px;padding:10px;background:linear-gradient(145deg,rgba(8,47,73,.45),rgba(15,23,42,.75));text-align:left;min-width:0;}.loadout-slot strong,.loadout-slot small,.slot-label{display:block;overflow-wrap:anywhere;}.slot-label{font-size:8px;letter-spacing:1px;color:#67e8f9;margin-bottom:6px;}.loadout-slot strong{font-size:11px;margin-bottom:5px;}.loadout-slot small{font-size:9px;color:#9ca3af;line-height:1.4;}.slot-remove,.slot-equip{border:1px solid rgba(103,232,249,.24);background:rgba(8,47,73,.35);color:#cffafe;border-radius:8px;padding:7px;font-size:9px;font-weight:800;}.slot-remove{margin-top:8px;width:100%;}.ability-catalog{display:grid;gap:8px;}.ability-card{border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;background:rgba(15,23,42,.65);text-align:left;}.ability-card.locked{opacity:.82;border-style:dashed;}.ability-card-head{display:flex;align-items:center;gap:9px;}.ability-icon{font-size:25px;}.ability-card-head strong,.ability-card-head small{display:block;}.ability-card-head strong{font-size:11px;}.ability-card-head small{font-size:9px;color:#94a3b8;margin-top:3px;}.ability-card p{font-size:10px;line-height:1.4;color:#cbd5e1;margin:7px 0;}.ability-actions{display:flex;gap:6px;flex-wrap:wrap;}.ability-actions button{flex:1;min-width:105px;}.ship-preview-wrap{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:radial-gradient(ellipse,rgba(34,211,238,.1),rgba(15,23,42,.65));padding:8px;margin-bottom:10px;text-align:left;}#ship-preview{width:54%;max-width:220px;height:auto;filter:drop-shadow(0 0 12px rgba(34,211,238,.25));}.skin-choice{text-align:center;}
   .hangar-section { border:1px solid rgba(0,240,255,.2); border-radius:12px; padding:12px; background:rgba(3,9,22,.62); }
   .hangar-section h3 { margin:0 0 9px; font-size:13px; letter-spacing:1px; color:#9eeeff; }
   .tree-grid,.skin-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -571,7 +582,9 @@
     <div id="radio-text"></div>
   </div>
 
-  <button id="dash-btn" type="button" aria-label="Рывок">
+  <button id="ability-slot-1" class="super-btn ability-slot-btn" type="button" aria-label="Боевой слот 1"><span class="icon">⚡</span><span class="lbl">РЫВОК</span><span class="cd">ГОТОВО</span></button>
+  <button id="ability-slot-2" class="super-btn ability-slot-btn" type="button" aria-label="Боевой слот 2"><span class="icon">＋</span><span class="lbl">ПУСТО</span><span class="cd">АНГАР</span></button>
+  <button id="dash-btn" type="button" aria-label="Рывок" style="display:none">
     <svg viewBox="0 0 80 80">
       <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4.5"/>
       <circle id="dash-arc" cx="40" cy="40" r="36" fill="none" stroke="#00f0ff" stroke-width="4.5"
@@ -580,9 +593,7 @@
     <span class="icon">⚡</span>
     <span class="lbl">РЫВОК</span>
   </button>
-  <button id="teleport-btn" class="super-btn" type="button" aria-label="Разлом пространства"><span class="icon">🌀</span><span class="lbl">РАЗЛОМ</span><span class="cd"></span></button>
-  <button id="repulse-btn" class="super-btn" type="button" aria-label="Импульс отторжения"><span class="icon">✴</span><span class="lbl">ИМПУЛЬС</span><span class="cd"></span></button>
-  <button id="freeze-btn" class="super-btn" type="button" aria-label="Криоимпульс"><span class="icon">❄</span><span class="lbl">КРИО</span><span class="cd"></span></button>
+
 </div>
 
 <!-- Start Screen (ONLY visible overlay on load) -->
@@ -597,7 +608,9 @@
     </div>
     <button id="btn-start" class="cta" type="button">ИГРАТЬ</button>
     <button id="btn-hangar" class="cta-sec" type="button">🛠 АНГАР</button>
-    <div class="hint">Android: плавающий джойстик касанием · справа — ⚡ РЫВОК<br>ПК: WASD / Стрелки · Space / Shift — рывок · P — пауза</div>
+    <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship">✦</div><div class="menu-star star-a">✧</div><div class="menu-star star-b">·</div></div>
+    <div class="menu-feature-row"><span>✦ 2 БОЕВЫХ СЛОТА</span><span>◈ ДЕРЕВО ТЕХНОЛОГИЙ</span></div>
+    <div class="hint">Android: джойстик слева · два выбранных умения справа<br>ПК: WASD / стрелки · Space — слот 1 · Q — слот 2 · P — пауза</div>
   </div>
 </div>
 
@@ -988,7 +1001,7 @@
 
   // ===== SAFE META-PROGRESSION STORAGE =====
   const SAVE_KEY = 'neon_rift_chronicles_inf_v2';
-  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0, tree: {}, abilityLevels: { teleport: 1, repulse: 1, freeze: 1, dash: 1 }, shipSkin: 0 });
+  const defaultSave = () => ({ best: 0, shards: 0, hull: 0, reactor: 0, engine: 0, magnet: 0, startDrone: 0, tree: {}, abilityLevels: { teleport: 1, repulse: 1, freeze: 1, dash: 1 }, unlockedAbilities: { dash: true }, equippedAbilities: ['dash', null], shipSkin: 0, skins: {} });
   function loadSave() {
     try {
       const raw = window.localStorage ? window.localStorage.getItem(SAVE_KEY) : null;
@@ -996,13 +1009,20 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return defaultSave();
       const base = defaultSave();
-      return { ...base, ...parsed, tree: { ...base.tree, ...(parsed.tree || {}) }, abilityLevels: { ...base.abilityLevels, ...(parsed.abilityLevels || {}) } };
+      return { ...base, ...parsed, tree: { ...base.tree, ...(parsed.tree || {}) }, abilityLevels: { ...base.abilityLevels, ...(parsed.abilityLevels || {}) }, unlockedAbilities: { dash: true, ...(parsed.unlockedAbilities || {}) }, equippedAbilities: Array.isArray(parsed.equippedAbilities) ? [parsed.equippedAbilities[0] || null, parsed.equippedAbilities[1] || null] : ['dash', null], skins: { ...(parsed.skins || {}) } };
     } catch (e) { return defaultSave(); }
   }
   function persistSave() {
     try { if (window.localStorage) window.localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
   }
   const save = loadSave();
+  const ABILITIES = { dash:{id:'dash',name:'Импульсный рывок',short:'РЫВОК',icon:'⚡',desc:'Короткий ускоренный бросок с окном неуязвимости.',color:'#22d3ee',cooldown:2.0,unlockCost:0}, teleport:{id:'teleport',name:'Разлом пространства',short:'РАЗЛОМ',icon:'🌀',desc:'Мгновенно переносит корабль в безопасную случайную точку арены.',color:'#c084fc',cooldown:14,unlockCost:90}, repulse:{id:'repulse',name:'Импульс отторжения',short:'ИМПУЛЬС',icon:'✴',desc:'Отбрасывает всех врагов в большом радиусе.',color:'#67e8f9',cooldown:11,unlockCost:85}, freeze:{id:'freeze',name:'Криоимпульс',short:'КРИО',icon:'❄',desc:'Ненадолго замораживает врагов вокруг корабля.',color:'#93c5fd',cooldown:13,unlockCost:85} };
+  save.unlockedAbilities = { dash:true, ...(save.unlockedAbilities || {}) };
+  save.equippedAbilities = Array.isArray(save.equippedAbilities) ? [save.equippedAbilities[0] || null, save.equippedAbilities[1] || null] : ['dash',null];
+  for(let i=0;i<2;i++){const id=save.equippedAbilities[i];if(id && (!ABILITIES[id] || !save.unlockedAbilities[id]))save.equippedAbilities[i]=null;}
+  if(!save.equippedAbilities[0]&&!save.equippedAbilities[1])save.equippedAbilities[0]='dash';
+  if(save.equippedAbilities[0]===save.equippedAbilities[1])save.equippedAbilities[1]=null;
+  persistSave();
 
   const HANGAR_ITEMS = [
     { key: 'hull',       icon: '🛡️', title: 'Корпус',         desc: '+20 макс. HP за уровень',     max: 5, baseCost: 15 },
@@ -1049,11 +1069,14 @@
     {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Открывает продвинутые ветки развития.',cost:35,requires:[]},
     {id:'arsenal2',icon:'⚔',title:'Арсенал II',desc:'+12% урон и +8% скорострельность.',cost:55,requires:['core']},
     {id:'arsenal3',icon:'☄',title:'Арсенал III',desc:'Ещё +18% урон и +12% скорострельность.',cost:90,requires:['arsenal2']},
-    {id:'teleport2',icon:'🌀',title:'Разлом II',desc:'Откат −1,5 сек., неуязвимость дольше.',cost:55,requires:['core']},
+    {id:'unlock_teleport',icon:'🌀',title:'Открыть: Разлом пространства',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:90,requires:['core']},
+    {id:'teleport2',icon:'🌌',title:'Разлом II',desc:'Откат −1,5 сек., неуязвимость дольше.',cost:55,requires:['unlock_teleport']},
     {id:'teleport3',icon:'🌌',title:'Разлом III',desc:'Откат ещё −1,5 сек., шире выбор точки.',cost:85,requires:['teleport2']},
-    {id:'repulse2',icon:'💠',title:'Импульс II',desc:'Радиус и сила отбрасывания +20%.',cost:55,requires:['core']},
+    {id:'unlock_repulse',icon:'💠',title:'Открыть: Импульс отторжения',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:85,requires:['core']},
+    {id:'repulse2',icon:'⚛',title:'Импульс II',desc:'Радиус и сила отбрасывания +20%.',cost:55,requires:['unlock_repulse']},
     {id:'repulse3',icon:'⚛',title:'Импульс III',desc:'Радиус и сила отбрасывания +35%.',cost:85,requires:['repulse2']},
-    {id:'freeze2',icon:'❄',title:'Крио II',desc:'Заморозка дольше, радиус +15%.',cost:55,requires:['core']},
+    {id:'unlock_freeze',icon:'❄',title:'Открыть: Криоимпульс',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:85,requires:['core']},
+    {id:'freeze2',icon:'🧊',title:'Крио II',desc:'Заморозка дольше, радиус +15%.',cost:55,requires:['unlock_freeze']},
     {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['freeze2']},
     {id:'dash2',icon:'➤',title:'Рывок II',desc:'Откат рывка −0,25 сек., волна сильнее.',cost:55,requires:['core']},
     {id:'dash3',icon:'⚡',title:'Рывок III',desc:'Откат ещё −0,25 сек., волна сильнее.',cost:85,requires:['dash2']}
@@ -1065,6 +1088,29 @@
     {name:'Изумрудный',desc:'Зелёный спектр',filter:'hue-rotate(75deg) saturate(1.5)',cost:65},
     {name:'Призрачный',desc:'Серебристый корпус',filter:'grayscale(1) brightness(1.35)',cost:85}
   ];
+  function renderAbilityLoadout(root) {
+    const catalog=root.querySelector('#ability-catalog');
+    for(let slot=0;slot<2;slot++){
+      const id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null,el=root.querySelector('#loadout-slot-'+slot);
+      el.innerHTML='<span class="slot-label">БОЕВОЙ СЛОТ '+(slot+1)+'</span><strong>'+(a?a.icon+' '+a.name:'＋ ПУСТОЙ СЛОТ')+'</strong><small>'+(a?a.desc:'Выберите купленное умение из списка ниже.')+'</small>';
+      if(a){const remove=document.createElement('button');remove.className='slot-remove';remove.textContent='ОСВОБОДИТЬ';remove.addEventListener('click',()=>{save.equippedAbilities[slot]=null;if(!save.equippedAbilities[0]&&!save.equippedAbilities[1])save.equippedAbilities[slot]='dash';persistSave();renderHangar();});el.appendChild(remove);}
+    }
+    Object.values(ABILITIES).forEach(a=>{
+      const unlocked=!!save.unlockedAbilities[a.id],level=save.abilityLevels[a.id]||1;
+      const card=document.createElement('article');card.className='ability-card '+(unlocked?'unlocked':'locked');
+      card.innerHTML='<div class="ability-card-head"><span class="ability-icon" style="color:'+a.color+'">'+a.icon+'</span><div><strong>'+a.name+'</strong><small>УР. '+level+' · БАЗОВЫЙ ОТКАТ '+a.cooldown+' С</small></div></div><p>'+a.desc+'</p>';
+      const controls=document.createElement('div');controls.className='ability-actions';
+      if(!unlocked){const buy=document.createElement('button');buy.className='buy-btn';buy.textContent='ОТКРЫТЬ · 💎 '+a.unlockCost;buy.disabled=save.shards<a.unlockCost;buy.addEventListener('click',()=>{if(save.shards<a.unlockCost)return;save.shards-=a.unlockCost;save.unlockedAbilities[a.id]=true;persistSave();Sound.lvlUp();renderHangar();});controls.appendChild(buy);}
+      else [0,1].forEach(slot=>{const b=document.createElement('button');b.className='slot-equip';b.textContent=save.equippedAbilities[slot]===a.id?'В СЛОТЕ '+(slot+1):'УСТАНОВИТЬ · СЛОТ '+(slot+1);b.disabled=save.equippedAbilities[slot]===a.id||save.equippedAbilities[1-slot]===a.id;b.addEventListener('click',()=>{save.equippedAbilities[slot]=a.id;persistSave();renderHangar();});controls.appendChild(b);});
+      card.appendChild(controls);catalog.appendChild(card);
+    });
+  }
+  function drawShipPreview(root) {
+    const canvas=root.querySelector('#ship-preview');if(!canvas)return;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+    const skin=SHIP_SKINS[save.shipSkin||0];root.querySelector('#skin-preview-name').textContent=skin.name;root.querySelector('#skin-preview-desc').textContent=skin.desc;
+    const spr=Sprites.player;if(spr&&spr.complete&&spr.naturalWidth){ctx.save();ctx.translate(110,72);ctx.filter=skin.filter||'none';ctx.shadowBlur=25;ctx.shadowColor=skin.name==='Солнечный'?'#facc15':skin.name==='Плазменный'?'#e879f9':skin.name==='Изумрудный'?'#4ade80':skin.name==='Призрачный'?'#e2e8f0':'#22d3ee';ctx.drawImage(spr,-62,-62,124,124);ctx.restore();}else{ctx.fillStyle='#22d3ee';ctx.font='54px sans-serif';ctx.textAlign='center';ctx.fillText('✦',110,92);}
+    ctx.strokeStyle='rgba(34,211,238,.22)';ctx.beginPath();ctx.ellipse(110,75,88,56,0,0,Math.PI*2);ctx.stroke();
+  }
   function renderMetaSystems() {
     const host = document.getElementById('hangar-extra');
     if (!host) return;
@@ -1083,6 +1129,9 @@
       btn.addEventListener('click',()=>{
         if(bought||!ready||save.shards<node.cost)return;
         save.shards-=node.cost;save.tree[node.id]=true;
+        if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;
+        if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;
+        if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
         if(node.id.startsWith('teleport'))save.abilityLevels.teleport=Math.max(save.abilityLevels.teleport,node.id==='teleport2'?2:3);
         if(node.id.startsWith('repulse'))save.abilityLevels.repulse=Math.max(save.abilityLevels.repulse,node.id==='repulse2'?2:3);
         if(node.id.startsWith('freeze'))save.abilityLevels.freeze=Math.max(save.abilityLevels.freeze,node.id==='freeze2'?2:3);
@@ -1091,9 +1140,13 @@
       });
       grid.appendChild(btn);
     });
+    const abilitySection=document.createElement('section');abilitySection.className='hangar-section';
+    abilitySection.innerHTML='<h3>БОЕВАЯ КОНФИГУРАЦИЯ</h3><p class="hangar-note">В бою одновременно работают только два слота. Изначально открыт только стандартный рывок. Второй слот заполните после покупки нового умения.</p><div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="ability-catalog" id="ability-catalog"></div>';
+    host.appendChild(abilitySection);renderAbilityLoadout(abilitySection);
     const skins = document.createElement('section'); skins.className='hangar-section';
-    skins.innerHTML='<h3>ВНЕШНИЙ ВИД КОРАБЛЯ</h3><div class="skin-grid" id="ship-skin-grid"></div>';
+    skins.innerHTML='<h3>ВНЕШНИЙ ВИД КОРАБЛЯ</h3><div class="ship-preview-wrap"><canvas id="ship-preview" width="220" height="150"></canvas><div><strong id="skin-preview-name">Полярный</strong><p class="hangar-note" id="skin-preview-desc">Предпросмотр корпуса</p></div></div><div class="skin-grid" id="ship-skin-grid"></div>';
     host.appendChild(skins);
+    drawShipPreview(skins);
     const skinGrid=skins.querySelector('#ship-skin-grid');
     SHIP_SKINS.forEach((skin,index)=>{
       const owned=index===0||!!(save.skins&&save.skins[index]);
@@ -1241,7 +1294,7 @@
       level: 1, xp: 0, xpNeed: 45,
       dashTimer: 0, dashCd: 0, dashCdMax: 2.0, dashDx: 0, dashDy: -1,
       teleportCd: 0, repulseCd: 0, freezeCd: 0,
-      abilityLevels: { ...save.abilityLevels }, shipSkin: save.shipSkin || 0,
+      abilityLevels: { ...save.abilityLevels }, equippedAbilities: [...save.equippedAbilities], shipSkin: save.shipSkin || 0,
       dashCdMax: Math.max(1.25, 2.0 - Math.max(0, (save.abilityLevels.dash || 1)-1)*0.25)
     };
     camX = player.x; camY = player.y;
@@ -1467,8 +1520,6 @@
     }
   }
   const dashBtn = document.getElementById('dash-btn');
-  dashBtn.addEventListener('touchstart', e => { e.preventDefault(); triggerDash(); }, { passive: false });
-  dashBtn.addEventListener('click', triggerDash);
 
   function triggerTeleport() {
     if (state !== 'playing' || !player || player.teleportCd > 0) return;
@@ -1499,14 +1550,15 @@
     let frozen=0; for(const e of enemies){if(Math.hypot(e.x-player.x,e.y-player.y)<radius){e.freezeTimer=Math.max(e.freezeTimer||0,3.2+(level-1)*.85);frozen++;}}
     player.freezeCd=Math.max(7, SUPER_COOLDOWNS.freeze-(level-1)*1.0); Sound.powerup(); showRadio(`КРИОИМПУЛЬС: ЗАМОРОЖЕНО ЦЕЛЕЙ — ${frozen}`,'#93c5fd');
   }
-  const abilityBindings=[['teleport-btn','teleport',triggerTeleport],['repulse-btn','repulse',triggerRepulse],['freeze-btn','freeze',triggerFreeze]];
-  for(const [id,key,fn] of abilityBindings){const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();fn();},{passive:false});el.addEventListener('click',fn);}
+  function activateAbility(slot){if(state!=='playing'||!player)return;const id=save.equippedAbilities[slot];if(!id)return;if(id==='dash')triggerDash();else if(id==='teleport')triggerTeleport();else if(id==='repulse')triggerRepulse();else if(id==='freeze')triggerFreeze();}
+  function refreshAbilityButtons(){for(let slot=0;slot<2;slot++){const el=document.getElementById(slot===0?'ability-slot-1':'ability-slot-2'),id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null;const icon=el.querySelector('.icon'),lbl=el.querySelector('.lbl'),cd=el.querySelector('.cd');icon.textContent=a?a.icon:'＋';lbl.textContent=a?a.short:'ПУСТО';const cdKey=id==='dash'?'dashCd':id?id+'Cd':null,remaining=cdKey?(player?.[cdKey]||0):0;cd.textContent=a?(remaining>0?remaining.toFixed(1)+'s':'ГОТОВО'):'АНГАР';el.disabled=!a;el.classList.toggle('cooldown',remaining>0);el.style.borderColor=a?a.color:'rgba(148,163,184,.2)';}}
+  for(const [slot,id] of [[0,'ability-slot-1'],[1,'ability-slot-2']]){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();activateAbility(slot);});el.addEventListener('click',e=>{e.preventDefault();activateAbility(slot);});}
 
   const keys = {};
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase(); keys[k] = true;
-    if ((k === ' ' || k === 'shift') && state === 'playing') { e.preventDefault(); triggerDash(); }
-    else if (k === 'q') triggerTeleport(); else if (k === 'e') triggerRepulse(); else if (k === 'r') triggerFreeze();
+    if ((k === ' ' || k === 'shift') && state === 'playing') { e.preventDefault(); activateAbility(0); }
+    else if (k === 'q') activateAbility(0); else if (k === 'e') activateAbility(1);
     else if (k === 'p' || k === 'escape') togglePause();
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
@@ -1686,14 +1738,8 @@
     if (shakeMag > 0) shakeMag = Math.max(0, shakeMag - dt * 28);
     if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
     if (player.dashCd > 0) player.dashCd = Math.max(0, player.dashCd - dt);
-    for(const [key,id] of [['teleport','teleport-btn'],['repulse','repulse-btn'],['freeze','freeze-btn']]){
-      const cdKey=key+'Cd'; player[cdKey]=Math.max(0,(player[cdKey]||0)-dt);
-      const el=document.getElementById(id), cd=el.querySelector('.cd');
-      el.classList.toggle('cooldown',player[cdKey]>0); cd.textContent=player[cdKey]>0?player[cdKey].toFixed(1)+'s':'ГОТОВО';
-    }
-    const dRatio = player.dashCd > 0 ? (1 - player.dashCd / player.dashCdMax) : 1;
-    document.getElementById('dash-arc').setAttribute('stroke-dashoffset', String(226.19 * (1 - dRatio)));
-    document.getElementById('dash-btn').classList.toggle('cd', player.dashCd > 0);
+    for(const key of ['teleport','repulse','freeze'])player[key+'Cd']=Math.max(0,(player[key+'Cd']||0)-dt);
+    refreshAbilityButtons();
 
     // Spacecraft Inertia Physics + Banking
     let mx = joyX, my = joyY;
