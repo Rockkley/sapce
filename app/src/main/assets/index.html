@@ -1147,7 +1147,7 @@
     {id:'repulse3',icon:'⚛',title:'Импульс III',desc:'Радиус и сила отбрасывания +35%.',cost:85,requires:['repulse2']},
     {id:'unlock_freeze',icon:'❄',title:'Открыть: Криоимпульс',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:85,requires:['core']},
     {id:'freeze2',icon:'🧊',title:'Крио II',desc:'Заморозка дольше, радиус +15%.',cost:55,requires:['unlock_freeze']},
-    {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['unlock_freeze']},
+    {id:'freeze3',icon:'🧊',title:'Крио III',desc:'Заморозка ещё дольше, радиус +25%.',cost:85,requires:['freeze2']},
     {id:'unlock_overdrive',icon:'☀',title:'Открыть: Овердрайв реактора',desc:'Временно увеличивает скорострельность в 2,5 раза.',cost:85,requires:['core']},
     {id:'overdrive2',icon:'☀',title:'Овердрайв II',desc:'Длительность эффекта +1,5 сек.',cost:55,requires:['unlock_overdrive']},
     {id:'overdrive3',icon:'☀',title:'Овердрайв III',desc:'Ещё +1,5 сек. действия и быстрее восстановление.',cost:85,requires:['overdrive2']},
@@ -1889,7 +1889,7 @@
     if (shakeMag > 0) shakeMag = Math.max(0, shakeMag - dt * 28);
     if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
     if (player.dashCd > 0) player.dashCd = Math.max(0, player.dashCd - dt);
-    for(const key of ['teleport','repulse','freeze'])player[key+'Cd']=Math.max(0,(player[key+'Cd']||0)-dt);
+    for(const key of ['teleport','repulse','freeze','overdrive','shield'])player[key+'Cd']=Math.max(0,(player[key+'Cd']||0)-dt);
     refreshAbilityButtons();
 
     // Spacecraft Inertia Physics + Banking
