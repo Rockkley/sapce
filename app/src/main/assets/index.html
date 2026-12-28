@@ -1281,8 +1281,8 @@
     toolbar.appendChild(tabs);toolbar.appendChild(statsButton);host.append(toolbar,tabContent,statsPanel);
     const makeSection=(parent,title,note)=>{const sec=document.createElement('section');sec.className='hangar-section';const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);if(note){const p=document.createElement('p');p.className='hangar-note';p.textContent=note;sec.appendChild(p);}parent.appendChild(sec);return sec;};
     const buildTree=(parent,nodes,title,note)=>{
-      if(!nodes.length)return;const sec=makeSection(parent,title,note),grid=document.createElement('div');grid.className='tree-grid';sec.appendChild(grid);
-      nodes.forEach(node=>{
+      if(!nodes.length)return;const sec=makeSection(parent,title,note+' На экране показаны уже изученные и ближайшие доступные исследования; закрытые дальние уровни появятся после открытия требований.'),grid=document.createElement('div');grid.className='tree-grid';sec.appendChild(grid);
+      nodes.filter(node=>!!save.tree[node.id]||node.requires.every(id=>!!save.tree[id])).forEach(node=>{
         const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]),btn=document.createElement('button');btn.type='button';btn.className='tree-node'+(ready&&!bought?' ready':'')+(bought?' is-bought':'');btn.dataset.icon=node.icon;btn.disabled=bought||!ready||save.shards<node.cost;
         const titleEl=document.createElement('strong');titleEl.textContent=node.icon+' '+node.title;const descEl=document.createElement('small');descEl.textContent=node.desc;const stateEl=document.createElement('small');stateEl.textContent=bought?'✓ ИЗУЧЕНО · ЭФФЕКТ АКТИВЕН':(!ready?'🔒 СНАЧАЛА: '+node.requires.map(id=>TREE_NODES.find(x=>x.id===id)?.title||id).join(', '):'💎 '+node.cost+' ОСКОЛКОВ · '+(save.shards>=node.cost?'МОЖНО ИССЛЕДОВАТЬ':'НЕ ХВАТАЕТ '+(node.cost-save.shards)));btn.append(titleEl,descEl,stateEl);
         btn.addEventListener('click',()=>{
