@@ -585,6 +585,42 @@
   #hud .ability-slot-btn .icon{font-size:27px;line-height:29px}#hud .ability-slot-btn .lbl{font-size:9px;letter-spacing:.6px}#hud .ability-slot-btn .cd{font-size:9px}
   #hud .ability-slot-btn:disabled{opacity:.5;pointer-events:auto}#hud .ability-slot-btn.cooldown{opacity:.72;filter:saturate(.72)}
 
+
+/* Tactical upgrade cards, illustrated controls and readable research tree */
+#start-screen .start-card{border:1px solid rgba(80,220,255,.35);background:radial-gradient(ellipse at 78% 38%,rgba(9,125,180,.22),transparent 45%),linear-gradient(145deg,#07182c,#080b1c 70%);box-shadow:0 22px 70px #000a,inset 0 0 35px #0e749022}
+#start-screen .start-art-panel{background:radial-gradient(ellipse at center,rgba(34,211,238,.24),transparent 58%),repeating-linear-gradient(135deg,transparent 0 18px,rgba(103,232,249,.025) 19px 20px),#061426}
+#start-screen .menu-ship{filter:drop-shadow(0 0 18px #22d3ee);animation:shipHover 3.4s ease-in-out infinite,menuPulse 2.8s ease-in-out infinite}
+@keyframes menuPulse{50%{filter:drop-shadow(0 0 32px #22d3ee) brightness(1.25)}}
+#start-screen .cta,#start-screen .cta-sec{position:relative;overflow:hidden;transition:transform .18s,filter .18s,box-shadow .18s}
+#start-screen .cta:before,#start-screen .cta-sec:before{content:"";position:absolute;inset:-80% auto -80% -35%;width:28%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:buttonSweep 4.2s ease-in-out infinite}
+#start-screen button:active{transform:scale(.97);filter:brightness(1.2)}
+@keyframes buttonSweep{0%,55%{left:-35%}85%,100%{left:130%}}
+#hangar-modal .card{background:radial-gradient(ellipse at 88% 0%,rgba(34,211,238,.11),transparent 42%),linear-gradient(145deg,#08182b,#080b1b);border:1px solid rgba(103,232,249,.24);box-shadow:0 22px 70px #000b}
+.hangar-tab{transition:all .18s;position:relative;overflow:hidden}.hangar-tab.active{box-shadow:inset 0 -3px #22d3ee,0 0 18px #0891b233}.hangar-tab:active,.tree-node:active,.ability-card:active{transform:scale(.985)}
+.hangar-tab-panel>.hangar-section{padding:12px;border:1px solid rgba(103,232,249,.15);border-radius:13px;background:linear-gradient(135deg,rgba(12,31,53,.76),rgba(7,14,29,.72))}
+.tree-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tree-node{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px 9px;align-items:center;text-align:left;min-height:112px;padding:10px;border:1px solid rgba(103,232,249,.18);border-radius:12px;background:linear-gradient(145deg,rgba(13,34,58,.96),rgba(7,13,27,.96));color:#e0f2fe;transition:transform .18s,border-color .18s,filter .18s;overflow:hidden}
+.tree-node:before{content:"";grid-column:1;grid-row:1/4;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle,rgba(34,211,238,.25),rgba(8,47,73,.65));border:1px solid rgba(103,232,249,.28);box-shadow:inset 0 0 18px rgba(34,211,238,.12)}
+.tree-node strong{grid-column:2;grid-row:1;font-size:11px;line-height:1.3;color:#e0faff}.tree-node small:nth-of-type(1){grid-column:2;grid-row:2;font-size:9px;line-height:1.4;color:#a8bfd4}.tree-node small:nth-of-type(2){grid-column:2;grid-row:3;font-size:8px;color:#67e8f9;letter-spacing:.4px;font-weight:900}
+.tree-node.ready{border-color:rgba(34,211,238,.6);box-shadow:inset 0 0 20px rgba(8,145,178,.12)}.tree-node:disabled{opacity:.62}.tree-node:disabled strong{color:#a7b8c9}
+.tree-node[data-icon]:after{content:attr(data-icon);position:absolute;left:20px;top:31px;font-size:25px;filter:drop-shadow(0 0 8px #22d3ee)}
+.tree-node.is-bought{border-color:rgba(74,222,128,.42)}.tree-node.is-bought:before{background:radial-gradient(circle,rgba(74,222,128,.22),rgba(6,50,40,.6))}
+.ability-card{padding:12px;border:1px solid rgba(103,232,249,.18);border-radius:13px;background:linear-gradient(140deg,rgba(12,31,53,.94),rgba(7,13,27,.96))}
+.ability-card-head{align-items:center}.ability-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:radial-gradient(circle,rgba(34,211,238,.2),rgba(15,23,42,.9));border:1px solid currentColor;font-size:25px;box-shadow:0 0 20px currentColor}
+.ability-card p{font-size:10px;line-height:1.5;color:#b8c9dc}.ability-card-head small{font-size:8px;color:#8da8c4}.ability-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ability-actions .slot-equip{flex:1;min-width:110px;min-height:39px;border-radius:9px;transition:all .18s}
+.ship-preview-wrap{border:1px solid rgba(103,232,249,.18);border-radius:13px;background:radial-gradient(ellipse at center,rgba(34,211,238,.12),rgba(4,11,24,.9));padding:8px}
+.skin-card{border:1px solid rgba(103,232,249,.18);border-radius:12px;background:rgba(8,20,38,.9);overflow:hidden}.skin-card.previewing{border-color:#22d3ee;box-shadow:0 0 18px #0891b233}
+.skin-choice{min-height:82px!important;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 50%,rgba(34,211,238,.18),transparent 55%),linear-gradient(135deg,#0b2138,#090f20)!important}
+.skin-choice:before{content:"✦";position:absolute;right:10px;top:4px;font-size:42px;color:#67e8f9;opacity:.18;transform:rotate(-25deg)}
+.ship-stat{background:linear-gradient(145deg,rgba(12,31,53,.92),rgba(7,13,27,.92))}
+.upg-card{border:1px solid rgba(103,232,249,.18);border-radius:12px;background:linear-gradient(135deg,rgba(12,31,53,.96),rgba(7,13,27,.96));transition:transform .18s,border-color .18s}
+.upg-card:active{transform:scale(.98);border-color:#22d3ee}
+#levelup-modal .upg-card{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:12px;text-align:left}
+#levelup-modal .upg-icon{width:60px;height:60px;border-radius:13px;display:grid;place-items:center;font-size:31px;background:radial-gradient(circle,rgba(34,211,238,.24),rgba(15,23,42,.95));border:1px solid rgba(103,232,249,.35);box-shadow:inset 0 0 20px rgba(34,211,238,.12)}
+#levelup-modal .upg-desc{font-size:10px;line-height:1.45;color:#b8c9dc}
+@media(max-width:540px){.tree-grid{grid-template-columns:1fr}.tree-node{min-height:96px}.hangar-tab{font-size:8px;padding:9px 3px}.ability-icon{width:42px;height:42px}}
+
 </style>
 </head>
 <body>
@@ -1136,10 +1172,10 @@
   }
 
   const TREE_NODES = [
-    {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Открывает продвинутые ветки развития.',cost:35,requires:[]},
+    {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Постоянно усиливает корабль: +10 к прочности и +5% к урону. Кроме того, открывает ветки Арсенала и специальных умений.',cost:35,requires:[]},
     {id:'arsenal2',icon:'⚔',title:'Арсенал II',desc:'+12% урон и +8% скорострельность.',cost:55,requires:['core']},
     {id:'arsenal3',icon:'☄',title:'Арсенал III',desc:'Ещё +18% урон и +12% скорострельность.',cost:90,requires:['arsenal2']},
-    {id:'unlock_teleport',icon:'🌀',title:'Открыть: Разлом пространства',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:90,requires:['core']},
+    {id:'unlock_teleport',icon:'🌀',title:'Открыть: Фазовый скачок',desc:'Активное умение: телепортирует корабль в безопасную точку арены и даёт короткую неуязвимость. После исследования его нужно установить в один из двух боевых слотов.',cost:90,requires:['core']},
     {id:'teleport2',icon:'🌌',title:'Разлом II',desc:'Откат −1,5 сек., неуязвимость дольше.',cost:55,requires:['unlock_teleport']},
     {id:'teleport3',icon:'🌌',title:'Разлом III',desc:'Откат ещё −1,5 сек., шире выбор точки.',cost:85,requires:['teleport2']},
     {id:'unlock_repulse',icon:'💠',title:'Открыть: Импульс отторжения',desc:'Разблокирует умение для установки в один из двух боевых слотов.',cost:85,requires:['core']},
@@ -1267,8 +1303,8 @@
     const metric=(label,value,sub)=>{const d=document.createElement('div');d.className='ship-stat';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);if(sub){const sm=document.createElement('small');sm.textContent=sub;d.appendChild(sm);}return d;};
     statsButton.addEventListener('click',()=>{
       const open=!statsPanel.classList.contains('active');statsPanel.classList.toggle('active',open);tabContent.style.display=open?'none':'grid';tabs.style.display=open?'none':'grid';statsButton.textContent=open?'НАЗАД К МОДУЛЯМ':'ХАРАКТЕРИСТИКИ';if(!open)return;
-      statsPanel.innerHTML='';const hp=100+(save.hull||0)*20+(save.tree.arsenal3?8:0);
-      const dmg=(1+(save.reactor||0)*.15)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
+      statsPanel.innerHTML='';const hp=100+(save.hull||0)*20+(save.tree.arsenal3?8:0)+(save.tree.core?10:0);
+      const dmg=(1+(save.reactor||0)*.15)*(save.tree.core?1.05:1)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
       const rate=3.1*(save.tree.arsenal2?1.08:1)*(save.tree.arsenal3?1.12:1),speed=280*(1+(save.engine||0)*.07),magnet=115*(1+(save.magnet||0)*.25);
       const equipped=save.equippedAbilities.filter(Boolean).map(id=>ABILITIES[id]?.name||id),ownedAbilities=Object.keys(ABILITIES).filter(id=>save.unlockedAbilities[id]).length;
       const h=document.createElement('div');h.className='hangar-stats-heading';h.textContent='БОЕВЫЕ ПАРАМЕТРЫ';statsPanel.appendChild(h);
@@ -1401,8 +1437,8 @@
   }
 
   function resetGame() {
-    const maxHp = 100 + (save.hull || 0) * 20 + (save.tree.arsenal3 ? 8 : 0);
-    const dmgMult = (1 + (save.reactor || 0) * 0.15) * (save.tree.arsenal2 ? 1.12 : 1) * (save.tree.arsenal3 ? 1.18 : 1);
+    const maxHp = 100 + (save.hull || 0) * 20 + (save.tree.arsenal3 ? 8 : 0) + (save.tree.core ? 10 : 0);
+    const dmgMult = (1 + (save.reactor || 0) * 0.15) * (save.tree.core ? 1.05 : 1) * (save.tree.arsenal2 ? 1.12 : 1) * (save.tree.arsenal3 ? 1.18 : 1);
     const spdMult = 1 + (save.engine || 0) * 0.07;
     const magMult = 1 + (save.magnet || 0) * 0.25;
 
@@ -1732,13 +1768,19 @@
     const diff=(1+(sectorNum-1)*.28+timeSec*.008)*(1+(enemyLevel-1)*.095);
     const speedScale=1+(enemyLevel-1)*.035, damageScale=1+(enemyLevel-1)*.055;
     let t=type;
-    if(!t){if(b.id===1)t=Math.random()>.7?'tank':'drone';else if(b.id===2)t=Math.random()>.65?'bomber':'hunter';else t=Math.random()>.5?'elite':'hunter';}
+    if(!t){if(b.id===1){const r=Math.random();t=r>.78?'tank':r>.58?'drone':r>.38?'stalker':'swarm';}else if(b.id===2){const r=Math.random();t=r>.72?'bomber':r>.48?'hunter':r>.25?'artillery':'rammer';}else{const r=Math.random();t=r>.72?'elite':r>.5?'hunter':r>.28?'phase':'leech';}}
     const defs={
       tank:{r:16,hp:44,speed:62,xp:24,score:30,color:'#00f0ff',dmg:18},
       bomber:{r:16,hp:38,speed:68,xp:26,score:36,color:'#ff7722',dmg:18},
       elite:{r:17,hp:62,speed:74,xp:32,score:45,color:'#ff3377',dmg:20},
       hunter:{r:13,hp:30,speed:98,xp:20,score:30,color:'#ffaa22',dmg:15},
-      drone:{r:12,hp:18,speed:90,xp:12,score:15,color:'#00f0ff',dmg:12}
+      drone:{r:12,hp:18,speed:90,xp:12,score:15,color:'#00f0ff',dmg:12},
+      stalker:{r:11,hp:23,speed:142,xp:17,score:24,color:'#38bdf8',dmg:13},
+      swarm:{r:9,hp:10,speed:125,xp:8,score:11,color:'#67e8f9',dmg:8},
+      artillery:{r:18,hp:52,speed:43,xp:29,score:38,color:'#f59e0b',dmg:22},
+      rammer:{r:17,hp:46,speed:116,xp:27,score:35,color:'#fb923c',dmg:23},
+      phase:{r:14,hp:39,speed:112,xp:28,score:39,color:'#c084fc',dmg:17},
+      leech:{r:13,hp:34,speed:88,xp:25,score:34,color:'#f472b6',dmg:15}
     };
     const d=defs[t]||defs.drone, hp=Math.round(d.hp*diff);
     enemies.push({x,y,type:t,r:d.r,hp,maxHp:hp,speed:d.speed*speedScale,xp:d.xp+enemyLevel*2,score:d.score+enemyLevel*3,color:d.color,dmg:Math.round(d.dmg*damageScale),level:enemyLevel,hitFlash:0,angle:0,spawnGrace:SPAWN_GRACE_SEC});
@@ -1810,8 +1852,8 @@
       advanceSector();
       const hazardTypes=['magnetic','radioactive','temporal'];
       const hazardType=hazardTypes[(sectorNum+e.bossId)%hazardTypes.length];
-      anomalies.push({x:e.x,y:e.y,r:190+Math.min(55,sectorNum*4),type:hazardType,life:24+Math.min(18,sectorNum*2),maxLife:42,tick:0});
-      showRadio(hazardType==='magnetic'?'ОСТАТОЧНОЕ ПОЛЕ: МАГНИТНАЯ АНОМАЛИЯ':hazardType==='radioactive'?'ОСТАТОЧНОЕ ПОЛЕ: РАДИОАКТИВНОЕ ЗАГРЯЗНЕНИЕ':'ОСТАТОЧНОЕ ПОЛЕ: ХРОНОРАЗРЫВ','#f59e0b');
+      anomalies.push({x:e.x,y:e.y,r:hazardType==='magnetic'?245:190+Math.min(55,sectorNum*4),type:hazardType,life:hazardType==='magnetic'?32:24+Math.min(18,sectorNum*2),maxLife:42,tick:0,phase:Math.random()*Math.PI*2});
+      showRadio(hazardType==='magnetic'?'ОСТАТОЧНОЕ ПОЛЕ: ГРАВИТАЦИОННАЯ ВОРОНКА — УДЕРЖИВАЕТ КОРАБЛЬ И СТЯГИВАЕТ ОСКОЛКИ':hazardType==='radioactive'?'ОСТАТОЧНОЕ ПОЛЕ: РАДИОАКТИВНОЕ ЗАГРЯЗНЕНИЕ — НАНОСИТ ПЕРИОДИЧЕСКИЙ УРОН':'ОСТАТОЧНОЕ ПОЛЕ: ИСКАЖЕНИЕ ВРЕМЕНИ — СИЛЬНО ЗАМЕДЛЯЕТ ДВИЖЕНИЕ','#f59e0b');
     } else {
       addGem(e.x, e.y, e.xp);
       if ((e.type === 'elite' || e.type === 'bomber') && Math.random() < 0.25) spawnPowerup(e.x, e.y);
@@ -1918,7 +1960,7 @@
       const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
       if(d<an.r){
         if(!an.type&&d>10){player.vx+=(dx/d)*140*dt;player.vy+=(dy/d)*140*dt;}
-        else if(an.type==='magnetic'&&d>10){player.vx+=(dx/d)*185*dt;player.vy+=(dy/d)*185*dt;}
+        else if(an.type==='magnetic'&&d>10){const strength=720+Math.max(0,1-d/an.r)*680;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;player.vx*=Math.max(.94,1-dt*.22);player.vy*=Math.max(.94,1-dt*.22);}
         else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
         else if(an.type==='temporal'){player.vx*=Math.max(.88,1-dt*.8);player.vy*=Math.max(.88,1-dt*.8);}
       }
@@ -2238,7 +2280,9 @@
     const neb = b.id === 1 ? Sprites.neb1 : (b.id === 2 ? Sprites.neb2 : Sprites.neb3);
     const nebDriftX = ((tSec * 10) % 260) - 130;
     const nebDriftY = ((tSec * 6) % 190) - 95;
-    ctx.drawImage(neb, W * 0.25 - viewX * 0.06 + nebDriftX - 160, H * 0.25 - viewY * 0.06 + nebDriftY - 160);
+    ctx.drawImage(neb,W*.25-viewX*.06+nebDriftX-160,H*.25-viewY*.06+nebDriftY-160);
+    ctx.save();ctx.globalAlpha=.34;ctx.translate(W*.72+(Math.sin(tSec*.09+biomeIdx)*W*.12),H*.68+(Math.cos(tSec*.07+biomeIdx)*H*.1));ctx.rotate(tSec*.025);
+    const haze=ctx.createRadialGradient(0,0,4,0,0,Math.max(W,H)*.62);haze.addColorStop(0,b.accent+'33');haze.addColorStop(.36,b.accent+'18');haze.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=haze;ctx.fillRect(-W,-H,W*2,H*2);ctx.restore();
     ctx.fillStyle = b.star;
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
@@ -2261,13 +2305,14 @@
       const py = ((pl.y - viewY * pl.p + tSec * pl.driftY) % wrapH + wrapH) % wrapH - 220;
       ctx.globalAlpha = pl.alpha;
       ctx.drawImage(spr, px - spr.width / 2, py - spr.height / 2);
+      if(pl.idx===0||pl.idx===2){ctx.save();ctx.globalAlpha=pl.alpha*.28;ctx.strokeStyle=b.accent;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,py,spr.width*.72,spr.height*.24,-.24,0,Math.PI*2);ctx.stroke();ctx.restore();}
     }
     ctx.globalAlpha = 1;
 
-    bgShipTimer -= 0.016;
-    if (bgShipTimer <= 0 && bgShips.length < 3) {
+    bgShipTimer -= state==='playing'?0.016:0.016;
+    if (bgShipTimer <= 0 && bgShips.length < 4) {
       spawnBgShip();
-      bgShipTimer = 5.5 + Math.random() * 6.5;
+      bgShipTimer = 3.2 + Math.random() * 4.2;
     }
     for (let i = bgShips.length - 1; i >= 0; i--) {
       const sh = bgShips[i];
@@ -2390,7 +2435,7 @@
       }
       ctx.globalAlpha = 1;
 
-      for(const an of anomalies){if(!an.type)continue;const pulse=.82+.18*Math.sin(tSec*4);ctx.save();ctx.globalAlpha=.16*(an.life/an.maxLife)*pulse;ctx.fillStyle=an.type==='magnetic'?'#a78bfa':an.type==='radioactive'?'#a3e635':'#38bdf8';ctx.beginPath();ctx.arc(an.x,an.y,an.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.55;ctx.strokeStyle=an.type==='magnetic'?'#c4b5fd':an.type==='radioactive'?'#bef264':'#7dd3fc';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(an.x,an.y,an.r*(.88+.05*Math.sin(tSec*3)),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.9;ctx.fillStyle='#f8fafc';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(an.type==='magnetic'?'МАГНИТНОЕ ПОЛЕ':an.type==='radioactive'?'РАДИАЦИЯ':'ХРОНОРАЗРЫВ',an.x,an.y-an.r-10);ctx.restore();}
+      for(const an of anomalies){if(!an.type)continue;const pulse=.82+.18*Math.sin(tSec*4);ctx.save();ctx.globalAlpha=.16*(an.life/an.maxLife)*pulse;ctx.fillStyle=an.type==='magnetic'?'#a78bfa':an.type==='radioactive'?'#a3e635':'#38bdf8';ctx.beginPath();ctx.arc(an.x,an.y,an.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.55;ctx.strokeStyle=an.type==='magnetic'?'#c4b5fd':an.type==='radioactive'?'#bef264':'#7dd3fc';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(an.x,an.y,an.r*(.88+.05*Math.sin(tSec*3)),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.9;ctx.fillStyle='#f8fafc';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(an.type==='magnetic'?'ГРАВИТАЦИОННАЯ ВОРОНКА':an.type==='radioactive'?'РАДИАЦИЯ: ОПАСНАЯ ЗОНА':'ВРЕМЕННОЕ ИСКАЖЕНИЕ',an.x,an.y-an.r-10);ctx.restore();}
     for (const bl of bullets) ctx.drawImage(Sprites.bullet, bl.x - 12, bl.y - 12);
       for (const eb of enemyBullets) ctx.drawImage(Sprites.eBullet, eb.x - 13, eb.y - 13);
       for (const m of missiles) {
@@ -2403,8 +2448,6 @@
         const spawnAlpha = spawning ? (0.28 + 0.72 * (1 - e.spawnGrace / SPAWN_GRACE_SEC)) : 1;
         ctx.save();
         ctx.globalAlpha = spawnAlpha;
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
-        ctx.beginPath(); ctx.ellipse(e.x + 5, e.y + 8, e.r * 0.9, e.r * 0.58, 0, 0, Math.PI * 2); ctx.fill();
         const spr = Sprites[e.type];
         if(e.freezeTimer>0){ctx.globalAlpha*=.72;ctx.fillStyle='rgba(125,211,252,.30)';ctx.beginPath();ctx.arc(e.x,e.y,e.r+8,0,Math.PI*2);ctx.fill();}
         ctx.translate(e.x, e.y); ctx.rotate(e.angle);
@@ -2444,11 +2487,9 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-        ctx.beginPath(); ctx.ellipse(player.x + 6, player.y + 10, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
-
         ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(player.angle);
         ctx.scale(1, 1 - Math.abs(player.bank) * 0.24);
+        ctx.transform(1,0,player.bank*0.22,1,0,0);
         if (player.thrust > 0 || player.dashTimer > 0) {
           const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
           ctx.fillStyle = player.dashTimer > 0 ? '#fde047' : '#00f0ff';
