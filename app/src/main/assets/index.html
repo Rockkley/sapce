@@ -1720,7 +1720,8 @@
       if(an.life<=0){anomalies.splice(i,1);continue;}
       const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
       if(d<an.r){
-        if(an.type==='magnetic'&&d>10){player.vx+=(dx/d)*185*dt;player.vy+=(dy/d)*185*dt;}
+        if(!an.type&&d>10){player.vx+=(dx/d)*140*dt;player.vy+=(dy/d)*140*dt;}
+        else if(an.type==='magnetic'&&d>10){player.vx+=(dx/d)*185*dt;player.vy+=(dy/d)*185*dt;}
         else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
         else if(an.type==='temporal'){player.vx*=Math.max(.88,1-dt*.8);player.vy*=Math.max(.88,1-dt*.8);}
       }
@@ -2192,7 +2193,7 @@
       }
       ctx.globalAlpha = 1;
 
-      for(const an of anomalies){const pulse=.82+.18*Math.sin(tSec*4);ctx.save();ctx.globalAlpha=.16*(an.life/an.maxLife)*pulse;ctx.fillStyle=an.type==='magnetic'?'#a78bfa':an.type==='radioactive'?'#a3e635':'#38bdf8';ctx.beginPath();ctx.arc(an.x,an.y,an.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.55;ctx.strokeStyle=an.type==='magnetic'?'#c4b5fd':an.type==='radioactive'?'#bef264':'#7dd3fc';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(an.x,an.y,an.r*(.88+.05*Math.sin(tSec*3)),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.9;ctx.fillStyle='#f8fafc';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(an.type==='magnetic'?'МАГНИТНОЕ ПОЛЕ':an.type==='radioactive'?'РАДИАЦИЯ':'ХРОНОРАЗРЫВ',an.x,an.y-an.r-10);ctx.restore();}
+      for(const an of anomalies){if(!an.type)continue;const pulse=.82+.18*Math.sin(tSec*4);ctx.save();ctx.globalAlpha=.16*(an.life/an.maxLife)*pulse;ctx.fillStyle=an.type==='magnetic'?'#a78bfa':an.type==='radioactive'?'#a3e635':'#38bdf8';ctx.beginPath();ctx.arc(an.x,an.y,an.r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=.55;ctx.strokeStyle=an.type==='magnetic'?'#c4b5fd':an.type==='radioactive'?'#bef264':'#7dd3fc';ctx.lineWidth=2;ctx.setLineDash([9,7]);ctx.beginPath();ctx.arc(an.x,an.y,an.r*(.88+.05*Math.sin(tSec*3)),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=.9;ctx.fillStyle='#f8fafc';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(an.type==='magnetic'?'МАГНИТНОЕ ПОЛЕ':an.type==='radioactive'?'РАДИАЦИЯ':'ХРОНОРАЗРЫВ',an.x,an.y-an.r-10);ctx.restore();}
     for (const bl of bullets) ctx.drawImage(Sprites.bullet, bl.x - 12, bl.y - 12);
       for (const eb of enemyBullets) ctx.drawImage(Sprites.eBullet, eb.x - 13, eb.y - 13);
       for (const m of missiles) {
