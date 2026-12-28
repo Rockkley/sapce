@@ -938,6 +938,12 @@
       g.closePath(); g.stroke();
       g.fillStyle = '#ffe4e6'; g.beginPath(); g.arc(0, 0, 5.2, 0, Math.PI * 2); g.fill();
     }),
+    stalker:makeSprite(48,g=>{g.fillStyle='#08243a';g.strokeStyle='#38bdf8';g.lineWidth=2.5;g.beginPath();g.moveTo(20,0);g.lineTo(-13,10);g.lineTo(-7,0);g.lineTo(-13,-10);g.closePath();g.fill();g.stroke();g.fillStyle='#e0f2fe';g.fillRect(0,-2,8,4);}),
+    swarm:makeSprite(36,g=>{g.fillStyle='#083344';g.strokeStyle='#67e8f9';g.lineWidth=2;g.beginPath();g.moveTo(13,0);g.lineTo(-8,8);g.lineTo(-4,0);g.lineTo(-8,-8);g.closePath();g.fill();g.stroke();}),
+    artillery:makeSprite(58,g=>{g.fillStyle='#3b2508';g.strokeStyle='#f59e0b';g.lineWidth=3;g.beginPath();g.rect(-15,-15,30,30);g.fill();g.stroke();g.fillStyle='#fde68a';g.beginPath();g.arc(0,0,6,0,Math.PI*2);g.fill();g.fillRect(10,-3,12,6);}),
+    rammer:makeSprite(56,g=>{g.fillStyle='#431407';g.strokeStyle='#fb923c';g.lineWidth=3;g.beginPath();g.moveTo(22,0);g.lineTo(-12,15);g.lineTo(-5,0);g.lineTo(-12,-15);g.closePath();g.fill();g.stroke();g.fillStyle='#fed7aa';g.beginPath();g.moveTo(22,0);g.lineTo(8,-5);g.lineTo(8,5);g.closePath();g.fill();}),
+    phase:makeSprite(52,g=>{g.strokeStyle='#c084fc';g.lineWidth=3;g.beginPath();g.moveTo(0,-20);g.lineTo(17,0);g.lineTo(0,20);g.lineTo(-17,0);g.closePath();g.stroke();g.fillStyle='rgba(192,132,252,.28)';g.fill();g.fillStyle='#f5d0fe';g.beginPath();g.arc(0,0,5,0,Math.PI*2);g.fill();}),
+    leech:makeSprite(50,g=>{g.fillStyle='#3b0a2b';g.strokeStyle='#f472b6';g.lineWidth=2.5;g.beginPath();g.arc(0,0,14,0,Math.PI*2);g.fill();g.stroke();for(let n=0;n<6;n++){const a=n*Math.PI/3;g.beginPath();g.moveTo(Math.cos(a)*12,Math.sin(a)*12);g.lineTo(Math.cos(a)*23,Math.sin(a)*23);g.stroke();}g.fillStyle='#fce7f3';g.beginPath();g.arc(0,0,4,0,Math.PI*2);g.fill();}),
     flash: makeSprite(60, g => {
       const grad = g.createRadialGradient(0, 0, 0, 0, 0, 26);
       grad.addColorStop(0, 'rgba(255,255,255,0.92)');
