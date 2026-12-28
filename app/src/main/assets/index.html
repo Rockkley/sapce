@@ -1979,9 +1979,9 @@
       const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
       if(d<an.r){
         if(!an.type&&d>10){player.vx+=(dx/d)*140*dt;player.vy+=(dy/d)*140*dt;}
-        else if(an.type==='magnetic'&&d>10){const strength=720+Math.max(0,1-d/an.r)*680;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;player.vx*=Math.max(.94,1-dt*.22);player.vy*=Math.max(.94,1-dt*.22);}
+        else if(an.type==='magnetic'&&d>10){const proximity=1-d/an.r,strength=1050+Math.max(0,proximity)*1050;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;if(d<an.r*.42){player.vx=player.vx*.72+(dx/d)*210;player.vy=player.vy*.72+(dy/d)*210;}player.vx=Math.max(-520,Math.min(520,player.vx));player.vy=Math.max(-520,Math.min(520,player.vy));}
         else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
-        else if(an.type==='temporal'){player.vx*=Math.max(.88,1-dt*.8);player.vy*=Math.max(.88,1-dt*.8);}
+        else if(an.type==='temporal'){player.vx*=Math.max(.78,1-dt*2.2);player.vy*=Math.max(.78,1-dt*2.2);}
       }
     }
 
