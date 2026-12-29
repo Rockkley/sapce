@@ -1400,17 +1400,19 @@
   let hangarContentScroll = 0;
   function renderAbilityLoadout(root) {
     const catalog=root.querySelector('#ability-catalog');
+    if(!catalog)return;
+    catalog.innerHTML='';
     for(let slot=0;slot<2;slot++){
       const id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null,el=root.querySelector('#loadout-slot-'+slot);
       el.classList.toggle('target-slot',slot===selectedAbilitySlot);
       el.setAttribute('role','button');el.setAttribute('tabindex','0');
       el.setAttribute('aria-pressed',slot===selectedAbilitySlot?'true':'false');
       el.innerHTML='<span class="slot-label">БОЕВОЙ СЛОТ '+(slot+1)+(slot===selectedAbilitySlot?' · ВЫБРАН':' · НАЖМИТЕ ДЛЯ ВЫБОРА')+'</span><strong>'+(a?a.icon+' '+a.name:'＋ ПУСТОЙ СЛОТ')+'</strong><small>'+(a?a.desc:'Сюда можно установить любое открытое умение.')+'</small>';
-      el.onclick=()=>{selectedAbilitySlot=slot;hangarNotice='Выбран боевой слот '+(slot+1)+'. Теперь нажмите «УСТАНОВИТЬ» у нужного умения.';renderHangar();};
+      el.onclick=()=>{selectedAbilitySlot=slot;hangarNotice='Выбран боевой слот '+(slot+1)+'. Теперь нажмите «УСТАНОВИТЬ» у нужного умения.';renderAbilityLoadout(root);};
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
       if(a){
         const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='ОСВОБОДИТЬ СЛОТ';
-        remove.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();save.equippedAbilities[slot]=null;selectedAbilitySlot=slot;persistSave();hangarNotice='СЛОТ '+(slot+1)+' ОСВОБОЖДЁН';renderHangar();});
+        remove.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();save.equippedAbilities[slot]=null;selectedAbilitySlot=slot;persistSave();hangarNotice='СЛОТ '+(slot+1)+' ОСВОБОЖДЁН';renderAbilityLoadout(root);});
         el.appendChild(remove);
       }
     }
@@ -1434,7 +1436,7 @@
           hangarNotice='Установлено: '+a.name+' · боевой слот '+(target+1)+'.';
           selectedAbilitySlot=save.equippedAbilities.findIndex((value,index)=>index!==target&&!value);
           if(selectedAbilitySlot<0)selectedAbilitySlot=target===0?1:0;
-          renderHangar();
+          renderAbilityLoadout(root);
         });}
         controls.appendChild(b);
       }
