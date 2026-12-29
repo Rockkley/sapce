@@ -559,16 +559,16 @@
   #start-screen .cta-sec{background:linear-gradient(120deg,rgba(88,28,135,.25),rgba(15,23,42,.7));border:1px solid rgba(192,132,252,.4);color:#e9d5ff}
   .start-footer{grid-area:footer;border-top:1px solid rgba(148,163,184,.13);padding-top:11px;color:#8398b1;font-size:9px;line-height:1.55;letter-spacing:.25px}
   #start-screen .menu-feature-row{justify-content:flex-start;margin:0;gap:6px}#start-screen .menu-feature-row span{font-size:8px}
-  #hangar-modal{padding:10px}#hangar-modal .card{width:min(900px,98vw);max-height:96vh;padding:14px 16px;text-align:left;border-radius:18px;display:flex;flex-direction:column;gap:9px}
+  #hangar-modal{padding:10px;overflow:hidden;overscroll-behavior:none;touch-action:none}#hangar-modal .card{width:min(900px,98vw);height:min(92dvh,900px);max-height:92dvh;min-height:0;overflow:hidden;padding:14px 16px;text-align:left;border-radius:18px;display:flex;flex-direction:column;gap:9px}
   #hangar-modal .card>h1{font-size:22px!important;margin:0 0 2px!important}#hangar-modal .card>.eyebrow{margin:0}#hangar-modal .card>.badge{align-self:flex-start;margin:0 0 2px!important}#hangar-modal #btn-hangar-close{flex-shrink:0;margin-top:2px}
-  .hangar-extra{display:flex;flex-direction:column;gap:9px;margin:0;min-height:0}.hangar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .hangar-extra{display:flex;flex:1 1 auto;flex-direction:column;gap:9px;margin:0;min-height:0;overflow:hidden}.hangar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .hangar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;min-width:0}
   .hangar-tab,.hangar-stats-toggle,.hangar-stats-back{border:1px solid rgba(103,232,249,.22);border-radius:9px;background:rgba(15,23,42,.82);color:#a9bdd2;font-weight:900;font-size:9px;letter-spacing:.45px;padding:10px 6px;min-height:38px}
   .hangar-tab.active{color:#e0faff;border-color:#22d3ee;background:linear-gradient(120deg,rgba(8,145,178,.28),rgba(30,41,59,.86));box-shadow:inset 0 -2px #22d3ee}
   .hangar-stats-toggle,.hangar-stats-back{white-space:nowrap;border-color:rgba(192,132,252,.45);color:#e9d5ff}
-  .hangar-tab-content{display:grid;gap:9px;max-height:min(58vh,540px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
-  .hangar-tab-panel{display:none;gap:9px}.hangar-tab-panel.active{display:grid}.hangar-tab-panel>.hangar-section{margin:0}
-  .hangar-stats-panel{display:none;gap:9px;max-height:min(58vh,540px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px}.hangar-stats-panel.active{display:grid}
+  .hangar-tab-content{display:grid;flex:1 1 0;min-height:0;max-height:none;gap:9px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 4px 14px 0;align-content:start}
+  .hangar-tab-panel{display:none;gap:9px;min-height:min-content;align-content:start}.hangar-tab-panel.active{display:grid}.hangar-tab-panel>.hangar-section{margin:0}
+  .hangar-stats-panel{display:none;flex:1 1 0;min-height:0;max-height:none;gap:9px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px}.hangar-stats-panel.active{display:grid}
   .ship-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .ship-stat{padding:10px;border:1px solid rgba(103,232,249,.18);border-radius:10px;background:rgba(8,22,42,.72);min-width:0}
   .ship-stat span{display:block;font-size:8px;line-height:1.3;color:#8da8c4;letter-spacing:.55px;font-weight:900}
@@ -577,8 +577,8 @@
   .hangar-stats-heading{font-size:11px;letter-spacing:1px;color:#a5f3fc;font-weight:900;margin:2px 0}
   .ship-preview-wrap{min-height:150px}#ship-preview{width:min(58%,280px);height:150px;max-width:280px;filter:drop-shadow(0 0 15px rgba(34,211,238,.2))}
   .skin-card .slot-equip,.skin-card .skin-choice{min-height:42px}.tree-node{min-height:86px}.ability-card{min-height:106px}.hangar-note{line-height:1.45}
-  @media(max-width:720px){#start-screen .card.start-card{grid-template-columns:1fr;grid-template-areas:"copy" "art" "stats" "actions" "footer";gap:10px;padding:16px;width:min(560px,96vw)}.start-art-panel{min-height:126px}.menu-ship-art{height:112px}.menu-ship{font-size:75px}.menu-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-stat{padding:8px}.menu-stat strong{font-size:14px}#hangar-modal .card{padding:11px;gap:7px}.hangar-tab-content,.hangar-stats-panel{max-height:55vh}.ship-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-height:500px){#start-screen .card.start-card{max-height:95vh;padding:12px;gap:8px}.start-art-panel{min-height:115px}.menu-ship-art{height:92px}.menu-ship{font-size:65px}#hangar-modal .card{max-height:98vh;padding:8px 12px;gap:5px}.hangar-tab-content,.hangar-stats-panel{max-height:48vh}}
+  @media(max-width:720px){#start-screen .card.start-card{grid-template-columns:1fr;grid-template-areas:"copy" "art" "stats" "actions" "footer";gap:10px;padding:16px;width:min(560px,96vw)}.start-art-panel{min-height:126px}.menu-ship-art{height:112px}.menu-ship{font-size:75px}.menu-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-stat{padding:8px}.menu-stat strong{font-size:14px}#hangar-modal .card{padding:11px;gap:7px;height:92dvh;max-height:92dvh}.ship-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-height:500px){#start-screen .card.start-card{max-height:95vh;padding:12px;gap:8px}.start-art-panel{min-height:115px}.menu-ship-art{height:92px}.menu-ship{font-size:65px}#hangar-modal .card{height:96dvh;max-height:96dvh;padding:8px 12px;gap:5px}}
   /* The two equipped skills keep the legacy dash control's 82px hit area. */
   #hud .ability-slot-btn{width:82px;height:82px;bottom:calc(24px + var(--sab));border-radius:50%;pointer-events:auto!important;z-index:12;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-width:1.5px;box-shadow:0 0 0 4px rgba(2,6,23,.4),0 7px 24px rgba(0,0,0,.45),inset 0 0 20px rgba(34,211,238,.08)}
   #hud #ability-slot-1{right:calc(18px + var(--sar));border-color:rgba(34,211,238,.78)}#hud #ability-slot-2{right:calc(112px + var(--sar));border-color:rgba(192,132,252,.78)}
@@ -686,7 +686,7 @@
 .loadout-instruction{padding:8px 10px;border-left:3px solid #67e8f9;border-radius:6px;background:rgba(8,47,73,.24);color:#c8e8f2;font-size:9px;line-height:1.4}
 .ability-actions .slot-equip{min-height:42px;border:1px solid rgba(34,211,238,.42);background:linear-gradient(135deg,rgba(8,90,112,.48),rgba(10,23,42,.92));color:#e0faff;font-size:9px;cursor:pointer}
 .ability-actions .slot-equip:disabled{opacity:.55;border-color:rgba(148,163,184,.2);cursor:default}
-.ship-preview-wrap{position:sticky;top:0;z-index:4;backdrop-filter:blur(12px);background:linear-gradient(140deg,rgba(8,33,54,.98),rgba(5,13,28,.96));min-height:130px}
+.ship-preview-wrap{position:relative;z-index:1;backdrop-filter:none;min-height:130px;flex-shrink:0}
 #ship-preview{height:125px;max-height:125px}
 .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .skin-card{padding:7px;gap:6px}
@@ -1612,7 +1612,7 @@
     const magMult = 1 + (save.magnet || 0) * 0.25;
 
     player = {
-      x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, turnVelocity: 0, bank: 0, thrust: 0,
+      x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, bank: 0, thrust: 0,
       r: 13, hp: maxHp, maxHp, invuln: 0,
       speed: 280 * spdMult, fireRate: 3.1 * (save.tree.arsenal2 ? 1.08 : 1) * (save.tree.arsenal3 ? 1.12 : 1), fireCd: 0, damage: 16 * dmgMult, multishot: 1,
       magnet: 115 * magMult, magnetLvl: 0, missileCharges: 0, orbs: 0,
@@ -1723,7 +1723,7 @@
 
   // ===== OVERLAY FLOW & GUARANTEED STARTUP =====
   function clearInputState(){
-    joyId=null;joyX=0;joyY=0;joyActive=false;
+    joyId=null;joyBaseX=0;joyBaseY=0;joyX=0;joyY=0;joyActive=false;
     for(const key of Object.keys(keys))keys[key]=false;
   }
   function hideAllOverlays() {
@@ -2117,14 +2117,11 @@
       let diff = targetAngle - player.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      const angularAccel=diff*34-player.turnVelocity*11.4;
-      player.turnVelocity=Math.max(-8.5,Math.min(8.5,player.turnVelocity+angularAccel*dt));
-      player.angle+=player.turnVelocity*dt;
-      const bankTarget=Math.max(-1,Math.min(1,player.turnVelocity*.16));
-      player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*10));
+      player.angle+=diff*Math.min(1,dt*11);
+      const bankTarget=Math.max(-1,Math.min(1,diff*1.35));
+      player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*13));
     } else {
-      player.turnVelocity*=Math.exp(-dt*7.5);
-      player.bank+=(0-player.bank)*(1-Math.exp(-dt*6.5));
+      player.bank+=(0-player.bank)*(1-Math.exp(-dt*7));
     }
 
     for (let i=anomalies.length-1;i>=0;i--) {
@@ -2662,16 +2659,16 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.82);
+        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.42);
         const turnLean=Math.abs(player.bank);
-        ctx.transform(1,0,-player.bank*.22,1,0,0);
-        ctx.scale(1+turnLean*.08,1-turnLean*.13);
+        ctx.transform(1,0,-player.bank*.10,1,0,0);
+        ctx.scale(1+turnLean*.035,1-turnLean*.06);
         if(turnLean>.07){
           const side=Math.sign(player.bank);
           ctx.globalAlpha=Math.min(.9,turnLean*.88);
-          ctx.fillStyle=player.bank>0?'#c4b5fd':'#67e8f9';
-          ctx.beginPath();ctx.moveTo(side*24,-5);ctx.lineTo(side*(31+turnLean*12),-12);ctx.lineTo(side*28,3);ctx.closePath();ctx.fill();
-          ctx.globalAlpha=1;
+          ctx.fillStyle=player.bank>0?'#c4b5fd':'#67e8f9';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;
+          ctx.beginPath();ctx.moveTo(side*23,-7);ctx.lineTo(side*(34+turnLean*18),-13);ctx.lineTo(side*31,0);ctx.closePath();ctx.fill();
+          ctx.globalAlpha=1;ctx.shadowBlur=0;
         }
         if (player.thrust > 0 || player.dashTimer > 0) {
           const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
