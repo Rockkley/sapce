@@ -2022,17 +2022,29 @@
 
   function spawnBoss() {
     const b = currentBiome();
-    const a = Math.random() * Math.PI * 2;
-    const d = Math.max(W, H) * 0.58 + 80;
-    const x = Math.max(100, Math.min(WORLD_W - 100, player.x + Math.cos(a) * d));
-    const y = Math.max(100, Math.min(WORLD_H - 100, player.y + Math.sin(a) * d));
-    const scale=Math.pow(1.38,sectorNum-1),isSuper=sectorNum%6===0;
+    const isSuper=sectorNum%6===0;
+    const bossRadius=isSuper?92:(b.id===3?48:42);
+    // Choose the farthest valid point: clamping a random ray can otherwise
+    // collapse the boss position onto the player's own world edge.
+    const margin=bossRadius+180;
+    const desired=Math.max(W,H)*0.82+bossRadius+120;
+    let x=WORLD_W/2,y=WORLD_H/2,best=-1;
+    for(let k=0;k<64;k++){
+      const angle=Math.random()*Math.PI*2;
+      const distance=desired*(.82+Math.random()*.28);
+      const cx=Math.max(margin,Math.min(WORLD_W-margin,player.x+Math.cos(angle)*distance));
+      const cy=Math.max(margin,Math.min(WORLD_H-margin,player.y+Math.sin(angle)*distance));
+      const dist=Math.hypot(cx-player.x,cy-player.y);
+      if(dist>best){best=dist;x=cx;y=cy;}
+    }
+    const scale=Math.pow(1.38,sectorNum-1);
     const baseHp=Math.round((isSuper?8200:(b.id===1?820:b.id===2?1180:1650))*scale);
     const label=isSuper?'КОЛОСС НУЛЕВОЙ ТОЧКИ':`${b.bossName}${cycleNum>1?' МК-'+toRoman(cycleNum):''}`;
-    if(isSuper){enemies=enemies.filter(e=>e.isBoss);enemyBullets=[];mines=[];telegraphs=[];shakeMag=22;hitstop=.16;}
-    enemies.push({x,y,type:b.bossType,bossId:b.id,name:label,isBoss:true,isSuperBoss:isSuper,level:Math.min(30,sectorNum),r:isSuper?92:(b.id===3?48:42),hp:baseHp,maxHp:baseHp,speed:isSuper?34:52+Math.min(48,sectorNum*6),xp:isSuper?1600:220,score:(isSuper?8000:500)*sectorNum,color:isSuper?'#f0abfc':b.accent,dmg:isSuper?36:24,hitFlash:0,angle:0,atkCd:1.7,phase:1,dashTimer:0,spawnGrace:0});
+    if(isSuper){enemies=enemies.filter(e=>e.isBoss);enemyBullets=[];mines=[];telegraphs=[];shakeMag=8;hitstop=0;}
+    const introGrace=3.5;
+    enemies.push({x,y,type:b.bossType,bossId:b.id,name:label,isBoss:true,isSuperBoss:isSuper,level:Math.min(30,sectorNum),r:bossRadius,hp:baseHp,maxHp:baseHp,speed:isSuper?34:52+Math.min(48,sectorNum*6),xp:isSuper?1600:220,score:(isSuper?8000:500)*sectorNum,color:isSuper?'#f0abfc':b.accent,dmg:isSuper?36:24,hitFlash:0,angle:0,atkCd:introGrace+1.2,phase:1,dashTimer:0,spawnGrace:introGrace,spawnGraceMax:introGrace});
     Sound.bossHorn();
-    addRipple(player.x, player.y, '#ff3377', 320);
+    addRipple(x,y,isSuper?'#f0abfc':b.accent,220);
     showRadio(isSuper?'ПРОТОКОЛ КАТАСТРОФЫ: КОЛОСС НУЛЕВОЙ ТОЧКИ ОБНАРУЖЕН':'ОБНАРУЖЕН БОСС «'+label+'»',isSuper?'#f0abfc':'#ff3377');
   }
 
@@ -2400,7 +2412,7 @@
       const dx = player.x - e.x, dy = player.y - e.y, d = Math.hypot(dx, dy) || 1;
       e.freezeTimer=Math.max(0,(e.freezeTimer||0)-dt); e.stagger=Math.max(0,(e.stagger||0)-dt);
       e.angle = e.isBoss ? e.angle + wDt * 0.9 : Math.atan2(dy, dx);
-      if(e.freezeTimer<=0){
+      if(e.freezeTimer<=0 && !(e.isBoss && e.spawnGrace>0)){
         const staggerFactor = e.stagger > 0 ? 0.38 : 1;
         const spd = ((e.dashTimer && e.dashTimer > 0) ? e.speed * 3.1 : e.speed) * staggerFactor;
         if (e.dashTimer && e.dashTimer > 0) e.dashTimer -= wDt;
@@ -2409,7 +2421,7 @@
       if(e.knockX||e.knockY){e.x+=(e.knockX||0)*wDt;e.y+=(e.knockY||0)*wDt;e.knockX=(e.knockX||0)*Math.pow(.035,wDt);e.knockY=(e.knockY||0)*Math.pow(.035,wDt);if(Math.abs(e.knockX)<3)e.knockX=0;if(Math.abs(e.knockY)<3)e.knockY=0;}
       if (!e.isBoss) for (const c of covers) resolveCircleCircle(e, c);
 
-      if (e.isBoss && e.freezeTimer<=0) {
+      if (e.isBoss && e.freezeTimer<=0 && !(e.spawnGrace>0)) {
         e.atkCd -= wDt;
         if (e.bossId === 3 && e.hp < e.maxHp * 0.5) e.phase = 2;
         if (e.atkCd <= 0) {
@@ -2686,7 +2698,8 @@
 
       for (const e of enemies) {
         const spawning = e.spawnGrace > 0;
-        const spawnAlpha = spawning ? (0.28 + 0.72 * (1 - e.spawnGrace / SPAWN_GRACE_SEC)) : 1;
+        const graceMax=e.spawnGraceMax||SPAWN_GRACE_SEC;
+        const spawnAlpha = spawning ? (0.12 + 0.88 * (1 - e.spawnGrace / graceMax)) : 1;
         ctx.save();
         ctx.globalAlpha = spawnAlpha;
         const spr=Sprites[e.type];
