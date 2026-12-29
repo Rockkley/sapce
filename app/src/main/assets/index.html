@@ -1005,7 +1005,7 @@
 </div>
 
 <!-- Rebuilt command-deck main menu -->
-<div id="start-screen" class="overlay">
+<div id="start-screen" class="overlay" style="display:flex">
   <div class="menu-shell">
     <section class="menu-left">
       <div class="menu-brand" aria-label="Neon Rift">
@@ -3172,6 +3172,10 @@
     if(renderInterval===0||ts-lastRenderTs>=renderInterval){try{render();}catch(e){}lastRenderTs=ts;}
     requestAnimationFrame(loop);
   }
+  // Force the menu visible on first load; navigation functions hide/show overlays afterwards.
+  document.getElementById('start-screen').style.display='flex';
+  document.getElementById('hud').classList.remove('show');
+  refreshMenuBadges();
   requestAnimationFrame(loop);
 })();
 </script>
