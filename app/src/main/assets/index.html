@@ -838,6 +838,111 @@
 #start-screen .cta-sec{background:linear-gradient(110deg,rgba(20,42,70,.96),rgba(24,19,54,.96));border:1px solid rgba(103,232,249,.42);color:#e6f8ff;box-shadow:inset 0 1px rgba(255,255,255,.08)}
 #start-screen .menu-ship-art{background:radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.18),transparent 58%)}
 
+
+/* NEON RIFT visual rebuild — full-screen command menu and touch UI */
+#start-screen{position:fixed;inset:0;padding:0;display:none;align-items:stretch;justify-content:stretch;overflow:hidden;background:#02040d}
+#start-screen:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.56;background-image:radial-gradient(1px 1px at 8% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 73%,#c4b5fd 98%,transparent),radial-gradient(1.5px 1.5px at 61% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 74% 52%,#67e8f9 98%,transparent),radial-gradient(1px 1px at 91% 21%,#fff 98%,transparent),radial-gradient(1px 1px at 48% 85%,#f0abff 98%,transparent);background-size:240px 180px,310px 230px,390px 270px,270px 210px,330px 240px,290px 190px}
+.menu-shell{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(330px,43%) minmax(0,57%);width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,rgba(37,26,91,.38),transparent 42%),linear-gradient(115deg,#030611 0%,#070a1e 52%,#02040d 100%)}
+.menu-left{position:relative;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(10px,1.6vh,18px);padding:clamp(18px,3vw,46px);border-right:2px solid rgba(125,211,252,.55);background:linear-gradient(90deg,rgba(2,6,18,.94),rgba(3,8,22,.74) 78%,rgba(3,8,22,.22));}
+.menu-brand{position:relative;width:min(100%,370px);margin:0 0 clamp(4px,1vh,10px);font-style:italic;font-weight:1000;line-height:.78;letter-spacing:-.065em;filter:drop-shadow(0 0 16px rgba(34,211,238,.3))}
+.brand-neon{font-size:clamp(38px,5.2vw,76px);color:#c8fbff;text-shadow:0 0 5px #fff,0 0 18px #22d3ee,0 0 35px #0891b2;transform:skewX(-9deg);padding-left:11px}
+.brand-rift{font-size:clamp(48px,6.3vw,91px);margin-top:8px;padding:3px 0 7px 0;background:linear-gradient(180deg,#fff 0%,#ffc8ff 20%,#e879f9 48%,#9d4edd 72%,#3b1a76 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(217,70,239,.3);filter:drop-shadow(0 4px 0 rgba(49,16,90,.65))}
+.menu-nav{width:min(100%,350px);display:flex;flex-direction:column;gap:clamp(6px,1vh,11px)}
+.menu-action{position:relative;display:flex;align-items:center;gap:14px;width:100%;height:clamp(37px,7.6vh,57px);padding:0 17px;border:1.5px solid rgba(76,190,245,.72);border-radius:13px 5px 13px 5px;clip-path:polygon(4% 0,94% 0,100% 50%,94% 100%,4% 100%,0 50%);background:linear-gradient(105deg,rgba(9,25,49,.97),rgba(14,29,58,.9) 60%,rgba(5,12,30,.97));color:#f2f8ff;font-size:clamp(12px,1.55vw,19px);font-weight:950;letter-spacing:.055em;text-shadow:0 1px 4px #000;box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.26);text-align:left}
+.menu-action:active{transform:scale(.98);filter:brightness(1.2)}
+.menu-action-icon{width:clamp(28px,3vw,40px);text-align:center;font-size:clamp(20px,2.6vw,31px);line-height:1;color:#d8efff;text-shadow:0 0 10px #22d3ee}
+.menu-action-primary{border:2px solid #f0a5ff;background:linear-gradient(100deg,#7413a8,#df22d9 52%,#8c22c9);box-shadow:0 0 22px rgba(217,70,239,.42),inset 0 1px rgba(255,255,255,.55);height:clamp(42px,8.2vh,62px);font-size:clamp(14px,1.8vw,21px)}
+.menu-action-primary .menu-action-icon{color:#fff}
+.menu-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;width:min(100%,350px);margin-top:clamp(2px,1vh,10px);padding:8px 4px 0}
+.menu-record{display:flex;align-items:center;gap:10px;color:#f5f8ff}
+.record-cup{font-size:32px;color:#dceaff;text-shadow:0 0 12px #67e8f9}
+.menu-record small{display:block;color:#b8cae2;font-size:10px;font-weight:900;letter-spacing:.07em}
+.menu-record strong{display:block;font-size:clamp(18px,2.3vw,26px);font-weight:1000;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.menu-shards{display:flex;align-items:center;gap:8px;color:#fff;font-weight:950;font-size:18px;padding:7px 12px;border:1px solid rgba(217,70,239,.65);border-radius:10px;background:rgba(40,12,67,.45);box-shadow:inset 0 0 18px rgba(217,70,239,.12)}
+.menu-shards span{font-size:24px;color:#d879ff;text-shadow:0 0 13px #b84dff}
+.menu-right{position:relative;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 47% 43%,rgba(89,32,133,.48),transparent 31%),radial-gradient(ellipse at 75% 90%,rgba(14,116,144,.22),transparent 35%),linear-gradient(135deg,#050a1b,#09081d 58%,#020510)}
+.menu-nebula{position:absolute;inset:-20%;background:radial-gradient(ellipse at 45% 36%,rgba(187,46,216,.22),transparent 13%),radial-gradient(ellipse at 67% 26%,rgba(98,58,186,.24),transparent 18%),radial-gradient(ellipse at 32% 77%,rgba(15,120,160,.2),transparent 22%);filter:blur(12px)}
+.menu-starfield{position:absolute;inset:0;opacity:.8;background-image:radial-gradient(2px 2px at 15% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 35% 32%,#c4b5fd 98%,transparent),radial-gradient(2px 2px at 80% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 69% 66%,#67e8f9 98%,transparent),radial-gradient(1px 1px at 91% 57%,#fff 98%,transparent),radial-gradient(1px 1px at 20% 83%,#e9d5ff 98%,transparent);background-size:180px 150px,230px 190px,260px 200px,210px 180px,170px 130px,240px 170px}
+.menu-galaxy{position:absolute;width:38vw;height:19vw;max-width:540px;max-height:270px;top:6%;left:26%;border-radius:50%;transform:rotate(-25deg);background:repeating-radial-gradient(ellipse at 50% 50%,rgba(226,167,255,.12) 0 2px,transparent 4px 15px),radial-gradient(ellipse at center,rgba(255,245,255,.9) 0%,rgba(213,97,255,.3) 5%,rgba(82,41,163,.16) 23%,transparent 69%);filter:blur(1px);opacity:.8}
+.menu-planet{position:absolute;right:-11%;bottom:-26%;width:68%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 33% 26%,#849bc8 0%,#26365f 28%,#10152d 60%,#050817 72%);box-shadow:-22px -18px 52px rgba(96,184,255,.35),inset 24px 12px 56px rgba(0,0,0,.65)}
+.planet-atmosphere{position:absolute;inset:-2%;border-radius:50%;border:5px solid rgba(121,213,255,.45);box-shadow:0 0 28px rgba(56,189,248,.55),inset 0 0 25px rgba(103,232,249,.2)}
+.planet-surface{position:absolute;inset:0;border-radius:50%;opacity:.72;background:repeating-linear-gradient(165deg,transparent 0 19px,rgba(255,125,75,.26) 20px 22px,transparent 23px 39px),radial-gradient(ellipse at 24% 55%,rgba(245,112,77,.65),transparent 17%),radial-gradient(ellipse at 65% 27%,rgba(110,172,213,.46),transparent 16%)}
+.menu-moon{position:absolute;left:17%;top:28%;width:clamp(24px,4vw,58px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 27%,#b9a8d7,#37304f 70%);box-shadow:0 0 25px rgba(196,181,253,.18)}
+.menu-ship-orbit{position:absolute;left:11%;top:36%;width:75%;height:34%;border:2px solid rgba(192,132,252,.25);border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 20px rgba(168,85,247,.14)}
+.menu-ship-art{position:absolute;z-index:3;left:4%;top:29%;width:91%;height:48%;display:grid;place-items:center;transform:rotate(-5deg);filter:drop-shadow(0 0 18px rgba(217,70,239,.4)) drop-shadow(0 0 22px rgba(34,211,238,.24));animation:menuShipFloat 5s ease-in-out infinite}
+.menu-ship-svg{width:100%;height:100%;overflow:visible}
+@keyframes menuShipFloat{0%,100%{translate:0 5px}50%{translate:0 -10px}}
+.menu-corner-label{position:absolute;top:18px;right:24px;color:#91a8c7;font-size:9px;font-weight:900;letter-spacing:2px}.menu-corner-label span{color:#e879f9}
+.menu-crystal-card{position:absolute;z-index:4;right:2.5%;bottom:2.5%;width:min(330px,39%);border:1px solid rgba(103,232,249,.58);border-radius:13px;background:linear-gradient(145deg,rgba(5,17,37,.94),rgba(7,13,31,.94));box-shadow:0 0 25px rgba(8,145,178,.16),inset 0 0 22px rgba(34,211,238,.05);overflow:hidden}
+.crystal-heading{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;border-bottom:1px solid rgba(103,232,249,.24);font-size:clamp(11px,1.4vw,16px);letter-spacing:.08em;color:#ecfaff}
+.crystal-gem{font-size:23px;color:#da75ff;text-shadow:0 0 14px #c026d3}
+.crystal-body{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.crystal-body p{margin:0;color:#d5e3f5;font-size:clamp(9px,1vw,12px);line-height:1.45}
+.crystal-cluster{position:relative;flex:0 0 82px;height:67px;display:grid;place-items:center;color:#e879f9;font-size:36px;text-shadow:0 0 15px #d946ef;transform:rotate(-12deg)}
+.crystal-cluster span{position:absolute;top:5px;right:4px;font-size:17px;color:#9eeeff}.crystal-cluster i{position:absolute;bottom:4px;left:5px;font-size:14px;color:#c4b5fd;font-style:normal}
+#settings-screen,#help-screen{padding:16px;background:radial-gradient(ellipse at 70% 20%,rgba(83,35,133,.25),transparent 46%),rgba(2,5,16,.96)}
+.menu-subpage{width:min(760px,94vw);max-height:92dvh;overflow:auto;padding:clamp(16px,3vw,28px);border:1px solid rgba(103,232,249,.42);border-radius:18px;background:linear-gradient(145deg,rgba(7,19,39,.98),rgba(7,8,24,.98));box-shadow:0 24px 80px #000b,inset 0 0 35px rgba(34,211,238,.05);color:#f1f7ff}
+.subpage-header{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(103,232,249,.22)}
+.subpage-header h1{margin:0;text-align:center;font-size:clamp(18px,3vw,28px);letter-spacing:.12em}
+.subpage-back{width:48px;height:42px;border:1px solid rgba(103,232,249,.6);border-radius:9px;background:rgba(8,35,64,.9);color:#e9faff;font-size:26px}
+.subpage-balance{color:#e9c8ff;font-size:14px;white-space:nowrap}
+.settings-list{display:grid;gap:10px}
+.settings-row{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:12px;padding:16px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:linear-gradient(110deg,rgba(12,31,53,.95),rgba(7,14,30,.95))}
+.settings-icon{font-size:28px;color:#e879f9;text-align:center}
+.settings-row strong,.settings-row small{display:block}.settings-row strong{font-size:14px}.settings-row small{margin-top:4px;color:#90a8c4;font-size:10px}
+.settings-row input{width:22px;height:22px;accent-color:#d946ef}
+.settings-footnote{margin:16px 3px 0;color:#839ab6;font-size:10px;line-height:1.5}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.help-item{padding:16px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:rgba(9,24,45,.8)}
+.help-item>b{font-size:26px;color:#e879f9}.help-item strong{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em}.help-item p{margin:7px 0 0;color:#b7c9de;font-size:11px;line-height:1.5}
+#hangar-modal{padding:clamp(8px,2vw,22px);background:radial-gradient(ellipse at 78% 18%,rgba(100,36,153,.22),transparent 42%),rgba(2,5,17,.96)}
+#hangar-modal .card{width:min(1160px,98vw);height:min(94dvh,900px);max-height:94dvh;padding:14px 16px;border:1px solid rgba(103,232,249,.42);border-radius:17px;background:linear-gradient(145deg,rgba(7,18,38,.98),rgba(5,8,23,.98));box-shadow:0 22px 85px #000c;gap:9px}
+#hangar-modal .hangar-toolbar:before{content:"ПРОКАЧКА";font-size:clamp(15px,2vw,22px);letter-spacing:2px;color:#e8faff}
+#hangar-modal .hangar-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#hangar-modal .hangar-tab{min-height:40px;padding:8px 7px;font-size:clamp(9px,1.1vw,12px);border-radius:8px}
+#hangar-modal .hangar-tab.active{border-color:#ed79ff;background:linear-gradient(110deg,rgba(147,35,179,.6),rgba(15,48,82,.9));box-shadow:0 0 18px rgba(217,70,239,.23),inset 0 -2px #e879f9}
+#hangar-modal .hangar-shard-chip{font-size:13px;padding:8px 12px}
+#hangar-modal .hangar-tab-content{gap:12px;padding:0 4px 12px 0}
+#hangar-modal .hangar-tab-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+#hangar-modal .hangar-section{min-width:0;padding:12px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:linear-gradient(145deg,rgba(10,27,49,.85),rgba(5,13,30,.9))}
+#hangar-modal .hangar-section h3{margin:0 0 8px;color:#d7f7ff;font-size:11px;letter-spacing:.08em}
+#hangar-modal .hangar-note{font-size:9px;color:#9ab0c9}
+.hangar-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hangar-module-grid .upg-card{grid-template-columns:42px minmax(0,1fr);gap:8px;min-width:0;padding:9px;border-radius:10px;background:linear-gradient(140deg,rgba(14,34,60,.98),rgba(7,14,31,.98))}
+.hangar-module-grid .upg-icon{width:40px;height:40px;font-size:22px;border-radius:8px}
+.hangar-module-grid .upg-title{font-size:10px}.hangar-module-grid .upg-desc{font-size:8px;line-height:1.35}
+.hangar-module-grid .buy-btn{grid-column:1/-1;min-height:30px;font-size:9px;padding:6px}
+#hangar-modal .skill-tree{max-width:100%;overflow-x:auto}
+#hangar-modal .tree-node{min-height:76px;padding:8px;font-size:9px}
+#hangar-modal .ability-card{min-width:0;padding:9px}
+#hangar-modal .ship-preview-wrap{min-height:100px}
+#hangar-modal #btn-hangar-close{min-height:36px;flex-shrink:0;margin:0;border-radius:8px}
+@media(max-width:860px){
+  .menu-shell{grid-template-columns:minmax(285px,46%) minmax(0,54%)}
+  .menu-left{padding:14px;gap:8px}.menu-nav{gap:5px}.menu-action{height:clamp(34px,7vh,48px);font-size:11px}.menu-action-primary{height:clamp(38px,7.5vh,52px)}
+  .menu-brand{margin-bottom:3px}.menu-brand .brand-neon{font-size:clamp(34px,5vw,54px)}.menu-brand .brand-rift{font-size:clamp(44px,6vw,66px)}
+  .menu-bottom{margin-top:2px}.menu-record strong{font-size:18px}
+  .menu-ship-art{left:0;width:100%;top:25%;height:48%}.menu-planet{width:78%;right:-20%;bottom:-30%}.menu-crystal-card{width:47%;right:2%;bottom:2%}
+  #hangar-modal .hangar-tab-content{padding-bottom:24px}
+}
+@media(max-width:620px){
+  .menu-shell{grid-template-columns:minmax(245px,52%) minmax(0,48%)}
+  .menu-left{padding:10px}.menu-brand .brand-neon{font-size:34px}.menu-brand .brand-rift{font-size:45px}
+  .menu-action{height:34px;gap:8px;padding:0 10px;font-size:10px}.menu-action-primary{height:39px}.menu-action-icon{font-size:19px;width:24px}
+  .menu-crystal-card{width:65%;right:3%;bottom:2%}.crystal-cluster{display:none}.crystal-body{padding:7px}
+  .menu-record small{font-size:8px}.menu-record strong{font-size:15px}.record-cup{font-size:24px}.menu-shards{font-size:13px;padding:5px 8px}
+  #hangar-modal .hangar-tab-panel{grid-template-columns:1fr}
+  .hangar-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .help-grid{grid-template-columns:1fr}
+}
+@media(max-height:430px){
+  .menu-left{gap:5px;padding:8px 14px}.menu-brand{margin-bottom:0}.menu-brand .brand-neon{font-size:32px}.menu-brand .brand-rift{font-size:43px;margin-top:5px}
+  .menu-nav{gap:4px}.menu-action{height:31px;font-size:10px}.menu-action-primary{height:36px}
+  .menu-bottom{padding-top:2px}.menu-record strong{font-size:14px}
+  .menu-ship-art{top:22%;height:45%}.menu-crystal-card{bottom:1%}
+  #hangar-modal .card{height:96dvh;padding:8px 10px}.subpage-header{margin-bottom:10px}
+}
+
 </style>
 </head>
 <body>
@@ -901,28 +1006,89 @@
 
 <!-- Rebuilt command-deck main menu -->
 <div id="start-screen" class="overlay">
-  <div class="card start-card">
-    <div class="start-copy">
-      
-      <h1>НЕОНОВЫЙ РИФТ:<br>ХРОНИКИ</h1>
-      <p class="tagline">Отправляйся в космос, сражайся с врагами и улучшай свой корабль.</p>
-    </div>
-    <div class="start-art-panel">
-      <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship" aria-label="Боевой космический корабль"><svg viewBox="0 0 240 180" role="img" aria-hidden="true"><defs><linearGradient id="shipHull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdff"/><stop offset=".42" stop-color="#67e8f9"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="shipWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#4338ca"/></linearGradient><linearGradient id="shipEngine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#67e8f9"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></linearGradient></defs><path d="M120 12 C139 39 145 76 151 112 L120 145 L89 112 C95 76 101 39 120 12Z" fill="url(#shipHull)" stroke="#e0fbff" stroke-width="2"/><path d="M99 80 L27 125 L39 151 L107 127Z" fill="url(#shipWing)" stroke="#a5b4fc" stroke-width="2"/><path d="M141 80 L213 125 L201 151 L133 127Z" fill="url(#shipWing)" stroke="#a5b4fc" stroke-width="2"/><path d="M120 43 C133 63 134 83 120 103 C106 83 107 63 120 43Z" fill="#082f49" stroke="#a5f3fc" stroke-width="2"/><path d="M108 131 L120 164 L132 131" fill="url(#shipEngine)"/><path d="M49 137 L81 124 M191 137 L159 124" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="113" r="5" fill="#fff"/></svg></div><div class="menu-star star-a">✧</div><div class="menu-star star-b">✦</div></div>
-      
-    </div>
-    <div class="menu-stat-grid">
-      <div class="menu-stat"><span>РЕКОРД</span><strong id="start-best">0</strong></div>
-      <div class="menu-stat"><span>ОСКОЛКИ</span><strong id="start-shards">0</strong></div>
-      <div class="menu-stat"><span>ТЕХНОЛОГИИ</span><strong id="start-tech-count">0</strong></div>
-      <div class="menu-stat"><span>СКИНЫ</span><strong id="start-skin-count">1/5</strong></div>
-    </div>
-    <div class="menu-actions">
-      <button id="btn-start" class="cta" type="button">▶ НАЧАТЬ ЗАБЕГ</button>
-      <button id="btn-hangar" class="cta-sec" type="button">◈ АНГАР КОРАБЛЯ</button>
-    </div>
-    <div class="start-footer">
-      Управление: удерживай и тяни джойстик в любом направлении. 💎 Осколки: шанс 14% с обычных врагов; боссы дают 14 + 6 за номер сектора. Награда за забег начисляется после поражения.
+  <div class="menu-shell">
+    <section class="menu-left">
+      <div class="menu-brand" aria-label="Neon Rift">
+        <div class="brand-neon">NEON</div>
+        <div class="brand-rift">RIFT</div>
+      </div>
+      <nav class="menu-nav" aria-label="Главное меню">
+        <button id="btn-start" class="menu-action menu-action-primary" type="button"><span class="menu-action-icon">▶</span><span>ИГРАТЬ</span></button>
+        <button id="btn-hangar" class="menu-action" type="button"><span class="menu-action-icon">◈</span><span>АНГАР</span></button>
+        <button id="btn-upgrades" class="menu-action" type="button"><span class="menu-action-icon">⌃</span><span>ПРОКАЧКА</span></button>
+        <button id="btn-settings" class="menu-action" type="button"><span class="menu-action-icon">⚙</span><span>НАСТРОЙКИ</span></button>
+        <button id="btn-help" class="menu-action" type="button"><span class="menu-action-icon">ⓘ</span><span>ПОМОЩЬ</span></button>
+        <button id="btn-exit" class="menu-action" type="button"><span class="menu-action-icon">⇥</span><span>ВЫХОД</span></button>
+      </nav>
+      <div class="menu-bottom">
+        <div class="menu-record"><span class="record-cup">♜</span><span><small>РЕКОРД</small><strong id="start-best">0</strong></span></div>
+        <div class="menu-shards"><span>◆</span><strong id="start-shards">0</strong></div>
+        <span id="start-tech-count" hidden>0</span><span id="start-skin-count" hidden>1/5</span>
+      </div>
+    </section>
+    <section class="menu-right" aria-label="Космическая сцена">
+      <div class="menu-nebula"></div>
+      <div class="menu-starfield"></div>
+      <div class="menu-galaxy"></div>
+      <div class="menu-planet"><div class="planet-atmosphere"></div><div class="planet-surface"></div></div>
+      <div class="menu-moon"></div>
+      <div class="menu-ship-orbit"></div>
+      <div class="menu-ship-art">
+        <svg class="menu-ship-svg" viewBox="0 0 640 380" role="img" aria-label="Космический истребитель">
+          <defs>
+            <linearGradient id="nrHull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#c7efff"/><stop offset=".58" stop-color="#718bb8"/><stop offset="1" stop-color="#202b50"/></linearGradient>
+            <linearGradient id="nrWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d8ff"/><stop offset=".38" stop-color="#a36be8"/><stop offset="1" stop-color="#20284d"/></linearGradient>
+            <linearGradient id="nrPink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4bea" stop-opacity="0"/><stop offset=".55" stop-color="#f0abff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <linearGradient id="nrBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#d8fbff"/></linearGradient>
+            <filter id="nrGlow"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <g filter="url(#nrGlow)" opacity=".8"><path d="M70 174 L268 192 L268 220 L40 210Z" fill="url(#nrPink)"/><path d="M78 220 L275 215 L275 237 L42 248Z" fill="url(#nrBlue)"/></g>
+          <path d="M115 179 L260 112 L380 146 L534 181 L576 199 L534 218 L380 253 L260 276 L112 224 L60 204Z" fill="url(#nrWing)" stroke="#d5c8ff" stroke-width="5"/>
+          <path d="M230 179 L319 45 L382 149 L476 174 L532 197 L452 210 L365 224 L300 267 L230 218 L154 207Z" fill="#283357" stroke="#d4e8ff" stroke-width="4"/>
+          <path d="M267 176 L337 73 L389 164 L474 186 L391 201 L323 226 L263 207Z" fill="url(#nrHull)" stroke="#f4e9ff" stroke-width="4"/>
+          <path d="M332 81 L370 164 L342 191 L304 166Z" fill="#0b2547" stroke="#67e8f9" stroke-width="4"/>
+          <path d="M365 167 L520 191 L388 211 L341 196Z" fill="#d9d9ff" opacity=".8"/>
+          <path d="M263 187 L144 149 L190 212 L280 229Z" fill="#5c4b97" stroke="#c4b5fd" stroke-width="4"/>
+          <path d="M258 214 L141 256 L194 207 L283 193Z" fill="#3d477b" stroke="#bda7ff" stroke-width="4"/>
+          <path d="M220 182 L270 130 L300 164 L271 209Z" fill="#9f70d9" stroke="#f0cfff" stroke-width="3"/>
+          <path d="M268 182 L220 194 L169 185" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
+          <path d="M265 213 L214 222 L172 218" fill="none" stroke="#f0abff" stroke-width="6" stroke-linecap="round"/>
+          <path d="M315 112 L349 142 L337 175 L297 164Z" fill="#081a35" stroke="#9beeff" stroke-width="3"/>
+          <path d="M385 183 L475 195 L389 204" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <path d="M112 185 L58 176 L83 199 L115 203Z" fill="#f0abff" stroke="#fff" stroke-width="2"/>
+          <path d="M115 214 L56 235 L83 211 L119 205Z" fill="#22d3ee" stroke="#d8fbff" stroke-width="2"/>
+          <circle cx="338" cy="188" r="8" fill="#fff" stroke="#67e8f9" stroke-width="4"/>
+          <path d="M180 195 L248 195 M191 212 L249 207 M389 174 L433 185" stroke="#fff" stroke-width="2" opacity=".65"/>
+        </svg>
+      </div>
+      <div class="menu-corner-label">SECTOR 01 <span>·</span> DEEP SPACE</div>
+      <aside class="menu-crystal-card">
+        <div class="crystal-heading"><span class="crystal-gem">◆</span><strong>КРИСТАЛЛЫ</strong></div>
+        <div class="crystal-body"><div class="crystal-cluster">◆<span>◆</span><i>◆</i></div><p>Осколки выпадают из уничтоженных врагов, особенно из элитных противников и боссов.</p></div>
+      </aside>
+    </section>
+  </div>
+</div>
+
+<div id="settings-screen" class="overlay">
+  <div class="menu-subpage">
+    <header class="subpage-header"><button id="btn-settings-close" class="subpage-back" type="button">←</button><h1>НАСТРОЙКИ</h1><span class="subpage-balance">◆ <b id="settings-shards">0</b></span></header>
+    <section class="settings-list">
+      <label class="settings-row"><span class="settings-icon">♫</span><span><strong>Музыка</strong><small>Фоновая музыкальная дорожка</small></span><input id="menu-music-enabled" type="checkbox" checked></label>
+      <label class="settings-row"><span class="settings-icon">◖</span><span><strong>Звуковые эффекты</strong><small>Выстрелы, взрывы и сигналы</small></span><input id="menu-sfx-enabled" type="checkbox" checked></label>
+    </section>
+    <p class="settings-footnote">Изменения применяются сразу и сохраняются в текущем сеансе игры.</p>
+  </div>
+</div>
+
+<div id="help-screen" class="overlay">
+  <div class="menu-subpage">
+    <header class="subpage-header"><button id="btn-help-close" class="subpage-back" type="button">←</button><h1>УПРАВЛЕНИЕ</h1><span class="subpage-balance">NEON RIFT</span></header>
+    <div class="help-grid">
+      <div class="help-item"><b>◉</b><strong>ДВИЖЕНИЕ</strong><p>Коснись свободной части экрана и тяни палец в нужном направлении. Отпусти, чтобы остановиться.</p></div>
+      <div class="help-item"><b>⚡</b><strong>БОЕВЫЕ УМЕНИЯ</strong><p>Используй две кнопки справа во время боя. У каждого умения есть время перезарядки.</p></div>
+      <div class="help-item"><b>◆</b><strong>ОСКОЛКИ</strong><p>Собирай осколки с врагов и боссов. Покупай постоянные улучшения в разделе «Прокачка».</p></div>
+      <div class="help-item"><b>Ⅱ</b><strong>ПАУЗА</strong><p>Нажми кнопку паузы в верхней части экрана, чтобы продолжить бой позже.</p></div>
     </div>
   </div>
 </div>
@@ -1373,7 +1539,7 @@
       const maxed = lvl >= it.max;
       const cost = it.baseCost + lvl * 15;
       const card = document.createElement('div');
-      card.className = 'upg-card';
+      card.className = 'upg-card'; card.dataset.moduleKey=it.key;
       card.innerHTML = `<div class="upg-icon">${it.icon}</div><div class="upg-meta"><div class="upg-top"><span class="upg-title">${it.title}</span><span class="upg-tag">УР. ${lvl}/${it.max}</span></div><div class="upg-desc">${it.desc}</div><small class="upgrade-next">${maxed?'МАКСИМАЛЬНЫЙ УРОВЕНЬ · ПОКУПКА ЗАВЕРШЕНА':'СЛЕДУЮЩИЙ УРОВЕНЬ · '+cost+' ОСКОЛКОВ'}</small></div>`;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'buy-btn';
@@ -1422,7 +1588,7 @@
   ];
   let selectedAbilitySlot = 0;
   let hangarNotice = '';
-  let activeHangarTab = 'special';
+  let activeHangarTab = 'weapon';
   let hangarContentScroll = 0;
   function renderAbilityLoadout(root) {
     const catalog=root.querySelector('#ability-catalog');
@@ -1504,7 +1670,7 @@
     const tabContent=document.createElement('div');tabContent.className='hangar-tab-content';tabContent.id='hangar-tab-content';
     const statsPanel=document.createElement('section');statsPanel.className='hangar-stats-panel';statsPanel.id='hangar-stats-panel';
     const statsButton=document.createElement('button');statsButton.type='button';statsButton.className='hangar-stats-toggle';statsButton.textContent='ХАРАКТЕРИСТИКИ';
-    const tabDefs=[['special','СПЕЦ. УМЕНИЯ'],['basic','БАЗОВЫЕ УЛУЧШЕНИЯ'],['appearance','ВНЕШНИЙ ВИД']],panels={};
+    const tabDefs=[['weapon','ОРУЖИЕ'],['defense','ЗАЩИТА'],['system','СИСТЕМА'],['abilities','УМЕНИЯ']],panels={};
     tabDefs.forEach(([id,label],index)=>{
       const active=activeHangarTab===id;const b=document.createElement('button');b.type='button';b.className='hangar-tab'+(active?' active':'');b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',active?'true':'false');
       b.addEventListener('click',()=>{activeHangarTab=id;hangarContentScroll=0;Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
@@ -1593,14 +1759,24 @@
     };
     const specialNodes=TREE_NODES.filter(n=>n.id==='core'||/^(unlock_|dash|teleport|repulse|freeze|overdrive|shield)/.test(n.id));
     const basicNodes=TREE_NODES.filter(n=>n.id.startsWith('arsenal'));
-    buildTree(panels.special,specialNodes,'ТЕХНОЛОГИИ СПЕЦИАЛЬНЫХ УМЕНИЙ','Сначала исследуйте ядро, затем открывайте умения и улучшайте их уровни.');
-    const abilitySection=makeSection(panels.special,'БОЕВАЯ КОНФИГУРАЦИЯ','В бою одновременно активны только два умения. Из коробки доступен только стандартный рывок.');
+    const list=document.getElementById('hangar-list');
+    const moveModules=(parent,keys)=>{
+      const sec=makeSection(parent,'ПОСТОЯННЫЕ МОДУЛИ','Улучшения покупаются за осколки и сохраняются между забегами.');
+      const grid=document.createElement('div');grid.className='hangar-module-grid';
+      keys.forEach(key=>{const card=list&&list.querySelector('[data-module-key="'+key+'"]');if(card)grid.appendChild(card);});
+      sec.appendChild(grid);return sec;
+    };
+    moveModules(panels.weapon,['reactor']);
+    buildTree(panels.weapon,basicNodes,'АРСЕНАЛ','Постоянные бонусы к урону и скорострельности.');
+    moveModules(panels.defense,['hull']);
+    moveModules(panels.system,['engine','magnet','startDrone']);
+    buildTree(panels.abilities,specialNodes,'ТЕХНОЛОГИИ БОЕВЫХ УМЕНИЙ','Сначала исследуйте ядро, затем открывайте умения и улучшайте их уровни.');
+    const abilitySection=makeSection(panels.abilities,'БОЕВАЯ КОНФИГУРАЦИЯ','В бою одновременно активны только два умения. Из коробки доступен только стандартный рывок.');
     abilitySection.innerHTML+='<div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="loadout-instruction" id="ability-install-hint">Сначала выберите слот, затем установите в него умение.</div><div class="ability-catalog" id="ability-catalog"></div>';
     renderAbilityLoadout(abilitySection);
-    makeSection(panels.basic,'ОСКОЛКИ ЯДРА','💎 Обычный противник: шанс 14% получить 1 осколок. Босс: гарантированно 14 + 6 за номер сектора. Все осколки за забег зачисляются после поражения корабля.');const basicSection=makeSection(panels.basic,'УСТАНОВЛЕННЫЕ МОДУЛИ','Покупки навсегда меняют параметры и внешний вид корабля.');
-    const list=document.getElementById('hangar-list');if(list){basicSection.appendChild(list);list.style.marginTop='8px';}
-    buildTree(panels.basic,basicNodes,'ОГНЕВАЯ СИСТЕМА','Постоянные бонусы к урону и скорострельности.');
-    const skinSection=makeSection(panels.appearance,'КОНФИГУРАТОР КОРПУСА','Сначала выберите вариант для предпросмотра. Покупка и установка выполняются отдельной кнопкой.');
+    const shardsInfo=makeSection(panels.defense,'КРИСТАЛЛЫ ЯДРА','Обычный враг: 14% вероятности получить 1 осколок. Босс: 14 осколков + 6 за номер сектора. Награда за забег начисляется после поражения корабля.');
+    shardsInfo.classList.add('crystal-info-section');
+    const skinSection=makeSection(panels.system,'АНГАР КОРАБЛЯ','Выберите корпус, чтобы посмотреть его внешний вид. Купленные корпуса можно установить в любой момент.');
     skinSection.innerHTML+='<div class="ship-preview-wrap"><canvas id="ship-preview" width="220" height="150"></canvas><div><strong id="skin-preview-name">Полярный</strong><p class="hangar-note" id="skin-preview-desc">Предпросмотр корпуса</p></div></div><div class="skin-grid" id="ship-skin-grid"></div>';
     drawShipPreview(skinSection);const skinGrid=skinSection.querySelector('#ship-skin-grid');
     SHIP_SKINS.forEach((skin,index)=>{
@@ -1618,7 +1794,7 @@
     const totalMods=()=>['hull','reactor','engine','magnet','startDrone'].reduce((n,k)=>n+(Number(save[k])||0),0);
     const metric=(label,value,sub)=>{const d=document.createElement('div');d.className='ship-stat';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);if(sub){const sm=document.createElement('small');sm.textContent=sub;d.appendChild(sm);}return d;};
     statsButton.addEventListener('click',()=>{
-      const open=!statsPanel.classList.contains('active');statsPanel.classList.toggle('active',open);tabContent.style.display=open?'none':'grid';tabs.style.display=open?'none':'grid';statsButton.textContent=open?'НАЗАД К МОДУЛЯМ':'ХАРАКТЕРИСТИКИ';if(!open)return;
+      const open=!statsPanel.classList.contains('active');statsPanel.classList.toggle('active',open);tabContent.style.display=open?'none':'grid';tabs.style.display=open?'none':'grid';statsButton.textContent=open?'НАЗАД К ПРОКАЧКЕ':'ХАРАКТЕРИСТИКИ';if(!open)return;
       statsPanel.innerHTML='';const hp=100+(save.hull||0)*20;
       const dmg=(1+(save.reactor||0)*.15)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
       const rate=3.1*(save.tree.arsenal2?1.08:1)*(save.tree.arsenal3?1.12:1),speed=280*(1+(save.engine||0)*.07),magnet=115*(1+(save.magnet||0)*.25);
@@ -1874,7 +2050,7 @@
     for(const key of Object.keys(keys))keys[key]=false;
   }
   function hideAllOverlays() {
-    ['start-screen', 'hangar-modal', 'levelup-modal', 'pause-screen', 'gameover-screen'].forEach(id => {
+    ['start-screen', 'hangar-modal', 'levelup-modal', 'pause-screen', 'gameover-screen', 'settings-screen', 'help-screen'].forEach(id => {
       document.getElementById(id).style.display = 'none';
     });
   }
@@ -1890,10 +2066,22 @@
     refreshMenuBadges();
     document.getElementById('start-screen').style.display = 'flex';
   }
-  function openHangar() {
+  function openHangar(tab='weapon') {
+    if(tab)activeHangarTab=tab;
     clearInputState();state='hangar';hideAllOverlays();renderHangar();
     document.getElementById('hangar-modal').style.display = 'flex';
     try { Sound.init(); } catch (e) {}
+  }
+  function openSettings() {
+    clearInputState();state='settings';hideAllOverlays();
+    const music=document.getElementById('menu-music-enabled'),sfx=document.getElementById('menu-sfx-enabled');
+    music.checked=Sound.musicEnabled;sfx.checked=Sound.sfxEnabled;
+    document.getElementById('settings-shards').textContent=save.shards||0;
+    document.getElementById('settings-screen').style.display='flex';
+  }
+  function openHelp() {
+    clearInputState();state='help';hideAllOverlays();
+    document.getElementById('help-screen').style.display='flex';
   }
   function togglePause() {
     if (state === 'playing') { state = 'paused'; document.getElementById('pause-screen').style.display = 'flex'; }
@@ -1936,7 +2124,13 @@
   bindStart(document.getElementById('btn-start'), startGame);
   bindStart(document.getElementById('btn-restart'), startGame);
   bindStart(document.getElementById('btn-pause-restart'), startGame);
-  document.getElementById('btn-hangar').addEventListener('click', openHangar);
+  document.getElementById('btn-hangar').addEventListener('click',()=>openHangar('system'));
+  document.getElementById('btn-upgrades').addEventListener('click',()=>openHangar('weapon'));
+  document.getElementById('btn-settings').addEventListener('click',openSettings);
+  document.getElementById('btn-help').addEventListener('click',openHelp);
+  document.getElementById('btn-settings-close').addEventListener('click',goToMenu);
+  document.getElementById('btn-help-close').addEventListener('click',goToMenu);
+  document.getElementById('btn-exit').addEventListener('click',()=>{if(window.AndroidGame&&typeof window.AndroidGame.exitApp==='function')window.AndroidGame.exitApp();else showRadio('ЗАКРОЙТЕ ВКЛАДКУ ИЛИ ПРИЛОЖЕНИЕ СРЕДСТВАМИ СИСТЕМЫ','#67e8f9');});
   document.getElementById('btn-go-hangar').addEventListener('click', openHangar);
   document.getElementById('btn-hangar-close').addEventListener('click', goToMenu);
   document.getElementById('btn-go-menu').addEventListener('click', goToMenu);
@@ -1954,37 +2148,62 @@
   sfxToggle.checked=Sound.sfxEnabled;
   musicToggle.addEventListener('change',()=>{Sound.init();Sound.musicEnabled=musicToggle.checked;});
   sfxToggle.addEventListener('change',()=>{Sound.init();Sound.sfxEnabled=sfxToggle.checked;});
+  const menuMusicToggle=document.getElementById('menu-music-enabled');
+  const menuSfxToggle=document.getElementById('menu-sfx-enabled');
+  menuMusicToggle.addEventListener('change',()=>{Sound.init();Sound.musicEnabled=menuMusicToggle.checked;musicToggle.checked=menuMusicToggle.checked;});
+  menuSfxToggle.addEventListener('change',()=>{Sound.init();Sound.sfxEnabled=menuSfxToggle.checked;sfxToggle.checked=menuSfxToggle.checked;});
+  musicToggle.addEventListener('change',()=>{menuMusicToggle.checked=musicToggle.checked;});
+  sfxToggle.addEventListener('change',()=>{menuSfxToggle.checked=sfxToggle.checked;});
 
-  // ===== CONTROLS =====
+
+  // ===== TOUCH-FIRST CONTROLS (Android WebView) =====
   let joyId = null, joyBaseX = 0, joyBaseY = 0, joyX = 0, joyY = 0, joyActive = false;
   const maxJoy = 46;
-  // Pointer-driven joystick with global move/up listeners for Android WebView reliability.
-  const beginJoy=e=>{
-    if(state!=='playing'||joyId!==null||(e.button!==undefined&&e.button!==0))return;
-    if(e.target?.closest?.('button,input,.overlay'))return;
-    joyId=e.pointerId??'touch';joyBaseX=e.clientX;joyBaseY=e.clientY;joyX=0;joyY=0;joyActive=true;
-    try{e.target?.setPointerCapture?.(e.pointerId);}catch(_){}
+  const isControlTarget = target => !!target?.closest?.('button,input,.overlay,[data-ui-control]');
+  const setJoyPosition = (x,y) => {
+    let dx=x-joyBaseX,dy=y-joyBaseY,d=Math.hypot(dx,dy);
+    if(d>maxJoy){dx=dx/d*maxJoy;dy=dy/d*maxJoy;}
+    joyX=d>4?dx/maxJoy:0;joyY=d>4?dy/maxJoy:0;
+  };
+  const clearJoy = () => {joyId=null;joyX=0;joyY=0;joyActive=false;};
+  const beginTouchJoy = e => {
+    if(state!=='playing'||joyId!==null||isControlTarget(e.target))return;
+    const touch=e.changedTouches&&e.changedTouches[0];if(!touch)return;
+    joyId='touch:'+touch.identifier;joyBaseX=touch.clientX;joyBaseY=touch.clientY;joyX=0;joyY=0;joyActive=true;
+    if(e.cancelable)e.preventDefault();
+    Sound.init();
+  };
+  const moveTouchJoy = e => {
+    if(state!=='playing'||joyId===null||!joyId.startsWith('touch:'))return;
+    for(const touch of e.changedTouches||[]){
+      if(joyId==='touch:'+touch.identifier){setJoyPosition(touch.clientX,touch.clientY);if(e.cancelable)e.preventDefault();break;}
+    }
+  };
+  const endTouchJoy = e => {
+    if(joyId===null||!joyId.startsWith('touch:'))return;
+    for(const touch of e.changedTouches||[])if(joyId==='touch:'+touch.identifier){clearJoy();break;}
+  };
+  document.addEventListener('touchstart',beginTouchJoy,{capture:true,passive:false});
+  document.addEventListener('touchmove',moveTouchJoy,{capture:true,passive:false});
+  document.addEventListener('touchend',endTouchJoy,{capture:true,passive:true});
+  document.addEventListener('touchcancel',endTouchJoy,{capture:true,passive:true});
+
+  // Mouse/pen input remains available for desktop testing. Touch is handled only above.
+  const beginPointerJoy = e => {
+    if(e.pointerType==='touch'||state!=='playing'||joyId!==null||isControlTarget(e.target))return;
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    joyId='pointer:'+e.pointerId;joyBaseX=e.clientX;joyBaseY=e.clientY;joyX=0;joyY=0;joyActive=true;
     if(e.cancelable)e.preventDefault();Sound.init();
   };
-  const moveJoy=e=>{
-    if(state!=='playing'||joyId===null||(e.pointerId!==undefined&&e.pointerId!==joyId))return;
-    let dx=e.clientX-joyBaseX,dy=e.clientY-joyBaseY,d=Math.hypot(dx,dy);
-    if(d>maxJoy){dx=dx/d*maxJoy;dy=dy/d*maxJoy;}
-    joyX=d>4?dx/maxJoy:0;joyY=d>4?dy/maxJoy:0;if(e.cancelable)e.preventDefault();
+  const movePointerJoy = e => {
+    if(e.pointerType==='touch'||state!=='playing'||joyId!=='pointer:'+e.pointerId)return;
+    setJoyPosition(e.clientX,e.clientY);if(e.cancelable)e.preventDefault();
   };
-  const endJoy=e=>{if(joyId===null||(e.pointerId!==undefined&&e.pointerId!==joyId))return;joyId=null;joyX=0;joyY=0;joyActive=false;};
-  if(window.PointerEvent){
-    document.addEventListener('pointerdown',beginJoy,{passive:false});
-    document.addEventListener('pointermove',moveJoy,{passive:false});
-    document.addEventListener('pointerup',endJoy,{passive:true});
-    document.addEventListener('pointercancel',endJoy,{passive:true});
-    document.addEventListener('lostpointercapture',endJoy,{passive:true});
-  }else{
-    canvas.addEventListener('touchstart',e=>{if(state!=='playing'||joyId!==null)return;const t=e.changedTouches[0];if(!t)return;joyId=t.identifier;joyBaseX=t.clientX;joyBaseY=t.clientY;joyX=joyY=0;joyActive=true;Sound.init();},{passive:true});
-    canvas.addEventListener('touchmove',e=>{if(state!=='playing'||joyId===null)return;for(const t of e.changedTouches)if(t.identifier===joyId){let dx=t.clientX-joyBaseX,dy=t.clientY-joyBaseY,d=Math.hypot(dx,dy);if(d>maxJoy){dx=dx/d*maxJoy;dy=dy/d*maxJoy;}joyX=d>4?dx/maxJoy:0;joyY=d>4?dy/maxJoy:0;}},{passive:true});
-    const endTouch=e=>{for(const t of e.changedTouches)if(t.identifier===joyId)endJoy({});};
-    canvas.addEventListener('touchend',endTouch);canvas.addEventListener('touchcancel',endTouch);
-  }
+  const endPointerJoy = e => {if(e.pointerType!=='touch'&&joyId==='pointer:'+e.pointerId)clearJoy();};
+  document.addEventListener('pointerdown',beginPointerJoy,{capture:true,passive:false});
+  document.addEventListener('pointermove',movePointerJoy,{capture:true,passive:false});
+  document.addEventListener('pointerup',endPointerJoy,{capture:true,passive:true});
+  document.addEventListener('pointercancel',endPointerJoy,{capture:true,passive:true});
 
   function triggerDash() {
     if (state !== 'playing' || !player || player.dashCd > 0) return;
