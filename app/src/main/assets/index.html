@@ -648,6 +648,58 @@
 #pickup-missile-btn{animation:missileReady 1.4s ease-in-out infinite alternate}
 @keyframes missileReady{to{box-shadow:0 0 22px rgba(251,191,36,.55),inset 0 0 18px rgba(251,191,36,.18)}}
 
+
+/* Gameplay quality pass: connected research tree, direct loadout interaction, and visible cosmetics */
+#hangar-modal .card{max-height:96svh;overflow:hidden}
+.hangar-feedback{min-height:30px;padding:7px 10px;border:1px solid rgba(34,211,238,.24);border-radius:9px;background:rgba(8,47,73,.28);color:#baf7ff;font-size:10px;line-height:1.35;font-weight:800}
+.hangar-tab-content{max-height:min(56svh,560px);padding-bottom:8px}
+.hangar-section h3{font-size:12px;margin-bottom:7px}
+.skill-tree{display:grid;gap:10px;position:relative}
+.tree-root-wrap{display:flex;justify-content:center;position:relative;padding-bottom:14px}
+.tree-root-wrap:after{content:"";position:absolute;left:50%;bottom:0;height:14px;border-left:2px solid rgba(103,232,249,.55)}
+.tree-node.tree-node-root{width:min(100%,420px);min-height:76px;border-color:rgba(250,204,21,.55);background:linear-gradient(135deg,rgba(73,48,12,.52),rgba(8,20,38,.98))}
+.tree-root-marker{width:min(100%,420px);padding:9px 12px;border:1px solid rgba(250,204,21,.45);border-radius:11px;background:linear-gradient(135deg,rgba(73,48,12,.38),rgba(8,20,38,.98));text-align:center}
+.tree-root-marker strong,.tree-root-marker small{display:block}.tree-root-marker strong{font-size:10px;color:#fde68a}.tree-root-marker small{font-size:8px;color:#a8bfd4;margin-top:3px;letter-spacing:.7px}
+.tree-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;position:relative;padding-top:9px}
+.tree-branches:before{content:"";position:absolute;top:0;left:25%;right:25%;border-top:2px solid rgba(103,232,249,.38)}
+.tree-branch{position:relative;min-width:0;padding:8px;border:1px solid rgba(103,232,249,.18);border-radius:11px;background:linear-gradient(150deg,rgba(10,28,48,.78),rgba(5,12,25,.88))}
+.tree-branch:before{content:"";position:absolute;top:-10px;left:50%;height:10px;border-left:2px solid rgba(103,232,249,.42)}
+.tree-branch-title{font-size:8px;line-height:1.3;font-weight:900;letter-spacing:.55px;color:#9eeeff;margin:0 0 7px;text-align:center;min-height:20px;display:grid;place-items:center}
+.tree-branch-nodes{display:grid;gap:4px}
+.tree-node-link{height:8px;width:2px;background:linear-gradient(rgba(103,232,249,.55),rgba(103,232,249,.14));margin:0 auto}
+.tree-branch .tree-node{width:100%;min-height:70px;padding:7px;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 7px;border-radius:9px}
+.tree-branch .tree-node:before{width:27px;height:27px;border-radius:8px}
+.tree-branch .tree-node:after{left:13px;top:18px;font-size:16px}
+.tree-branch .tree-node strong{font-size:9px;line-height:1.25}
+.tree-branch .tree-node small:nth-of-type(1){font-size:8px;line-height:1.3}
+.tree-branch .tree-node small:nth-of-type(2){font-size:7px;line-height:1.25;letter-spacing:0}
+.tree-node:disabled{opacity:.82;filter:saturate(.72)}
+.tree-node.is-bought{background:linear-gradient(145deg,rgba(7,48,37,.75),rgba(7,18,29,.96))}
+.tree-locked-note{grid-column:1/-1;color:#fbbf24;font-size:9px;line-height:1.4;padding:8px;border:1px dashed rgba(251,191,36,.35);border-radius:9px}
+.loadout-slots{margin:8px 0}
+.loadout-slot{cursor:pointer;min-height:98px;transition:border-color .18s,background .18s,transform .18s;position:relative}
+.loadout-slot:active{transform:scale(.985)}
+.loadout-slot.target-slot{border:2px solid #67e8f9;background:linear-gradient(145deg,rgba(8,90,112,.55),rgba(15,23,42,.9));box-shadow:0 0 0 2px rgba(34,211,238,.12),0 0 18px rgba(34,211,238,.13)}
+.loadout-slot.target-slot .slot-label{color:#a5f3fc}
+.slot-label{line-height:1.4}
+.slot-remove{min-height:32px;cursor:pointer}
+.loadout-instruction{padding:8px 10px;border-left:3px solid #67e8f9;border-radius:6px;background:rgba(8,47,73,.24);color:#c8e8f2;font-size:9px;line-height:1.4}
+.ability-actions .slot-equip{min-height:42px;border:1px solid rgba(34,211,238,.42);background:linear-gradient(135deg,rgba(8,90,112,.48),rgba(10,23,42,.92));color:#e0faff;font-size:9px;cursor:pointer}
+.ability-actions .slot-equip:disabled{opacity:.55;border-color:rgba(148,163,184,.2);cursor:default}
+.ship-preview-wrap{position:sticky;top:0;z-index:4;backdrop-filter:blur(12px);background:linear-gradient(140deg,rgba(8,33,54,.98),rgba(5,13,28,.96));min-height:130px}
+#ship-preview{height:125px;max-height:125px}
+.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.skin-card{padding:7px;gap:6px}
+.skin-thumb-wrap{display:grid;place-items:center;min-height:68px;border:1px solid rgba(103,232,249,.12);border-radius:8px;background:radial-gradient(ellipse,rgba(34,211,238,.12),rgba(3,8,20,.6))}
+.skin-thumb{width:100%;height:68px;object-fit:contain}
+.skin-choice{min-height:58px!important;padding:6px;text-align:left}
+.skin-choice strong{font-size:9px}.skin-choice small{font-size:8px}
+.skin-card .slot-equip{min-height:36px;font-size:8px}
+.upgrade-next{display:block;margin-top:5px;font-size:8px;line-height:1.3;color:#67e8f9;letter-spacing:.2px}
+@media(max-width:540px){.tree-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tree-branch{padding:6px}.tree-branch-title{font-size:7px}.tree-branch .tree-node{min-height:76px}.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loadout-slots{gap:6px}.loadout-slot{padding:8px;min-height:105px}}
+@media(max-width:360px){.tree-branches{grid-template-columns:1fr}.tree-branches:before{left:50%;right:auto;bottom:auto;width:0}.tree-branch{padding:8px}}
+@media(prefers-reduced-motion:no-preference){.loadout-slot.target-slot{animation:slotTargetPulse 2.2s ease-in-out infinite}@keyframes slotTargetPulse{50%{box-shadow:0 0 0 3px rgba(34,211,238,.08),0 0 24px rgba(34,211,238,.2)}}}
+
 </style>
 </head>
 <body>
@@ -1176,10 +1228,10 @@
       const cost = it.baseCost + lvl * 15;
       const card = document.createElement('div');
       card.className = 'upg-card';
-      card.innerHTML = `<div class="upg-icon">${it.icon}</div><div class="upg-meta"><div class="upg-top"><span class="upg-title">${it.title}</span><span class="upg-tag">${lvl}/${it.max}</span></div><div class="upg-desc">${it.desc}</div></div>`;
+      card.innerHTML = `<div class="upg-icon">${it.icon}</div><div class="upg-meta"><div class="upg-top"><span class="upg-title">${it.title}</span><span class="upg-tag">УР. ${lvl}/${it.max}</span></div><div class="upg-desc">${it.desc}</div><small class="upgrade-next">${maxed?'МАКСИМАЛЬНЫЙ УРОВЕНЬ · ПОКУПКА ЗАВЕРШЕНА':'СЛЕДУЮЩИЙ УРОВЕНЬ · '+cost+' ОСКОЛКОВ'}</small></div>`;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'buy-btn';
-      btn.textContent = maxed ? 'МАКС' : `💎 ${cost}`;
+      btn.textContent = maxed ? 'МАКС · ГОТОВО' : `КУПИТЬ · 💎 ${cost}`;
       btn.disabled = maxed || save.shards < cost;
       btn.addEventListener('click', () => {
         if (maxed || save.shards < cost) return;
@@ -1193,7 +1245,7 @@
   }
 
   const TREE_NODES = [
-    {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Постоянно усиливает корабль: +10 к прочности и +5% к урону. Кроме того, открывает ветки Арсенала и специальных умений.',cost:35,requires:[]},
+    {id:'core',icon:'✦',title:'Ядро сингулярности',desc:'Однократная активация центрального узла. Открывает ветви Арсенала и боевых умений. Повторная покупка невозможна.',cost:35,requires:[]},
     {id:'arsenal2',icon:'⚔',title:'Арсенал II',desc:'+12% урон и +8% скорострельность.',cost:55,requires:['core']},
     {id:'arsenal3',icon:'☄',title:'Арсенал III',desc:'Ещё +18% урон и +12% скорострельность.',cost:90,requires:['arsenal2']},
     {id:'unlock_teleport',icon:'🌀',title:'Открыть: Фазовый скачок',desc:'Активное умение: телепортирует корабль в безопасную точку арены и даёт короткую неуязвимость. После исследования его нужно установить в один из двух боевых слотов.',cost:90,requires:['core']},
@@ -1221,25 +1273,55 @@
     {name:'Изумрудный',desc:'Зелёный спектр',filter:'hue-rotate(75deg) saturate(1.5)',cost:65},
     {name:'Призрачный',desc:'Серебристый корпус',filter:'grayscale(1) brightness(1.35)',cost:85}
   ];
+  let selectedAbilitySlot = 1;
+  let hangarNotice = '';
   function renderAbilityLoadout(root) {
     const catalog=root.querySelector('#ability-catalog');
     for(let slot=0;slot<2;slot++){
       const id=save.equippedAbilities[slot],a=id?ABILITIES[id]:null,el=root.querySelector('#loadout-slot-'+slot);
-      el.innerHTML='<span class="slot-label">БОЕВОЙ СЛОТ '+(slot+1)+'</span><strong>'+(a?a.icon+' '+a.name:'＋ ПУСТОЙ СЛОТ')+'</strong><small>'+(a?a.desc:'Выберите купленное умение из списка ниже.')+'</small>';
-      if(a){const remove=document.createElement('button');remove.className='slot-remove';remove.textContent='ОСВОБОДИТЬ';remove.addEventListener('click',()=>{save.equippedAbilities[slot]=null;if(!save.equippedAbilities[0]&&!save.equippedAbilities[1])save.equippedAbilities[slot]='dash';persistSave();renderHangar();});el.appendChild(remove);}
+      el.classList.toggle('target-slot',slot===selectedAbilitySlot);
+      el.setAttribute('role','button');el.setAttribute('tabindex','0');
+      el.setAttribute('aria-pressed',slot===selectedAbilitySlot?'true':'false');
+      el.innerHTML='<span class="slot-label">БОЕВОЙ СЛОТ '+(slot+1)+(slot===selectedAbilitySlot?' · ВЫБРАН':' · НАЖМИТЕ ДЛЯ ВЫБОРА')+'</span><strong>'+(a?a.icon+' '+a.name:'＋ ПУСТОЙ СЛОТ')+'</strong><small>'+(a?a.desc:'Сюда можно установить любое открытое умение.')+'</small>';
+      el.onclick=()=>{selectedAbilitySlot=slot;hangarNotice='Выбран боевой слот '+(slot+1)+'. Теперь нажмите «УСТАНОВИТЬ» у нужного умения.';renderHangar();};
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
+      if(a){
+        const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='ОСВОБОДИТЬ СЛОТ';
+        remove.addEventListener('click',e=>{e.stopPropagation();save.equippedAbilities[slot]=null;selectedAbilitySlot=slot;persistSave();hangarNotice='Слот '+(slot+1)+' освобождён.';renderHangar();});
+        el.appendChild(remove);
+      }
     }
+    const hint=root.querySelector('#ability-install-hint');
+    if(hint)hint.textContent='ШАГ 1 · Выберите слот выше. ШАГ 2 · Установите в него открытое умение. Сейчас выбран слот '+(selectedAbilitySlot+1)+(save.equippedAbilities[selectedAbilitySlot]?' — установка заменит текущее умение.':' — он свободен.');
     Object.values(ABILITIES).forEach(a=>{
       const unlocked=!!save.unlockedAbilities[a.id],level=save.abilityLevels[a.id]||1;
       const card=document.createElement('article');card.className='ability-card '+(unlocked?'unlocked':'locked');
       card.innerHTML='<div class="ability-card-head"><span class="ability-icon" style="color:'+a.color+'">'+a.icon+'</span><div><strong>'+a.name+'</strong><small>УР. '+level+' · БАЗОВЫЙ ОТКАТ '+a.cooldown+' С</small></div></div><p>'+a.desc+'</p>';
       const controls=document.createElement('div');controls.className='ability-actions';
-      if(!unlocked){const note=document.createElement('small');note.className='hangar-note';note.textContent='ДОСТУПНО ЧЕРЕЗ ДЕРЕВО ТЕХНОЛОГИЙ';controls.appendChild(note);}
-      else [0,1].forEach(slot=>{const b=document.createElement('button');b.className='slot-equip';b.textContent=save.equippedAbilities[slot]===a.id?'В СЛОТЕ '+(slot+1):'УСТАНОВИТЬ · СЛОТ '+(slot+1);b.disabled=save.equippedAbilities[slot]===a.id||save.equippedAbilities[1-slot]===a.id;b.addEventListener('click',()=>{save.equippedAbilities[slot]=a.id;persistSave();renderHangar();});controls.appendChild(b);});
+      if(!unlocked){
+        const note=document.createElement('small');note.className='hangar-note';note.textContent='СНАЧАЛА ИССЛЕДУЙТЕ УЗЕЛ «ОТКРЫТЬ» В ДЕРЕВЕ ТЕХНОЛОГИЙ';controls.appendChild(note);
+      } else {
+        const installedAt=save.equippedAbilities.indexOf(a.id);
+        const b=document.createElement('button');b.type='button';b.className='slot-equip';
+        if(installedAt>=0){b.textContent='УЖЕ УСТАНОВЛЕНО · СЛОТ '+(installedAt+1);b.disabled=true;}
+        else {b.textContent=(save.equippedAbilities[selectedAbilitySlot]?'ЗАМЕНИТЬ В СЛОТЕ ':'УСТАНОВИТЬ В СЛОТ ')+(selectedAbilitySlot+1);b.addEventListener('click',()=>{
+          if(!save.unlockedAbilities[a.id]||save.equippedAbilities.includes(a.id))return;
+          const target=selectedAbilitySlot;
+          save.equippedAbilities[target]=a.id;persistSave();Sound.lvlUp();
+          hangarNotice='Установлено: '+a.name+' · боевой слот '+(target+1)+'.';
+          selectedAbilitySlot=save.equippedAbilities.findIndex((value,index)=>index!==target&&!value);
+          if(selectedAbilitySlot<0)selectedAbilitySlot=target===0?1:0;
+          renderHangar();
+        });}
+        controls.appendChild(b);
+      }
       card.appendChild(controls);catalog.appendChild(card);
     });
+    const feedback=document.getElementById('hangar-feedback');
+    if(feedback)feedback.textContent=hangarNotice||'Выберите один из двух слотов, затем установите в него открытое умение.';
   }
-  function drawShipPreview(root,previewIndex=save.shipSkin||0) {
-    const canvas=root.querySelector('#ship-preview');if(!canvas)return;
+  function drawShipPreview(root,previewIndex=save.shipSkin||0,targetCanvas=null) {
+    const canvas=targetCanvas||root.querySelector('#ship-preview');if(!canvas)return;
     const ctx=canvas.getContext('2d');if(!ctx)return;
     const skin=SHIP_SKINS[previewIndex]||SHIP_SKINS[0];
     const colors=['#22d3ee','#fbbf24','#e879f9','#4ade80','#e2e8f0'];
@@ -1262,8 +1344,7 @@
     if(drone){ctx.fillStyle='#c4b5fd';ctx.strokeStyle='#e9d5ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(61,-23);ctx.lineTo(69,-18);ctx.lineTo(61,-12);ctx.lineTo(55,-18);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(196,181,253,.5)';ctx.beginPath();ctx.moveTo(42,-2);ctx.lineTo(58,-17);ctx.stroke();}
     ctx.restore();ctx.restore();
     ctx.fillStyle='#8da8c4';ctx.font='8px system-ui';ctx.textAlign='left';ctx.fillText('HULL '+hullLvl+'/5',8,139);ctx.textAlign='center';ctx.fillText('REACTOR '+reactorLvl+'/5',110,139);ctx.textAlign='right';ctx.fillText('ENGINE '+engineLvl+'/5',212,139);
-    root.querySelector('#skin-preview-name').textContent=skin.name+(previewIndex===save.shipSkin?' · УСТАНОВЛЕН':' · ПРЕДПРОСМОТР');
-    root.querySelector('#skin-preview-desc').textContent=skin.desc+' · модули показаны по текущим улучшениям';
+    if(!targetCanvas){const name=root.querySelector('#skin-preview-name'),desc=root.querySelector('#skin-preview-desc');if(name)name.textContent=skin.name+(previewIndex===save.shipSkin?' · УСТАНОВЛЕН':' · ПРЕДПРОСМОТР');if(desc)desc.textContent=skin.desc+' · модули показаны по текущим улучшениям';}
   }
   function renderMetaSystems() {
     const host=document.getElementById('hangar-extra');if(!host)return;host.innerHTML='';
@@ -1278,32 +1359,92 @@
       b.addEventListener('click',()=>{Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',active?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
       tabs.appendChild(b);const panel=document.createElement('div');panel.className='hangar-tab-panel'+(index===0?' active':'');panel.dataset.tab=id;panels[id]=panel;tabContent.appendChild(panel);
     });
-    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);host.append(toolbar,tabContent,statsPanel);
+    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);const feedback=document.createElement('div');feedback.className='hangar-feedback';feedback.id='hangar-feedback';feedback.textContent=hangarNotice||'Выберите слот и установите в него открытое умение.';host.append(toolbar,feedback,tabContent,statsPanel);
     const makeSection=(parent,title,note)=>{const sec=document.createElement('section');sec.className='hangar-section';const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);if(note){const p=document.createElement('p');p.className='hangar-note';p.textContent=note;sec.appendChild(p);}parent.appendChild(sec);return sec;};
     const buildTree=(parent,nodes,title,note)=>{
-      if(!nodes.length)return;const sec=makeSection(parent,title,note+' На экране показаны уже изученные и ближайшие доступные исследования; закрытые дальние уровни появятся после открытия требований.'),grid=document.createElement('div');grid.className='tree-grid';sec.appendChild(grid);
-      nodes.filter(node=>!!save.tree[node.id]||node.requires.every(id=>!!save.tree[id])).forEach(node=>{
-        const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]),btn=document.createElement('button');btn.type='button';btn.className='tree-node'+(ready&&!bought?' ready':'')+(bought?' is-bought':'');btn.dataset.icon=node.icon;btn.disabled=bought||!ready||save.shards<node.cost;
-        const titleEl=document.createElement('strong');titleEl.textContent=node.icon+' '+node.title;const descEl=document.createElement('small');descEl.textContent=node.desc;const stateEl=document.createElement('small');stateEl.textContent=bought?'✓ ИЗУЧЕНО · ЭФФЕКТ АКТИВЕН':(!ready?'🔒 СНАЧАЛА: '+node.requires.map(id=>TREE_NODES.find(x=>x.id===id)?.title||id).join(', '):'💎 '+node.cost+' ОСКОЛКОВ · '+(save.shards>=node.cost?'МОЖНО ИССЛЕДОВАТЬ':'НЕ ХВАТАЕТ '+(node.cost-save.shards)));btn.append(titleEl,descEl,stateEl);
+      if(!nodes.length)return;
+      const sec=makeSection(parent,title,note+' Изученные узлы остаются на схеме, а следующий уровень ветви появляется после выполнения требований.');
+      const byId=new Map(nodes.map(n=>[n.id,n]));
+      const tree=document.createElement('div');tree.className='skill-tree';
+      const makeNode=node=>{
+        const bought=!!save.tree[node.id],ready=node.requires.every(id=>!!save.tree[id]);
+        if(!bought&&!ready)return null;
+        const btn=document.createElement('button');btn.type='button';
+        btn.className='tree-node'+(ready&&!bought?' ready':'')+(bought?' is-bought':'');
+        btn.dataset.icon=node.icon;btn.disabled=bought||!ready||save.shards<node.cost;
+        btn.setAttribute('aria-label',node.title+(bought?' — изучено':ready?(' — цена '+node.cost+' осколков'):' — заблокировано'));
+        const titleEl=document.createElement('strong');titleEl.textContent=node.title;
+        const descEl=document.createElement('small');descEl.textContent=node.desc;
+        const stateEl=document.createElement('small');
+        stateEl.textContent=bought?'✓ ИЗУЧЕНО · ПОВТОРНАЯ ПОКУПКА НЕДОСТУПНА':(save.shards>=node.cost?'💎 '+node.cost+' ОСКОЛКОВ · НАЖМИТЕ ДЛЯ ИССЛЕДОВАНИЯ':'НЕ ХВАТАЕТ '+(node.cost-save.shards)+' ОСКОЛКОВ · ЦЕНА '+node.cost);
+        btn.append(titleEl,descEl,stateEl);
         btn.addEventListener('click',()=>{
-          if(bought||!ready||save.shards<node.cost)return;save.shards-=node.cost;save.tree[node.id]=true;
-          if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
-          if(node.id==='unlock_overdrive')save.unlockedAbilities.overdrive=true;if(node.id==='unlock_shield')save.unlockedAbilities.shield=true;
+          if(save.tree[node.id])return;
+          if(!node.requires.every(id=>!!save.tree[id])||save.shards<node.cost)return;
+          btn.disabled=true;
+          save.tree[node.id]=true;save.shards-=node.cost;
+          if(node.id==='unlock_teleport')save.unlockedAbilities.teleport=true;
+          if(node.id==='unlock_repulse')save.unlockedAbilities.repulse=true;
+          if(node.id==='unlock_freeze')save.unlockedAbilities.freeze=true;
+          if(node.id==='unlock_overdrive')save.unlockedAbilities.overdrive=true;
+          if(node.id==='unlock_shield')save.unlockedAbilities.shield=true;
           if(node.id.startsWith('teleport'))save.abilityLevels.teleport=Math.max(save.abilityLevels.teleport,node.id==='teleport2'?2:3);
           if(node.id.startsWith('repulse'))save.abilityLevels.repulse=Math.max(save.abilityLevels.repulse,node.id==='repulse2'?2:3);
           if(node.id.startsWith('freeze'))save.abilityLevels.freeze=Math.max(save.abilityLevels.freeze,node.id==='freeze2'?2:3);
           if(node.id.startsWith('dash'))save.abilityLevels.dash=Math.max(save.abilityLevels.dash,node.id==='dash2'?2:3);
           if(node.id.startsWith('overdrive'))save.abilityLevels.overdrive=Math.max(save.abilityLevels.overdrive,node.id==='overdrive2'?2:3);
           if(node.id.startsWith('shield'))save.abilityLevels.shield=Math.max(save.abilityLevels.shield,node.id==='shield2'?2:3);
-          persistSave();Sound.lvlUp();renderHangar();
-        });grid.appendChild(btn);
+          persistSave();Sound.lvlUp();hangarNotice='Исследовано: '+node.title+'.'+(node.id==='core'?' Теперь доступны ветви дерева.':'');
+          renderHangar();
+        });
+        return btn;
+      };
+      const rootNode=byId.get('core');
+      const rootWrap=document.createElement('div');rootWrap.className='tree-root-wrap';
+      if(rootNode){
+        const node=makeNode(rootNode);if(node)rootWrap.appendChild(node);
+        tree.appendChild(rootWrap);
+      } else {
+        const marker=document.createElement('div');marker.className='tree-root-marker';
+        marker.innerHTML='<strong>✦ ЯДРО СИНГУЛЯРНОСТИ</strong><small>ЦЕНТРАЛЬНЫЙ УЗЕЛ · ОТКРЫВАЕТ ВЕТВИ</small>';
+        rootWrap.appendChild(marker);tree.appendChild(rootWrap);
+      }
+      const hasCore=!!save.tree.core;
+      const branches=document.createElement('div');branches.className='tree-branches';
+      let branchDefs=[];
+      if(rootNode){
+        branchDefs=[
+          {label:'МОБИЛЬНОСТЬ',ids:['dash2','dash3']},
+          {label:'РАЗЛОМ ПРОСТРАНСТВА',ids:['unlock_teleport','teleport2','teleport3']},
+          {label:'ИМПУЛЬС ОТТОРЖЕНИЯ',ids:['unlock_repulse','repulse2','repulse3']},
+          {label:'КРИОИМПУЛЬС',ids:['unlock_freeze','freeze2','freeze3']},
+          {label:'ОВЕРДРАЙВ',ids:['unlock_overdrive','overdrive2','overdrive3']},
+          {label:'ФАЗОВЫЙ ЩИТ',ids:['unlock_shield','shield2','shield3']}
+        ];
+      } else branchDefs=[{label:'АРСЕНАЛ',ids:['arsenal2','arsenal3']}];
+      branchDefs.forEach(def=>{
+        const found=def.ids.map(id=>byId.get(id)).filter(Boolean);
+        const visible=found.filter(n=>!!save.tree[n.id]||n.requires.every(id=>!!save.tree[id]));
+        if(!visible.length)return;
+        const branch=document.createElement('section');branch.className='tree-branch';
+        const heading=document.createElement('div');heading.className='tree-branch-title';heading.textContent=def.label;branch.appendChild(heading);
+        const nodesWrap=document.createElement('div');nodesWrap.className='tree-branch-nodes';
+        visible.forEach((node,index)=>{
+          if(index){const link=document.createElement('div');link.className='tree-node-link';nodesWrap.appendChild(link);}
+          const button=makeNode(node);if(button)nodesWrap.appendChild(button);
+        });
+        branch.appendChild(nodesWrap);branches.appendChild(branch);
       });
+      if(!rootNode&&!hasCore){
+        const locked=document.createElement('div');locked.className='tree-locked-note';locked.textContent='Сначала исследуйте «Ядро сингулярности» на вкладке «Спец. умения». Оно открывает доступ к этой ветви.';branches.appendChild(locked);
+      }
+      tree.appendChild(branches);sec.appendChild(tree);
     };
     const specialNodes=TREE_NODES.filter(n=>n.id==='core'||/^(unlock_|dash|teleport|repulse|freeze|overdrive|shield)/.test(n.id));
     const basicNodes=TREE_NODES.filter(n=>n.id.startsWith('arsenal'));
     buildTree(panels.special,specialNodes,'ТЕХНОЛОГИИ СПЕЦИАЛЬНЫХ УМЕНИЙ','Сначала исследуйте ядро, затем открывайте умения и улучшайте их уровни.');
     const abilitySection=makeSection(panels.special,'БОЕВАЯ КОНФИГУРАЦИЯ','В бою одновременно активны только два умения. Из коробки доступен только стандартный рывок.');
-    abilitySection.innerHTML+='<div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="ability-catalog" id="ability-catalog"></div>';
+    abilitySection.innerHTML+='<div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="loadout-instruction" id="ability-install-hint">Сначала выберите слот, затем установите в него умение.</div><div class="ability-catalog" id="ability-catalog"></div>';
     renderAbilityLoadout(abilitySection);
     const basicSection=makeSection(panels.basic,'УСТАНОВЛЕННЫЕ МОДУЛИ','Покупки навсегда меняют параметры и внешний вид корабля.');
     const list=document.getElementById('hangar-list');if(list){basicSection.appendChild(list);list.style.marginTop='8px';}
@@ -1313,19 +1454,22 @@
     drawShipPreview(skinSection);const skinGrid=skinSection.querySelector('#ship-skin-grid');
     SHIP_SKINS.forEach((skin,index)=>{
       const owned=index===0||!!(save.skins&&save.skins[index]),card=document.createElement('div');card.className='skin-card'+(save.shipSkin===index?' selected':'');
+      const thumb=document.createElement('canvas');thumb.className='skin-thumb';thumb.width=220;thumb.height=150;thumb.setAttribute('aria-hidden','true');drawShipPreview(skinSection,index,thumb);
       const preview=document.createElement('button');preview.type='button';preview.className='skin-choice';preview.innerHTML='<strong>◈ '+skin.name+'</strong><small>'+skin.desc+'</small><small>'+(owned?(save.shipSkin===index?'УСТАНОВЛЕН':'ОТКРЫТ'):'ЗАКРЫТ')+'</small>';
-      preview.addEventListener('click',()=>{drawShipPreview(skinSection,index);skinGrid.querySelectorAll('.skin-card').forEach(x=>x.classList.remove('previewing'));card.classList.add('previewing');});
+      const showSkinPreview=()=>{drawShipPreview(skinSection,index);skinGrid.querySelectorAll('.skin-card').forEach(x=>x.classList.remove('previewing'));card.classList.add('previewing');};
+      preview.addEventListener('pointerenter',showSkinPreview);preview.addEventListener('focus',showSkinPreview);
+      preview.addEventListener('pointerdown',showSkinPreview);preview.addEventListener('click',showSkinPreview);
       const action=document.createElement('button');action.type='button';action.className='slot-equip';action.textContent=owned?(save.shipSkin===index?'УСТАНОВЛЕН':'УСТАНОВИТЬ'):'КУПИТЬ · 💎 '+skin.cost;action.disabled=save.shipSkin===index||(!owned&&save.shards<skin.cost);
       action.addEventListener('click',()=>{if(!owned){if(save.shards<skin.cost)return;save.shards-=skin.cost;save.skins=save.skins||{};save.skins[index]=true;}save.shipSkin=index;persistSave();renderHangar();});
-      card.append(preview,action);skinGrid.appendChild(card);
+      const thumbWrap=document.createElement('div');thumbWrap.className='skin-thumb-wrap';thumbWrap.appendChild(thumb);card.append(thumbWrap,preview,action);skinGrid.appendChild(card);
     });
     const technologies=()=>Object.values(save.tree||{}).filter(Boolean).length,ownedSkins=()=>1+Object.values(save.skins||{}).filter(Boolean).length;
     const totalMods=()=>['hull','reactor','engine','magnet','startDrone'].reduce((n,k)=>n+(Number(save[k])||0),0);
     const metric=(label,value,sub)=>{const d=document.createElement('div');d.className='ship-stat';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);if(sub){const sm=document.createElement('small');sm.textContent=sub;d.appendChild(sm);}return d;};
     statsButton.addEventListener('click',()=>{
       const open=!statsPanel.classList.contains('active');statsPanel.classList.toggle('active',open);tabContent.style.display=open?'none':'grid';tabs.style.display=open?'none':'grid';statsButton.textContent=open?'НАЗАД К МОДУЛЯМ':'ХАРАКТЕРИСТИКИ';if(!open)return;
-      statsPanel.innerHTML='';const hp=100+(save.hull||0)*20+(save.tree.arsenal3?8:0)+(save.tree.core?10:0);
-      const dmg=(1+(save.reactor||0)*.15)*(save.tree.core?1.05:1)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
+      statsPanel.innerHTML='';const hp=100+(save.hull||0)*20;
+      const dmg=(1+(save.reactor||0)*.15)*(save.tree.arsenal2?1.12:1)*(save.tree.arsenal3?1.18:1);
       const rate=3.1*(save.tree.arsenal2?1.08:1)*(save.tree.arsenal3?1.12:1),speed=280*(1+(save.engine||0)*.07),magnet=115*(1+(save.magnet||0)*.25);
       const equipped=save.equippedAbilities.filter(Boolean).map(id=>ABILITIES[id]?.name||id),ownedAbilities=Object.keys(ABILITIES).filter(id=>save.unlockedAbilities[id]).length;
       const h=document.createElement('div');h.className='hangar-stats-heading';h.textContent='БОЕВЫЕ ПАРАМЕТРЫ';statsPanel.appendChild(h);
@@ -1414,7 +1558,7 @@
     {id:'chain',icon:'⚡',tag:'ЭВОЛЮЦИЯ',title:'Цепная молния',desc:'Дуга перескакивает между врагами. Максимум 5 уровней.',max:5,rank:p=>p.lightningLvl,apply:p=>{p.lightningLvl=Math.min(5,p.lightningLvl+1);}},
     {id:'missiles',icon:'🚀',tag:'ОРУЖИЕ',title:'Ракетный модуль',desc:'Усиливает автоматическую поддержку. Максимум 5 уровней; отдельные ракеты можно подбирать и запускать вручную.',max:5,rank:p=>p.missileLvl,apply:p=>{p.missileLvl=Math.min(5,p.missileLvl+1);}},
     {id:'laser',icon:'🔦',tag:'ЛУЧ',title:'Квантовый лазер',desc:'Пробивает линию врагов. Максимум 5 уровней.',max:5,rank:p=>p.laserLvl,apply:p=>{p.laserLvl=Math.min(5,p.laserLvl+1);}},
-    {id:'orbs',icon:'🛡️',tag:'ЗАЩИТА',title:'Орбитальные клинки',desc:'Добавляет вращающиеся клинки вокруг корабля. Максимум 6.',max:5,rank:p=>p.orbs,apply:p=>{p.orbs=Math.min(6,p.orbs+1);}},
+    {id:'orbs',icon:'🛡️',tag:'ЗАЩИТА',title:'Орбитальные клинки',desc:'Добавляет вращающиеся клинки вокруг корабля. Максимум 6.',max:6,rank:p=>p.orbs,apply:p=>{p.orbs=Math.min(6,p.orbs+1);}},
     {id:'drone',icon:'🤖',tag:'СОЮЗНИК',title:'Боевой дрон',desc:'Автономный дрон атакует ближайшие цели. Максимум 4 уровня.',max:4,rank:p=>p.droneLvl,apply:p=>{p.droneLvl=Math.min(4,p.droneLvl+1);}},
     {id:'dash',icon:'💨',tag:'МОБИЛЬНОСТЬ',title:'Турбо-рывок',desc:'Сокращает перезарядку и усиливает волну. Максимум 5 уровней.',max:5,rank:p=>p.dashWaveLvl,apply:p=>{p.dashCdMax=Math.max(.9,p.dashCdMax*.88);p.dashWaveLvl=Math.min(5,p.dashWaveLvl+1);p.speed=Math.min(360,p.speed*1.035);}},
     {id:'magnet',icon:'🧲',tag:'СБОР',title:'Мега-магнит',desc:'Радиус сбора опыта +18%, скорострельность +5%. Максимум 5 уровней.',max:5,rank:p=>p.magnetLvl||0,apply:p=>{p.magnetLvl=Math.min(5,(p.magnetLvl||0)+1);p.magnet=Math.round(p.magnet*1.18);p.fireRate*=1.05;}}
@@ -1458,13 +1602,13 @@
   }
 
   function resetGame() {
-    const maxHp = 100 + (save.hull || 0) * 20 + (save.tree.arsenal3 ? 8 : 0) + (save.tree.core ? 10 : 0);
-    const dmgMult = (1 + (save.reactor || 0) * 0.15) * (save.tree.core ? 1.05 : 1) * (save.tree.arsenal2 ? 1.12 : 1) * (save.tree.arsenal3 ? 1.18 : 1);
+    const maxHp = 100 + (save.hull || 0) * 20;
+    const dmgMult = (1 + (save.reactor || 0) * 0.15) * (save.tree.arsenal2 ? 1.12 : 1) * (save.tree.arsenal3 ? 1.18 : 1);
     const spdMult = 1 + (save.engine || 0) * 0.07;
     const magMult = 1 + (save.magnet || 0) * 0.25;
 
     player = {
-      x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, bank: 0, thrust: 0,
+      x: WORLD_W / 2, y: WORLD_H / 2, vx: 0, vy: 0, angle: -Math.PI / 2, turnVelocity: 0, bank: 0, thrust: 0,
       r: 13, hp: maxHp, maxHp, invuln: 0,
       speed: 280 * spdMult, fireRate: 3.1 * (save.tree.arsenal2 ? 1.08 : 1) * (save.tree.arsenal3 ? 1.12 : 1), fireCd: 0, damage: 16 * dmgMult, multishot: 1,
       magnet: 115 * magMult, magnetLvl: 0, missileCharges: 0, orbs: 0,
@@ -1574,27 +1718,29 @@
   }
 
   // ===== OVERLAY FLOW & GUARANTEED STARTUP =====
+  function clearInputState(){
+    joyId=null;joyX=0;joyY=0;joyActive=false;
+    for(const key of Object.keys(keys))keys[key]=false;
+  }
   function hideAllOverlays() {
     ['start-screen', 'hangar-modal', 'levelup-modal', 'pause-screen', 'gameover-screen'].forEach(id => {
       document.getElementById(id).style.display = 'none';
     });
   }
   function startGame() {
-    hideAllOverlays();
+    clearInputState();state='starting';hideAllOverlays();
     document.getElementById('hud').classList.add('show');
-    try { resize(); } catch (e) {}
-    try { resetGame(); } catch (e) {}
-    state = 'playing';
-    try { Sound.init(); } catch (e) {}
+    resize();resetGame();refreshAbilityButtons();refreshMissileButton();
+    state='playing';Sound.init();
   }
   function goToMenu() {
-    state = 'start'; hideAllOverlays();
+    clearInputState();state='start';hideAllOverlays();
     document.getElementById('hud').classList.remove('show');
     refreshMenuBadges();
     document.getElementById('start-screen').style.display = 'flex';
   }
   function openHangar() {
-    hideAllOverlays(); renderHangar();
+    clearInputState();state='hangar';hideAllOverlays();renderHangar();
     document.getElementById('hangar-modal').style.display = 'flex';
     try { Sound.init(); } catch (e) {}
   }
@@ -1603,7 +1749,7 @@
     else if (state === 'paused') { state = 'playing'; document.getElementById('pause-screen').style.display = 'none'; }
   }
   function triggerGameOver() {
-    state = 'gameover'; Sound.hurt();
+    if(state!=='playing')return;clearInputState();state='gameover';Sound.hurt();
     if (score > save.best) save.best = score;
     save.shards += runShards; persistSave();
     document.getElementById('go-score').textContent = score;
@@ -1967,10 +2113,14 @@
       let diff = targetAngle - player.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      player.angle += diff * Math.min(1, dt * 11);
-      player.bank += (Math.max(-1, Math.min(1, diff * 1.8)) - player.bank) * Math.min(1, dt * 9);
+      const angularAccel=diff*34-player.turnVelocity*11.4;
+      player.turnVelocity=Math.max(-8.5,Math.min(8.5,player.turnVelocity+angularAccel*dt));
+      player.angle+=player.turnVelocity*dt;
+      const bankTarget=Math.max(-1,Math.min(1,player.turnVelocity*.16));
+      player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*10));
     } else {
-      player.bank += (0 - player.bank) * Math.min(1, dt * 7);
+      player.turnVelocity*=Math.exp(-dt*7.5);
+      player.bank+=(0-player.bank)*(1-Math.exp(-dt*6.5));
     }
 
     for (let i=anomalies.length-1;i>=0;i--) {
@@ -2293,8 +2443,9 @@
     ctx.fillStyle = b.bg;
     ctx.fillRect(0, 0, W, H);
 
-    const viewX = (state === 'start' || !player) ? WORLD_W / 2 : camX;
-    const viewY = (state === 'start' || !player) ? WORLD_H / 2 : camY;
+    const menuScene=state==='start'||state==='hangar'||state==='gameover';
+    const viewX = (menuScene || !player) ? WORLD_W / 2 : camX;
+    const viewY = (menuScene || !player) ? WORLD_H / 2 : camY;
 
     const tSec = performance.now() * 0.001;
     const neb=([Sprites.neb1,Sprites.neb2,Sprites.neb3][(b.id-1)%3]);
@@ -2507,8 +2658,17 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.62);
-        ctx.scale(1,1-Math.abs(player.bank)*.18);
+        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.82);
+        const turnLean=Math.abs(player.bank);
+        ctx.transform(1,0,-player.bank*.22,1,0,0);
+        ctx.scale(1+turnLean*.08,1-turnLean*.13);
+        if(turnLean>.07){
+          const side=Math.sign(player.bank);
+          ctx.globalAlpha=Math.min(.9,turnLean*.88);
+          ctx.fillStyle=player.bank>0?'#c4b5fd':'#67e8f9';
+          ctx.beginPath();ctx.moveTo(side*24,-5);ctx.lineTo(side*(31+turnLean*12),-12);ctx.lineTo(side*28,3);ctx.closePath();ctx.fill();
+          ctx.globalAlpha=1;
+        }
         if (player.thrust > 0 || player.dashTimer > 0) {
           const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
           ctx.fillStyle = player.dashTimer > 0 ? '#fde047' : '#00f0ff';
