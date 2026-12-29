@@ -730,6 +730,42 @@
 @media(max-width:360px){.tree-branches{grid-template-columns:1fr}.tree-branches:before{left:50%;right:auto;bottom:auto;width:0}.tree-branch{padding:8px}}
 @media(prefers-reduced-motion:no-preference){.loadout-slot.target-slot{animation:slotTargetPulse 2.2s ease-in-out infinite}@keyframes slotTargetPulse{50%{box-shadow:0 0 0 3px rgba(34,211,238,.08),0 0 24px rgba(34,211,238,.2)}}}
 
+/* COMMAND DECK v2 */
+#start-screen{padding:clamp(10px,2.5vw,28px);background:radial-gradient(ellipse at 72% 42%,rgba(8,145,178,.22),transparent 35%),radial-gradient(ellipse at 18% 78%,rgba(91,33,182,.2),transparent 42%),linear-gradient(135deg,#020611 0%,#07162b 52%,#090719 100%)}
+#start-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(103,232,249,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(transparent,#000 30%,#000 80%,transparent)}
+#start-screen .card.start-card{position:relative;isolation:isolate;width:min(1120px,97vw);padding:clamp(20px,3.2vw,42px);gap:clamp(12px,2vw,22px);border:1px solid rgba(103,232,249,.34);border-radius:26px;background:linear-gradient(125deg,rgba(4,14,30,.97),rgba(7,13,32,.94) 58%,rgba(20,13,43,.94));box-shadow:0 35px 100px rgba(0,0,0,.72),0 0 70px rgba(8,145,178,.12),inset 0 1px rgba(255,255,255,.08)}
+#start-screen .card.start-card:before{content:"";position:absolute;z-index:-1;inset:8px;border:1px solid rgba(148,163,184,.09);border-radius:19px;pointer-events:none}
+#start-screen .start-copy .eyebrow{font-size:10px;color:#7dd3fc;letter-spacing:3px}
+#start-screen h1{font-size:clamp(31px,5.3vw,58px);letter-spacing:-1.8px;line-height:.96;text-shadow:0 10px 40px rgba(34,211,238,.12)}
+#start-screen .tagline{max-width:560px;font-size:clamp(12px,1.4vw,15px);line-height:1.65;color:#b9cce0}
+.start-art-panel{min-height:320px;border:1px solid rgba(103,232,249,.24);border-radius:22px;background:radial-gradient(ellipse at 50% 53%,rgba(8,145,178,.28),transparent 48%),radial-gradient(ellipse at 50% 100%,rgba(124,58,237,.16),transparent 55%),linear-gradient(150deg,rgba(9,28,52,.85),rgba(5,9,25,.88));box-shadow:inset 0 0 55px rgba(34,211,238,.06),0 18px 50px rgba(0,0,0,.25)}
+.start-art-panel:before,.start-art-panel:after{height:1px;left:7%;right:7%;background:linear-gradient(90deg,transparent,rgba(103,232,249,.55),transparent)}
+.menu-ship-art{height:260px;overflow:visible;perspective:800px}
+.menu-ship{width:min(70%,320px);height:220px;display:grid;place-items:center;transform:rotate(-12deg);filter:drop-shadow(0 0 16px rgba(34,211,238,.45));animation:commandShipFloat 5s ease-in-out infinite}
+.menu-ship svg{width:100%;height:100%;overflow:visible}
+@keyframes commandShipFloat{0%,100%{translate:0 5px;rotate:-2deg}50%{translate:0 -13px;rotate:2deg}}
+.menu-orbit{width:220px;height:78px;border-color:rgba(103,232,249,.45);box-shadow:0 0 18px rgba(34,211,238,.08);animation:orbitSpin 18s linear infinite}
+.orbit-b{width:280px;height:104px;border-color:rgba(192,132,252,.32);animation:orbitSpin 25s linear infinite reverse}
+@keyframes orbitSpin{to{rotate:360deg}}
+.menu-star{animation:starBlink 2.8s ease-in-out infinite alternate}.star-b{animation-delay:1s}
+@keyframes starBlink{from{opacity:.35;scale:.75}to{opacity:1;scale:1.2}}
+.menu-art-label{font-size:9px;letter-spacing:2px;color:#9dbbd2}
+.menu-stat{border-radius:13px;padding:12px;background:linear-gradient(145deg,rgba(12,34,58,.8),rgba(8,15,32,.75));border:1px solid rgba(103,232,249,.2);transition:transform .2s,border-color .2s,background .2s}
+.menu-stat:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.55);background:rgba(8,47,73,.72)}
+#start-screen .cta,#start-screen .cta-sec{position:relative;overflow:hidden;min-height:56px;border-radius:14px;font-size:12px;letter-spacing:1.5px;transition:transform .2s,filter .2s,box-shadow .2s,border-color .2s}
+#start-screen .cta:before,#start-screen .cta-sec:before{content:"";position:absolute;inset:0;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transition:transform .55s}
+#start-screen .cta:hover:before,#start-screen .cta-sec:hover:before{transform:translateX(130%) skewX(-18deg)}
+#start-screen .cta:hover{transform:translateY(-3px);filter:brightness(1.13);box-shadow:0 13px 35px rgba(6,182,212,.34)}
+#start-screen .cta-sec:hover{transform:translateY(-3px);border-color:rgba(192,132,252,.75);filter:brightness(1.2)}
+#start-screen .cta:active,#start-screen .cta-sec:active{transform:translateY(1px) scale(.985)}
+#start-screen .menu-feature-row span{border-radius:6px;padding:7px 10px;letter-spacing:1px;background:rgba(8,47,73,.2)}
+#hangar-modal .card{gap:5px;padding:10px 14px}
+#hangar-modal .card>.eyebrow{display:none}
+#hangar-modal .card>h1{font-size:18px!important;line-height:1.05;margin:0!important}
+#hangar-modal .card>.badge{padding:5px 9px;font-size:10px}
+#hangar-modal .hangar-extra{gap:6px}.hangar-toolbar{flex-shrink:0}.hangar-tab-content{padding-bottom:8px}
+@media(max-width:720px){#start-screen .card.start-card{gap:10px;padding:15px;border-radius:20px}.start-art-panel{min-height:145px;border-radius:16px}.menu-ship-art{height:128px}.menu-ship{height:120px;width:min(64%,230px)}.menu-orbit{width:155px;height:52px}.orbit-b{width:205px;height:68px}#start-screen .cta,#start-screen .cta-sec{min-height:48px;font-size:10px;letter-spacing:.8px}#start-screen .start-footer{font-size:8px}}
+@media(max-height:500px){#start-screen .card.start-card{padding:10px;gap:7px}.start-art-panel{min-height:110px}.menu-ship-art{height:92px}.menu-ship{height:88px}#start-screen .cta,#start-screen .cta-sec{min-height:40px}#hangar-modal .card{gap:3px;padding:6px 10px}#hangar-modal .card>.badge{padding:3px 7px}}
 </style>
 </head>
 <body>
@@ -800,7 +836,7 @@
       <p class="tagline">Арена меняется. Враги эволюционируют. Корабль остаётся с тобой — собирай осколки, открывай технологии и собирай собственную боевую конфигурацию.</p>
     </div>
     <div class="start-art-panel">
-      <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship">✦</div><div class="menu-star star-a">✧</div><div class="menu-star star-b">✦</div></div>
+      <div class="menu-ship-art"><div class="menu-orbit orbit-a"></div><div class="menu-orbit orbit-b"></div><div class="menu-ship" aria-label="Боевой космический корабль"><svg viewBox="0 0 240 180" role="img" aria-hidden="true"><defs><linearGradient id="shipHull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0fdff"/><stop offset=".42" stop-color="#67e8f9"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="shipWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#4338ca"/></linearGradient><linearGradient id="shipEngine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#67e8f9"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></linearGradient></defs><path d="M120 12 C139 39 145 76 151 112 L120 145 L89 112 C95 76 101 39 120 12Z" fill="url(#shipHull)" stroke="#e0fbff" stroke-width="2"/><path d="M99 80 L27 125 L39 151 L107 127Z" fill="url(#shipWing)" stroke="#a5b4fc" stroke-width="2"/><path d="M141 80 L213 125 L201 151 L133 127Z" fill="url(#shipWing)" stroke="#a5b4fc" stroke-width="2"/><path d="M120 43 C133 63 134 83 120 103 C106 83 107 63 120 43Z" fill="#082f49" stroke="#a5f3fc" stroke-width="2"/><path d="M108 131 L120 164 L132 131" fill="url(#shipEngine)"/><path d="M49 137 L81 124 M191 137 L159 124" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="113" r="5" fill="#fff"/></svg></div><div class="menu-star star-a">✧</div><div class="menu-star star-b">✦</div></div>
       <div class="menu-art-label"><span>SHIP SYSTEM // ONLINE</span><span>CORE 01</span></div>
     </div>
     <div class="menu-stat-grid">
@@ -2705,11 +2741,7 @@
         ctx.transform(1,0,-player.bank*.10,1,0,0);
         ctx.scale(1+turnLean*.035,1-turnLean*.06);
         if(turnLean>.07){
-          const side=Math.sign(player.bank);
-          ctx.globalAlpha=Math.min(.9,turnLean*.88);
-          ctx.fillStyle=player.bank>0?'#c4b5fd':'#67e8f9';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;
-          ctx.beginPath();ctx.moveTo(side*23,-7);ctx.lineTo(side*(34+turnLean*18),-13);ctx.lineTo(side*31,0);ctx.closePath();ctx.fill();
-          ctx.globalAlpha=1;ctx.shadowBlur=0;
+          // Banking is shown by the hull roll; no decorative side triangle.
         }
         if (player.thrust > 0 || player.dashTimer > 0) {
           const fl = (player.dashTimer > 0 ? 22 : 12) + (save.engine||0)*1.2 + Math.random() * 6;
