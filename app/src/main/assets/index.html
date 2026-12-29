@@ -840,7 +840,7 @@
 
 
 /* NEON RIFT visual rebuild — full-screen command menu and touch UI */
-#start-screen{position:fixed;inset:0;padding:0;display:none;align-items:stretch;justify-content:stretch;overflow:hidden;background:#02040d}
+#start-screen{position:fixed;inset:0;padding:0;display:flex;align-items:stretch;justify-content:stretch;overflow:hidden;background:#02040d}
 #start-screen:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.56;background-image:radial-gradient(1px 1px at 8% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 73%,#c4b5fd 98%,transparent),radial-gradient(1.5px 1.5px at 61% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 74% 52%,#67e8f9 98%,transparent),radial-gradient(1px 1px at 91% 21%,#fff 98%,transparent),radial-gradient(1px 1px at 48% 85%,#f0abff 98%,transparent);background-size:240px 180px,310px 230px,390px 270px,270px 210px,330px 240px,290px 190px}
 .menu-shell{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(330px,43%) minmax(0,57%);width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,rgba(37,26,91,.38),transparent 42%),linear-gradient(115deg,#030611 0%,#070a1e 52%,#02040d 100%)}
 .menu-left{position:relative;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(10px,1.6vh,18px);padding:clamp(18px,3vw,46px);border-right:2px solid rgba(125,211,252,.55);background:linear-gradient(90deg,rgba(2,6,18,.94),rgba(3,8,22,.74) 78%,rgba(3,8,22,.22));}
