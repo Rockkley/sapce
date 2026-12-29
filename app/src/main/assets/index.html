@@ -812,6 +812,32 @@
   #start-screen .menu-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #start-screen .menu-actions{grid-template-columns:1fr 1fr}
 }
+
+/* Compact level-up cards: no full-width stretched buttons or wasted vertical space. */
+#levelup-modal{padding:10px;background:radial-gradient(ellipse at 50% 15%,rgba(8,145,178,.2),rgba(2,6,23,.94) 72%)}
+#levelup-modal .card{width:min(900px,96vw);max-height:90dvh;padding:12px;overflow-y:auto;border-radius:16px;text-align:left}
+#levelup-modal .card>.eyebrow{display:none!important}
+#levelup-modal .card>h1{font-size:16px!important;letter-spacing:.8px;margin:0 0 8px!important;text-align:center}
+#levelup-modal .upg-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#levelup-modal .upg-card{width:auto;min-width:0;min-height:86px;height:auto;display:grid;grid-template-columns:38px minmax(0,1fr);gap:7px;padding:8px;align-items:center;border-radius:11px}
+#levelup-modal .upg-icon{width:36px;height:36px;font-size:20px;border-radius:9px}
+#levelup-modal .upg-top{display:block}
+#levelup-modal .upg-title{font-size:10px;line-height:1.2;display:block}
+#levelup-modal .upg-tag{display:inline-block;margin-top:4px;font-size:7px}
+#levelup-modal .upg-desc{font-size:8px;line-height:1.25;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:620px){#levelup-modal .upg-list{grid-template-columns:repeat(2,minmax(0,1fr))}#levelup-modal .upg-card{min-height:78px}}
+@media(max-width:360px){#levelup-modal .upg-list{grid-template-columns:1fr}#levelup-modal .upg-card{min-height:64px}}
+/* Hangar title and balance move into the compact toolbar; content gets the freed space. */
+#hangar-modal .card>.eyebrow,#hangar-modal .card>h1,#hangar-modal .card>.badge{display:none!important}
+.hangar-toolbar{align-items:center}
+.hangar-toolbar:before{content:'МОДУЛИ';font-size:10px;font-weight:900;letter-spacing:1.1px;color:#bdefff;white-space:nowrap}
+.hangar-shard-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(192,132,252,.38);border-radius:9px;background:rgba(88,28,135,.2);color:#f0d9ff;font-size:10px;font-weight:900;white-space:nowrap}
+#hangar-modal .card{gap:6px}.hangar-feedback{min-height:0}
+#start-screen .cta,#start-screen .cta-sec{min-height:46px;border-radius:10px;clip-path:polygon(0 0,96% 0,100% 18%,100% 100%,4% 100%,0 82%);font-weight:900;letter-spacing:1.1px;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+#start-screen .cta{background:linear-gradient(105deg,#0e7490,#22d3ee 58%,#67e8f9);box-shadow:0 8px 24px rgba(6,182,212,.22),inset 0 1px rgba(255,255,255,.3)}
+#start-screen .cta-sec{background:linear-gradient(110deg,rgba(20,42,70,.96),rgba(24,19,54,.96));border:1px solid rgba(103,232,249,.42);color:#e6f8ff;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+#start-screen .menu-ship-art{background:radial-gradient(ellipse at 50% 50%,rgba(34,211,238,.18),transparent 58%)}
+
 </style>
 </head>
 <body>
@@ -896,7 +922,7 @@
       <button id="btn-hangar" class="cta-sec" type="button">◈ АНГАР КОРАБЛЯ</button>
     </div>
     <div class="start-footer">
-      Управление: джойстик и кнопки умений.
+      Управление: удерживай и тяни джойстик в любом направлении. 💎 Осколки: шанс 14% с обычных врагов; боссы дают 14 + 6 за номер сектора. Награда за забег начисляется после поражения.
     </div>
   </div>
 </div>
@@ -1484,7 +1510,7 @@
       b.addEventListener('click',()=>{activeHangarTab=id;hangarContentScroll=0;Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
       tabs.appendChild(b);const panel=document.createElement('div');panel.className='hangar-tab-panel'+(active?' active':'');panel.dataset.tab=id;panels[id]=panel;tabContent.appendChild(panel);
     });
-    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);const feedback=document.createElement('div');feedback.className='hangar-feedback';feedback.id='hangar-feedback';feedback.textContent=hangarNotice||'Выберите слот и установите в него открытое умение.';tabContent.scrollTop=hangarContentScroll;tabContent.addEventListener('scroll',()=>{hangarContentScroll=tabContent.scrollTop;},{passive:true});host.append(toolbar,feedback,tabContent,statsPanel);
+    toolbar.appendChild(tabs);const shardChip=document.createElement('div');shardChip.className='hangar-shard-chip';shardChip.textContent='💎 '+(save.shards||0);shardChip.setAttribute('aria-label','Осколки ядра: '+(save.shards||0));toolbar.appendChild(shardChip);toolbar.appendChild(statsButton);const feedback=document.createElement('div');feedback.className='hangar-feedback';feedback.id='hangar-feedback';feedback.textContent=hangarNotice||'Выберите слот и установите в него открытое умение.';tabContent.scrollTop=hangarContentScroll;tabContent.addEventListener('scroll',()=>{hangarContentScroll=tabContent.scrollTop;},{passive:true});host.append(toolbar,feedback,tabContent,statsPanel);
     const makeSection=(parent,title,note)=>{const sec=document.createElement('section');sec.className='hangar-section';const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);if(note){const p=document.createElement('p');p.className='hangar-note';p.textContent=note;sec.appendChild(p);}parent.appendChild(sec);return sec;};
     const buildTree=(parent,nodes,title,note)=>{
       if(!nodes.length)return;
@@ -1571,7 +1597,7 @@
     const abilitySection=makeSection(panels.special,'БОЕВАЯ КОНФИГУРАЦИЯ','В бою одновременно активны только два умения. Из коробки доступен только стандартный рывок.');
     abilitySection.innerHTML+='<div class="loadout-slots"><div class="loadout-slot" id="loadout-slot-0"></div><div class="loadout-slot" id="loadout-slot-1"></div></div><div class="loadout-instruction" id="ability-install-hint">Сначала выберите слот, затем установите в него умение.</div><div class="ability-catalog" id="ability-catalog"></div>';
     renderAbilityLoadout(abilitySection);
-    const basicSection=makeSection(panels.basic,'УСТАНОВЛЕННЫЕ МОДУЛИ','Покупки навсегда меняют параметры и внешний вид корабля.');
+    makeSection(panels.basic,'ОСКОЛКИ ЯДРА','💎 Обычный противник: шанс 14% получить 1 осколок. Босс: гарантированно 14 + 6 за номер сектора. Все осколки за забег зачисляются после поражения корабля.');const basicSection=makeSection(panels.basic,'УСТАНОВЛЕННЫЕ МОДУЛИ','Покупки навсегда меняют параметры и внешний вид корабля.');
     const list=document.getElementById('hangar-list');if(list){basicSection.appendChild(list);list.style.marginTop='8px';}
     buildTree(panels.basic,basicNodes,'ОГНЕВАЯ СИСТЕМА','Постоянные бонусы к урону и скорострельности.');
     const skinSection=makeSection(panels.appearance,'КОНФИГУРАТОР КОРПУСА','Сначала выберите вариант для предпросмотра. Покупка и установка выполняются отдельной кнопкой.');
@@ -1932,27 +1958,33 @@
   // ===== CONTROLS =====
   let joyId = null, joyBaseX = 0, joyBaseY = 0, joyX = 0, joyY = 0, joyActive = false;
   const maxJoy = 46;
-  canvas.addEventListener('touchstart', e => {
-    if (state !== 'playing') return;
-    Sound.init();
-    for (const t of e.changedTouches) {
-      if (joyId === null) { joyId = t.identifier; joyBaseX = t.clientX; joyBaseY = t.clientY; joyX = 0; joyY = 0; joyActive = true; }
-    }
-  }, { passive: true });
-  canvas.addEventListener('touchmove', e => {
-    if (state !== 'playing') return;
-    for (const t of e.changedTouches) {
-      if (t.identifier === joyId) {
-        let dx = t.clientX - joyBaseX, dy = t.clientY - joyBaseY;
-        const d = Math.hypot(dx, dy);
-        if (d > maxJoy) { dx = dx / d * maxJoy; dy = dy / d * maxJoy; }
-        joyX = d > 4 ? dx / maxJoy : 0; joyY = d > 4 ? dy / maxJoy : 0;
-      }
-    }
-  }, { passive: true });
-  const endJoy = e => { for (const t of e.changedTouches) if (t.identifier === joyId) { joyId = null; joyX = 0; joyY = 0; joyActive = false; } };
-  canvas.addEventListener('touchend', endJoy);
-  canvas.addEventListener('touchcancel', endJoy);
+  // Pointer-driven joystick with global move/up listeners for Android WebView reliability.
+  const beginJoy=e=>{
+    if(state!=='playing'||joyId!==null||(e.button!==undefined&&e.button!==0))return;
+    if(e.target?.closest?.('button,input,.overlay'))return;
+    joyId=e.pointerId??'touch';joyBaseX=e.clientX;joyBaseY=e.clientY;joyX=0;joyY=0;joyActive=true;
+    try{e.target?.setPointerCapture?.(e.pointerId);}catch(_){}
+    if(e.cancelable)e.preventDefault();Sound.init();
+  };
+  const moveJoy=e=>{
+    if(state!=='playing'||joyId===null||(e.pointerId!==undefined&&e.pointerId!==joyId))return;
+    let dx=e.clientX-joyBaseX,dy=e.clientY-joyBaseY,d=Math.hypot(dx,dy);
+    if(d>maxJoy){dx=dx/d*maxJoy;dy=dy/d*maxJoy;}
+    joyX=d>4?dx/maxJoy:0;joyY=d>4?dy/maxJoy:0;if(e.cancelable)e.preventDefault();
+  };
+  const endJoy=e=>{if(joyId===null||(e.pointerId!==undefined&&e.pointerId!==joyId))return;joyId=null;joyX=0;joyY=0;joyActive=false;};
+  if(window.PointerEvent){
+    document.addEventListener('pointerdown',beginJoy,{passive:false});
+    document.addEventListener('pointermove',moveJoy,{passive:false});
+    document.addEventListener('pointerup',endJoy,{passive:true});
+    document.addEventListener('pointercancel',endJoy,{passive:true});
+    document.addEventListener('lostpointercapture',endJoy,{passive:true});
+  }else{
+    canvas.addEventListener('touchstart',e=>{if(state!=='playing'||joyId!==null)return;const t=e.changedTouches[0];if(!t)return;joyId=t.identifier;joyBaseX=t.clientX;joyBaseY=t.clientY;joyX=joyY=0;joyActive=true;Sound.init();},{passive:true});
+    canvas.addEventListener('touchmove',e=>{if(state!=='playing'||joyId===null)return;for(const t of e.changedTouches)if(t.identifier===joyId){let dx=t.clientX-joyBaseX,dy=t.clientY-joyBaseY,d=Math.hypot(dx,dy);if(d>maxJoy){dx=dx/d*maxJoy;dy=dy/d*maxJoy;}joyX=d>4?dx/maxJoy:0;joyY=d>4?dy/maxJoy:0;}},{passive:true});
+    const endTouch=e=>{for(const t of e.changedTouches)if(t.identifier===joyId)endJoy({});};
+    canvas.addEventListener('touchend',endTouch);canvas.addEventListener('touchcancel',endTouch);
+  }
 
   function triggerDash() {
     if (state !== 'playing' || !player || player.dashCd > 0) return;
