@@ -1262,12 +1262,16 @@
   };
 
   const bgPlanets = [
-    { idx: 0, x: 260, y: 210, p: 0.045, driftX: -4.2, driftY: 2.1, alpha: 0.58 },
-    { idx: 1, x: 980, y: 520, p: 0.075, driftX: -7.5, driftY: 3.4, alpha: 0.46 },
-    { idx: 2, x: 1580, y: 140, p: 0.032, driftX: -2.8, driftY: 1.5, alpha: 0.36 },
-    { idx: 3, x: 1950, y: 760, p: 0.025, driftX: -1.8, driftY: .9, alpha: 0.28 },
-    { idx: 4, x: 420, y: 1460, p: 0.018, driftX: -1.1, driftY: .55, alpha: 0.22 }
+    { idx: 0, x: 260, y: 210, p: 0.045, driftX: -4.2, driftY: 2.1, alpha: 0.58, phase:0 },
+    { idx: 1, x: 980, y: 520, p: 0.075, driftX: -7.5, driftY: 3.4, alpha: 0.46, phase:1.4 },
+    { idx: 2, x: 1580, y: 140, p: 0.032, driftX: -2.8, driftY: 1.5, alpha: 0.36, phase:2.8 },
+    { idx: 3, x: 1950, y: 760, p: 0.025, driftX: -1.8, driftY: .9, alpha: 0.28, phase:4.1 },
+    { idx: 4, x: 420, y: 1460, p: 0.018, driftX: -1.1, driftY: .55, alpha: 0.22, phase:5.3 }
   ];
+  const cosmicClouds=Array.from({length:5},(_,i)=>({x:Math.random()*2400,y:Math.random()*1800,scale:.65+Math.random()*1.1,phase:Math.random()*Math.PI*2,speed:.012+Math.random()*.018,kind:i%3}));
+  const constellationGroups=Array.from({length:7},(_,i)=>({x:Math.random()*2200,y:Math.random()*1800,phase:Math.random()*Math.PI*2,points:Array.from({length:5+Math.floor(Math.random()*3)},()=>({x:(Math.random()-.5)*150,y:(Math.random()-.5)*110}))}));
+  const shootingStars=Array.from({length:4},()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,life:0,max:0,wait:Math.random()*9}));
+
 
   const bgShips = [];
   let bgShipTimer = 2.8;
@@ -1390,7 +1394,7 @@
     {name:'Изумрудный',desc:'Зелёный спектр',filter:'hue-rotate(75deg) saturate(1.5)',cost:65},
     {name:'Призрачный',desc:'Серебристый корпус',filter:'grayscale(1) brightness(1.35)',cost:85}
   ];
-  let selectedAbilitySlot = 1;
+  let selectedAbilitySlot = 0;
   let hangarNotice = '';
   let activeHangarTab = 'special';
   let hangarContentScroll = 0;
@@ -2258,7 +2262,7 @@
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
       player.angle+=diff*Math.min(1,dt*8.5);
-      const bankTarget=Math.max(-1,Math.min(1,diff*2.0));
+      // Canvas angles grow clockwise: positive diff is a RIGHT turn, so positive bank leans right.\n      const bankTarget=Math.max(-1,Math.min(1,diff*2.65));
       player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*10));
     } else {
       player.bank+=(0-player.bank)*(1-Math.exp(-dt*5.5));
@@ -2582,6 +2586,42 @@
     }
     ctx.globalAlpha = 1;
 
+    // Animated deep-space structures: rotating galaxies, nebulae and constellations.
+    for(let i=0;i<cosmicClouds.length;i++){
+      const c=cosmicClouds[i],phase=tSec*c.speed+c.phase;
+      const x=((c.x-viewX*.035+tSec*(2+i))%(W+420)+(W+420))%(W+420)-210;
+      const y=((c.y-viewY*.035+Math.sin(phase)*24)%(H+360)+(H+360))%(H+360)-180;
+      const radius=Math.min(W,H)*(.16+c.scale*.12);
+      ctx.save();ctx.translate(x,y);ctx.rotate(phase*.22);ctx.globalAlpha=.10+.045*Math.sin(phase*1.7);
+      const tint=[b.accent,'#a78bfa','#fb7185'][c.kind];
+      const haze=ctx.createRadialGradient(0,0,2,0,0,radius);haze.addColorStop(0,tint+'55');haze.addColorStop(.28,tint+'2c');haze.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=haze;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();
+      if(c.kind===0){
+        ctx.globalAlpha*=1.8;ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,radius*.78,radius*.22,0,0,Math.PI*2);ctx.stroke();
+        ctx.rotate(-phase*.6);ctx.beginPath();ctx.ellipse(0,0,radius*.54,radius*.13,0,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle='#fff7ed';ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(0,0,3.5,0,Math.PI*2);ctx.fill();
+      }else if(c.kind===1){
+        ctx.strokeStyle='#c4b5fd';ctx.lineWidth=1.4;ctx.globalAlpha*=1.6;ctx.beginPath();ctx.arc(0,0,radius*.3,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.ellipse(0,0,radius*.72,radius*.19,phase*.3,0,Math.PI*2);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    for(const group of constellationGroups){
+      const gx=((group.x-viewX*.12)%(W+260)+(W+260))%(W+260)-130,gy=((group.y-viewY*.12)%(H+260)+(H+260))%(H+260)-130;
+      const pulse=.18+.12*(.5+.5*Math.sin(tSec*.7+group.phase));
+      ctx.save();ctx.translate(gx,gy);ctx.globalAlpha=pulse;ctx.strokeStyle='#b8d9ff';ctx.lineWidth=.8;ctx.beginPath();
+      group.points.forEach((pt,i)=>{if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});ctx.stroke();
+      for(const pt of group.points){ctx.fillStyle='#eaf6ff';ctx.beginPath();ctx.arc(pt.x,pt.y,1.5,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    }
+    for(const ss of shootingStars){
+      if(ss.wait>0){ss.wait-=.016;continue;}
+      if(ss.life<=0){ss.x=Math.random()*W*.85;ss.y=Math.random()*H*.55;ss.vx=260+Math.random()*240;ss.vy=100+Math.random()*150;ss.max=ss.life=.45+Math.random()*.35;}
+      ss.x+=ss.vx*.016;ss.y+=ss.vy*.016;ss.life-=.016;
+      ctx.save();ctx.globalAlpha=Math.max(0,ss.life/ss.max)*.75;ctx.strokeStyle='#e0f2fe';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ss.x,ss.y);ctx.lineTo(ss.x-ss.vx*.075,ss.y-ss.vy*.075);ctx.stroke();ctx.restore();
+      if(ss.life<=0)ss.wait=4+Math.random()*12;
+    }
+
     const pSet = PlanetSprites[b.id];
     const bossInScene=state==='playing'&&enemies.some(e=>e.isBoss);
     const critical=state==='playing'&&player&&player.hp/player.maxHp<.3;
@@ -2589,10 +2629,11 @@
     const wrapW = W + 440, wrapH = H + 440;
     for (let i = 0; i < bgPlanets.length; i++) {
       const pl = bgPlanets[i];
-      const spr = pSet[pl.idx];
+      const spr = pSet[(pl.idx+biomeIdx)%pSet.length];
       const px = ((pl.x - viewX * pl.p + tSec * pl.driftX) % wrapW + wrapW) % wrapW - 220;
       const py = ((pl.y - viewY * pl.p + tSec * pl.driftY) % wrapH + wrapH) % wrapH - 220;
-      ctx.globalAlpha = pl.alpha;
+      const visibility=.72+.28*Math.sin(tSec*.16+(pl.phase||0));
+      ctx.globalAlpha = pl.alpha*visibility;
       ctx.drawImage(spr, px - spr.width / 2, py - spr.height / 2);
       if(pl.idx===0||pl.idx===2){ctx.save();ctx.globalAlpha=pl.alpha*.28;ctx.strokeStyle=b.accent;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,py,spr.width*.72,spr.height*.24,-.24,0,Math.PI*2);ctx.stroke();ctx.restore();}
     }
@@ -2762,6 +2803,19 @@
         if(e.freezeTimer>0){ctx.globalAlpha*=.72;ctx.fillStyle='rgba(125,211,252,.30)';ctx.beginPath();ctx.arc(e.x,e.y,e.r+8,0,Math.PI*2);ctx.fill();}
         ctx.translate(e.x, e.y); ctx.rotate(e.angle);
         ctx.drawImage(spr, -spr.width / 2, -spr.height / 2);
+        // Hull detailing makes each enemy read as a machine, not a flat polygon.
+        const detailColor=e.color||b.accent,corePulse=.82+.18*Math.sin(tSec*4+(e.x+e.y)*.002);
+        ctx.strokeStyle=detailColor;ctx.lineWidth=1.5;ctx.globalAlpha*=.9;
+        if(e.type==='tank'||e.type==='artillery'||e.type==='bomber'){
+          ctx.strokeRect(-e.r*.48,-e.r*.48,e.r*.96,e.r*.96);
+          ctx.fillStyle=detailColor;ctx.fillRect(-e.r*.18,-e.r*.18,e.r*.36,e.r*.36);
+          ctx.fillStyle='#e2e8f0';ctx.fillRect(e.r*.28,-2,e.r*.32,4);
+        }else{
+          ctx.beginPath();ctx.moveTo(-e.r*.55,-e.r*.24);ctx.lineTo(e.r*.12,-e.r*.24);ctx.lineTo(e.r*.48,0);ctx.lineTo(e.r*.12,e.r*.24);ctx.lineTo(-e.r*.55,e.r*.24);ctx.stroke();
+          ctx.fillStyle=detailColor;ctx.globalAlpha*=corePulse;ctx.beginPath();ctx.ellipse(e.r*.08,0,e.r*.18,e.r*.12,0,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#f8fafc';ctx.globalAlpha*=.9;ctx.beginPath();ctx.arc(e.r*.18,0,Math.max(1.8,e.r*.055),0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=spawnAlpha;
         if(!e.isBoss&&e.level>1){ctx.rotate(-e.angle);ctx.fillStyle='#f8fafc';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('УР.'+e.level,0,-e.r-9);}
         if(e.freezeTimer>0){ctx.strokeStyle='#bfdbfe';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r+10,0,Math.PI*2);ctx.stroke();}
         if (e.hitFlash > 0) ctx.drawImage(Sprites.flash, -30, -30);
@@ -2798,7 +2852,7 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save();const teleportProgress=teleportFx?Math.min(1,teleportFx.t/teleportFx.duration):1;const teleportScale=teleportFx?(teleportFx.switched?Math.max(.04,Math.min(1,(teleportProgress-.43)/.57)):Math.max(.04,1-teleportProgress/.43)):1;ctx.globalAlpha*=teleportFx?Math.min(1,teleportScale*1.35):1;ctx.translate(player.x,player.y);ctx.scale(teleportScale,teleportScale);ctx.rotate(player.angle+player.bank*.78);
+        ctx.save();const teleportProgress=teleportFx?Math.min(1,teleportFx.t/teleportFx.duration):1;const teleportScale=teleportFx?(teleportFx.switched?Math.max(.04,Math.min(1,(teleportProgress-.43)/.57)):Math.max(.04,1-teleportProgress/.43)):1;ctx.globalAlpha*=teleportFx?Math.min(1,teleportScale*1.35):1;ctx.translate(player.x,player.y);ctx.scale(teleportScale,teleportScale);ctx.rotate(player.angle+player.bank*.62);
         const turnLean=Math.abs(player.bank);
         ctx.transform(1,0,-player.bank*.10,1,0,0);
         ctx.scale(1+turnLean*.055,1-turnLean*.09);
