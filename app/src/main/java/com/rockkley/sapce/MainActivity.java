@@ -91,7 +91,7 @@ public final class MainActivity extends Activity {
     }
 
 
-    private final class GameBridge {
+    public final class GameBridge {
         @JavascriptInterface
         public void exitApp() {
             runOnUiThread(() -> finish());
