@@ -49,6 +49,10 @@
     touch-action: none;
   }
 
+  body.launching #game-canvas{animation:riftLaunch .72s cubic-bezier(.2,.8,.25,1) both}
+  body.launching #fx-vignette{opacity:1;box-shadow:inset 0 0 0 100vmax rgba(103,232,249,.08),inset 0 0 160px rgba(168,85,247,.9);animation:launchFlash .72s ease-out both}
+  @keyframes riftLaunch{0%{filter:brightness(2.1) saturate(1.8);transform:scale(1.08)}45%{filter:brightness(1.45) saturate(1.5);transform:scale(1.025)}100%{filter:brightness(1) saturate(1);transform:scale(1)}}
+  @keyframes launchFlash{0%{opacity:1}55%{opacity:.9}100%{opacity:0}}
   /* Edge vignette for active power-ups / danger */
   #fx-vignette {
     position: fixed;
@@ -546,8 +550,8 @@
   .start-art-panel:before,.start-art-panel:after{content:"";position:absolute;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.4),transparent)}
   .start-art-panel:before{top:18%}.start-art-panel:after{bottom:18%}
   .menu-ship-art{height:200px;width:100%;margin:0;overflow:visible;background:transparent;position:relative;display:grid;place-items:center}
-  .menu-ship{font-size:clamp(86px,12vw,132px);color:#cffafe;text-shadow:0 0 15px #22d3ee,0 0 42px #0891b2,0 0 85px rgba(34,211,238,.55);transform:rotate(-22deg);animation:shipHover 4s ease-in-out infinite}
-  @keyframes shipHover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .menu-ship{font-size:clamp(86px,12vw,132px);color:#cffafe;text-shadow:0 0 15px #22d3ee,0 0 42px #0891b2,0 0 85px rgba(34,211,238,.55);transform:rotate(-22deg);animation:shipHover 4s ease-in-out infinite,shipPulse 3.8s ease-in-out infinite}
+  @keyframes shipHover{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes shipPulse{0%,100%{filter:brightness(1);text-shadow:0 0 15px #22d3ee,0 0 42px #0891b2,0 0 85px rgba(34,211,238,.45)}50%{filter:brightness(1.28);text-shadow:0 0 22px #67e8f9,0 0 58px #0891b2,0 0 110px rgba(192,132,252,.6)}}
   .menu-orbit{width:190px;height:66px;border-color:rgba(103,232,249,.42);box-shadow:0 0 18px rgba(34,211,238,.08)}.orbit-b{width:250px;height:86px;border-color:rgba(192,132,252,.3)}
   .menu-star{z-index:2}.menu-art-label{position:absolute;bottom:13px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px;color:#8da8c4;font-size:8px;letter-spacing:1.5px;font-weight:900}
   .menu-stat-grid{grid-area:stats;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -560,7 +564,7 @@
   .start-footer{grid-area:footer;border-top:1px solid rgba(148,163,184,.13);padding-top:11px;color:#8398b1;font-size:9px;line-height:1.55;letter-spacing:.25px}
   #start-screen .menu-feature-row{justify-content:flex-start;margin:0;gap:6px}#start-screen .menu-feature-row span{font-size:8px}
   #hangar-modal{padding:10px;overflow:hidden;overscroll-behavior:none;touch-action:none}#hangar-modal .card{width:min(900px,98vw);height:min(92dvh,900px);max-height:92dvh;min-height:0;overflow:hidden;padding:14px 16px;text-align:left;border-radius:18px;display:flex;flex-direction:column;gap:9px}
-  #hangar-modal .card>h1{font-size:22px!important;margin:0 0 2px!important}#hangar-modal .card>.eyebrow{margin:0}#hangar-modal .card>.badge{align-self:flex-start;margin:0 0 2px!important}#hangar-modal #btn-hangar-close{flex-shrink:0;margin-top:2px}
+  #hangar-modal .card>h1{font-size:22px!important;margin:0 0 2px!important}#hangar-list{display:none!important}#hangar-modal .card>.eyebrow{margin:0}#hangar-modal .card>.badge{align-self:flex-start;margin:0 0 2px!important}#hangar-modal #btn-hangar-close{flex-shrink:0;margin-top:2px}
   .hangar-extra{display:flex;flex:1 1 auto;flex-direction:column;gap:9px;margin:0;min-height:0;overflow:hidden}.hangar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .hangar-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;min-width:0}
   .hangar-tab,.hangar-stats-toggle,.hangar-stats-back{border:1px solid rgba(103,232,249,.22);border-radius:9px;background:rgba(15,23,42,.82);color:#a9bdd2;font-weight:900;font-size:9px;letter-spacing:.45px;padding:10px 6px;min-height:38px}
@@ -579,6 +583,42 @@
   .skin-card .slot-equip,.skin-card .skin-choice{min-height:42px}.tree-node{min-height:86px}.ability-card{min-height:106px}.hangar-note{line-height:1.45}
   @media(max-width:720px){#start-screen .card.start-card{grid-template-columns:1fr;grid-template-areas:"copy" "art" "stats" "actions" "footer";gap:10px;padding:16px;width:min(560px,96vw)}.start-art-panel{min-height:126px}.menu-ship-art{height:112px}.menu-ship{font-size:75px}.menu-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-stat{padding:8px}.menu-stat strong{font-size:14px}#hangar-modal .card{padding:11px;gap:7px;height:92dvh;max-height:92dvh}.ship-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-height:500px){#start-screen .card.start-card{max-height:95vh;padding:12px;gap:8px}.start-art-panel{min-height:115px}.menu-ship-art{height:92px}.menu-ship{font-size:65px}#hangar-modal .card{height:96dvh;max-height:96dvh;padding:8px 12px;gap:5px}}
+  @media(orientation:landscape) and (max-height:600px){
+    #hangar-modal{padding:4px}
+    #hangar-modal .card{width:99vw;height:98dvh;max-height:98dvh;padding:6px 10px;gap:4px;border-radius:12px}
+    #hangar-modal .card>.eyebrow{font-size:7px;letter-spacing:1px}
+    #hangar-modal .card>h1{font-size:16px!important;line-height:1;margin:0!important}
+    #hangar-modal .card>.badge{font-size:9px;padding:4px 8px}
+    .hangar-extra{gap:4px}
+    .hangar-toolbar{gap:4px;flex-wrap:nowrap}
+    .hangar-tabs{gap:4px}
+    .hangar-tab,.hangar-stats-toggle,.hangar-stats-back{min-height:30px;padding:5px 7px;font-size:8px}
+    .hangar-feedback{font-size:8px;padding:3px 6px;margin:0}
+    .hangar-tab-content{gap:5px;padding-bottom:6px}
+    .hangar-tab-panel{gap:5px}
+    .hangar-section{padding:7px}
+    .hangar-section h3{font-size:10px;margin-bottom:5px}
+    .loadout-slots{gap:5px;margin:4px 0}
+    .loadout-slot{padding:6px}
+    .loadout-slot strong{font-size:9px;margin-bottom:2px}
+    .loadout-slot small{font-size:8px;line-height:1.2}
+    .slot-label{font-size:7px;margin-bottom:3px}
+    .slot-remove,.slot-equip{padding:5px;font-size:8px;margin-top:4px}
+    .ability-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    .ability-card{min-height:0;padding:7px}
+    .ability-icon{font-size:19px}
+    .ability-card-head strong{font-size:9px}
+    .ability-card-head small,.ability-card p{font-size:8px;line-height:1.25}
+    .ability-card p{margin:4px 0}
+    .ability-actions button{min-width:0}
+    .tree-grid,.skin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .tree-node,.skin-choice{padding:6px;min-height:0}
+    .tree-node strong,.skin-choice strong{font-size:9px}
+    .tree-node small,.skin-choice small{font-size:8px}
+    .ship-preview-wrap{min-height:90px;padding:4px;margin-bottom:4px}
+    #ship-preview{height:90px}
+    #hangar-modal #btn-hangar-close{min-height:30px;padding:5px;margin:0}
+  }
   /* The two equipped skills keep the legacy dash control's 82px hit area. */
   #hud .ability-slot-btn{width:82px;height:82px;bottom:calc(24px + var(--sab));border-radius:50%;pointer-events:auto!important;z-index:12;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-width:1.5px;box-shadow:0 0 0 4px rgba(2,6,23,.4),0 7px 24px rgba(0,0,0,.45),inset 0 0 20px rgba(34,211,238,.08)}
   #hud #ability-slot-1{right:calc(18px + var(--sar));border-color:rgba(34,211,238,.78)}#hud #ability-slot-2{right:calc(112px + var(--sar));border-color:rgba(192,132,252,.78)}
@@ -1291,7 +1331,7 @@
       el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
       if(a){
         const remove=document.createElement('button');remove.type='button';remove.className='slot-remove';remove.textContent='ОСВОБОДИТЬ СЛОТ';
-        remove.addEventListener('click',e=>{e.stopPropagation();save.equippedAbilities[slot]=null;selectedAbilitySlot=slot;persistSave();hangarNotice='Слот '+(slot+1)+' освобождён.';renderHangar();});
+        remove.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();save.equippedAbilities[slot]=null;selectedAbilitySlot=slot;persistSave();hangarNotice='СЛОТ '+(slot+1)+' ОСВОБОЖДЁН';renderHangar();});
         el.appendChild(remove);
       }
     }
@@ -1580,7 +1620,7 @@
   let covers = [], anomalies = [], mines = [], bossShards = [];
   const SUPER_COOLDOWNS = { teleport: 14, repulse: 11, freeze: 13 };
   const SUPER_RADII = { repulse: 235, freeze: 260 };
-  let camX = WORLD_W / 2, camY = WORLD_H / 2;
+  let camX = WORLD_W / 2, camY = WORLD_H / 2; let teleportFx=null;
   let score = 0, runShards = 0, timeSec = 0, spawnTimer = 0.7, shakeMag = 0, hitstop = 0;
   let combo = 1, comboTimer = 0, orbAngle = 0, droneAngle = 0;
   let slowmoTimer = 0, overdriveTimer = 0, magnetAllTimer = 0, radioTimer = 0;
@@ -1732,10 +1772,10 @@
     });
   }
   function startGame() {
-    clearInputState();state='starting';hideAllOverlays();
+    clearInputState();state='starting';document.body.classList.add('launching');hideAllOverlays();
     document.getElementById('hud').classList.add('show');
     resize();resetGame();refreshAbilityButtons();refreshMissileButton();
-    state='playing';Sound.init();
+    state='playing';Sound.init();setTimeout(()=>document.body.classList.remove('launching'),720);
   }
   function goToMenu() {
     clearInputState();state='start';hideAllOverlays();
@@ -1861,11 +1901,11 @@
       target={x,y}; break;
     }
     if(!target) target={x:Math.max(80,Math.min(WORLD_W-80,oldX+(Math.random()-.5)*900)),y:Math.max(80,Math.min(WORLD_H-80,oldY+(Math.random()-.5)*900))};
-    addRipple(oldX,oldY,'#a855f7',170); spawnBurst(oldX,oldY,'#a855f7',22,210);
-    player.x=target.x; player.y=target.y; player.vx=0; player.vy=0;
-    camX=target.x; camY=target.y; player.invuln=Math.max(player.invuln,.65);
-    player.teleportCd=Math.max(7, SUPER_COOLDOWNS.teleport-(level-1)*1.5); player.invuln=Math.max(player.invuln,.45+(level-1)*.2); addRipple(target.x,target.y,'#d8b4fe',210);
-    spawnBurst(target.x,target.y,'#d8b4fe',26,230); Sound.dash(); showRadio('РАЗЛОМ ПРОСТРАНСТВА: КООРДИНАТЫ СМЕНЕНЫ','#c084fc');
+    teleportFx={from:{x:oldX,y:oldY},to:{x:target.x,y:target.y},t:0,duration:1.25,switched:false};
+    player.vx=0;player.vy=0;player.invuln=Math.max(player.invuln,1.35);
+    player.teleportCd=Math.max(7,SUPER_COOLDOWNS.teleport-(level-1)*1.5);
+    addRipple(oldX,oldY,'#a855f7',185);spawnBurst(oldX,oldY,'#a855f7',28,235);
+    Sound.dash();showRadio('РАЗЛОМ ПРОСТРАНСТВА: ПРОСТРАНСТВО СВОРАЧИВАЕТСЯ','#c084fc');
   }
   function triggerRepulse() {
     if(state!=='playing'||!player||player.repulseCd>0)return;
@@ -2051,6 +2091,16 @@
     if (hitstop > 0) { hitstop -= dt; return; }
     timeSec += dt;
     sectorTimer += dt;
+    if(teleportFx){
+      teleportFx.t+=dt;
+      const f=teleportFx,progress=Math.min(1,f.t/f.duration);
+      if(!f.switched&&progress>=.43){
+        f.switched=true;player.x=f.to.x;player.y=f.to.y;player.vx=0;player.vy=0;
+        camX=f.to.x;camY=f.to.y;addRipple(f.to.x,f.to.y,'#d8b4fe',220);spawnBurst(f.to.x,f.to.y,'#d8b4fe',30,245);
+        showRadio('РАЗЛОМ ПРОСТРАНСТВА: КООРДИНАТЫ СМЕНЕНЫ','#c084fc');
+      }
+      if(f.t>=f.duration)teleportFx=null;
+    }
 
     if (radioTimer > 0) { radioTimer -= dt; if (radioTimer <= 0) document.getElementById('radio-toast').classList.remove('show'); }
     if (slowmoTimer > 0) slowmoTimer = Math.max(0, slowmoTimer - dt);
@@ -2130,7 +2180,7 @@
       const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
       if(d<an.r){
         if(!an.type&&d>10){player.vx+=(dx/d)*140*dt;player.vy+=(dy/d)*140*dt;}
-        else if(an.type==='magnetic'&&d>10){const proximity=1-d/an.r,strength=1050+Math.max(0,proximity)*1050;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;if(d<an.r*.42){player.vx=player.vx*.72+(dx/d)*210;player.vy=player.vy*.72+(dy/d)*210;}player.vx=Math.max(-520,Math.min(520,player.vx));player.vy=Math.max(-520,Math.min(520,player.vy));}
+        else if(an.type==='magnetic'&&d>10){const proximity=1-d/an.r,strength=620+Math.max(0,proximity)*720;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;player.vx=Math.max(-430,Math.min(430,player.vx));player.vy=Math.max(-430,Math.min(430,player.vy));}
         else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
         else if(an.type==='temporal'){player.vx*=Math.max(.78,1-dt*2.2);player.vy*=Math.max(.78,1-dt*2.2);}
       }
@@ -2142,7 +2192,7 @@
     } else {
       const targetVx = len > 0.05 ? mx * player.speed : 0;
       const targetVy = len > 0.05 ? my * player.speed : 0;
-      const accel = len > 0.05 ? 7.2 : 3.8;
+      const insideMagnetic=anomalies.some(an=>an.type==='magnetic'&&Math.hypot(player.x-an.x,player.y-an.y)<an.r);const accel = len > 0.05 ? (insideMagnetic?10.5:7.2) : 3.8;
       player.vx += (targetVx - player.vx) * Math.min(1, dt * accel);
       player.vy += (targetVy - player.vy) * Math.min(1, dt * accel);
     }
@@ -2530,6 +2580,19 @@
     for (let x = startX; x <= endX; x += grid) { ctx.moveTo(x, startY); ctx.lineTo(x, endY); }
     for (let y = startY; y <= endY; y += grid) { ctx.moveTo(startX, y); ctx.lineTo(endX, y); }
     ctx.stroke();
+    if(teleportFx){
+      const f=teleportFx,p=Math.min(1,f.t/f.duration),collapse=!f.switched;
+      const center=collapse?f.from:f.to,local=collapse?Math.min(1,p/.43):Math.max(0,(p-.43)/.57);
+      const radius=18+local*150,warp=Math.sin(local*Math.PI)*34;
+      ctx.save();ctx.globalCompositeOperation='screen';
+      for(let ring=0;ring<5;ring++){
+        const rr=radius+ring*17,alpha=(1-local)*.55+local*.32;
+        ctx.globalAlpha=Math.max(0,alpha);ctx.strokeStyle=ring%2?'#c084fc':'#67e8f9';ctx.lineWidth=2.5-ring*.25;
+        ctx.beginPath();ctx.ellipse(center.x,center.y,rr+warp,rr*.56-warp*.12,0,0,Math.PI*2);ctx.stroke();
+      }
+      ctx.globalAlpha=.22;ctx.fillStyle='#a855f7';ctx.beginPath();ctx.arc(center.x,center.y,Math.max(8,150*(1-local)),0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
 
     ctx.strokeStyle = b.accent;
     ctx.globalAlpha = 0.6;
@@ -2659,7 +2722,7 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+player.bank*.42);
+        ctx.save();const teleportProgress=teleportFx?Math.min(1,teleportFx.t/teleportFx.duration):1;const teleportScale=teleportFx?(teleportFx.switched?Math.max(.04,Math.min(1,(teleportProgress-.43)/.57)):Math.max(.04,1-teleportProgress/.43)):1;ctx.globalAlpha*=teleportFx?Math.min(1,teleportScale*1.35):1;ctx.translate(player.x,player.y);ctx.scale(teleportScale,teleportScale);ctx.rotate(player.angle+player.bank*.42);
         const turnLean=Math.abs(player.bank);
         ctx.transform(1,0,-player.bank*.10,1,0,0);
         ctx.scale(1+turnLean*.035,1-turnLean*.06);
