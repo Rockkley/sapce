@@ -30,6 +30,38 @@ jobs:
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Extract original game source for diagnosis
+        run: |
+          python3 - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+          assets = Path("app/src/main/assets")
+          encoded = "".join((assets / f"game-{i}.b64").read_text().strip() for i in range(5))
+          html = gzip.decompress(base64.b64decode(encoded)).decode("utf-8")
+          Path("game-source.html").write_text(html)
+          print(f"Extracted game source: {len(html)} characters")
+          terms = ["spawnBoss", "function draw", "drawBoss", "if (boss)", "hitstop", "createRadialGradient"]
+          for term in terms:
+              start = 0
+              count = 0
+              while True:
+                  pos = html.find(term, start)
+                  if pos < 0 or count >= 6:
+                      break
+                  print(f"\\n===== {term} occurrence {count + 1} at {pos} =====")
+                  print(html[max(0, pos - 650):min(len(html), pos + 1900)])
+                  start = pos + len(term)
+                  count += 1
+          PY
+
+      - name: Upload extracted game source
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-rift-game-source-diagnostic
+          path: game-source.html
+          if-no-files-found: error
+          retention-days: 2
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
