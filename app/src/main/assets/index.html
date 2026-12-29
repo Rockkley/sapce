@@ -766,6 +766,8 @@
 #hangar-modal .hangar-extra{gap:6px}.hangar-toolbar{flex-shrink:0}.hangar-tab-content{padding-bottom:8px}
 @media(max-width:720px){#start-screen .card.start-card{gap:10px;padding:15px;border-radius:20px}.start-art-panel{min-height:145px;border-radius:16px}.menu-ship-art{height:128px}.menu-ship{height:120px;width:min(64%,230px)}.menu-orbit{width:155px;height:52px}.orbit-b{width:205px;height:68px}#start-screen .cta,#start-screen .cta-sec{min-height:48px;font-size:10px;letter-spacing:.8px}#start-screen .start-footer{font-size:8px}}
 @media(max-height:500px){#start-screen .card.start-card{padding:10px;gap:7px}.start-art-panel{min-height:110px}.menu-ship-art{height:92px}.menu-ship{height:88px}#start-screen .cta,#start-screen .cta-sec{min-height:40px}#hangar-modal .card{gap:3px;padding:6px 10px}#hangar-modal .card>.badge{padding:3px 7px}}
+
+.audio-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 2px;padding:11px 12px;border:1px solid rgba(103,232,249,.2);border-radius:12px;background:rgba(8,24,44,.62)}.audio-options label{display:flex;align-items:center;gap:8px;color:#c9e7f3;font-size:10px;font-weight:900;letter-spacing:.8px;cursor:pointer}.audio-options input{width:18px;height:18px;accent-color:#22d3ee;flex-shrink:0}#pickup-missile-btn{position:fixed!important;z-index:10000!important;pointer-events:auto!important;touch-action:manipulation!important;}
 </style>
 </head>
 <body>
@@ -884,6 +886,10 @@
     <h1 style="font-size:23px;margin-bottom:14px;">ИГРА ПРИОСТАНОВЛЕНА</h1>
     <button id="btn-resume" class="cta" type="button">ПРОДОЛЖИТЬ</button>
     <button id="btn-pause-restart" class="cta-sec" type="button">НАЧАТЬ ЗАНОВО</button>
+    <div class="audio-options" aria-label="Настройки звука">
+      <label><input id="music-enabled" type="checkbox" checked> <span>МУЗЫКА</span></label>
+      <label><input id="sfx-enabled" type="checkbox" checked> <span>ЗВУКОВЫЕ ЭФФЕКТЫ</span></label>
+    </div>
     <button id="btn-pause-menu" class="cta-sec" type="button">В МЕНЮ</button>
   </div>
 </div>
@@ -1560,7 +1566,7 @@
 
   // ===== ADAPTIVE SYNTHWAVE AUDIO (Safe Web Audio API) =====
   const Sound = {
-    ctx: null, muted: false, musicTimer: null, step: 0,
+    ctx: null, musicEnabled: true, sfxEnabled: true, musicTimer: null, step: 0,
     init() {
       try {
         if (!this.ctx) {
@@ -1579,13 +1585,13 @@
       ];
       const tick = () => {
         try {
-          if (!this.muted && this.ctx && state === 'playing') {
+          if (this.musicEnabled && this.ctx && state === 'playing') {
             const sc = SCALES[(biomeIdx) % 3];
             const bass = sc[0] * (this.step % 8 < 4 ? 0.5 : (this.step % 8 < 6 ? 0.6 : 0.66));
-            this.tone(bass, 0.14, 'sawtooth', 0.02, bass * 0.96);
+            this.tone(bass, 0.14, 'sawtooth', 0.02, bass * 0.96, 'music');
             const arp = sc[(this.step * 2) % sc.length] * (this.step % 2 === 0 ? 2 : 3);
-            this.tone(arp, 0.08, 'triangle', 0.013);
-            if (this.step % 4 === 0) this.tone(108, 0.11, 'sine', 0.042, 36);
+            this.tone(arp, 0.08, 'triangle', 0.013, null, 'music');
+            if (this.step % 4 === 0) this.tone(108, 0.11, 'sine', 0.042, 36, 'music');
             this.step = (this.step + 1) % 16;
           }
         } catch (e) {}
@@ -1593,8 +1599,8 @@
       };
       tick();
     },
-    tone(freq, dur, type = 'sine', vol = 0.045, endFreq = null) {
-      if (this.muted || !this.ctx) return;
+    tone(freq, dur, type = 'sine', vol = 0.045, endFreq = null, channel = 'sfx') {
+      if ((channel === 'music' ? !this.musicEnabled : !this.sfxEnabled) || !this.ctx) return;
       try {
         const t = this.ctx.currentTime;
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
@@ -1626,7 +1632,7 @@
   const UPGRADES=[
     {id:'fan',icon:'🔫',tag:'ОРУЖИЕ',title:'Плазма-веер',desc:'Добавляет стволы и увеличивает залп. Максимум 5 уровней.',max:5,rank:p=>p.multishot-1,apply:p=>{p.multishot=Math.min(6,p.multishot+1);p.fireRate*=1.06;}},
     {id:'chain',icon:'⚡',tag:'ЭВОЛЮЦИЯ',title:'Цепная молния',desc:'Дуга перескакивает между врагами. Максимум 5 уровней.',max:5,rank:p=>p.lightningLvl,apply:p=>{p.lightningLvl=Math.min(5,p.lightningLvl+1);}},
-    {id:'missiles',icon:'🚀',tag:'ОРУЖИЕ',title:'Ракетный модуль',desc:'Усиливает автоматическую поддержку. Максимум 5 уровней; отдельные ракеты можно подбирать и запускать вручную.',max:5,rank:p=>p.missileLvl,apply:p=>{p.missileLvl=Math.min(5,p.missileLvl+1);}},
+    {id:'missiles',icon:'🚀',tag:'ОРУЖИЕ',title:'Ракетный модуль',desc:'Увеличивает урон ракет, найденных в боевых контейнерах. Каждая подобранная ракета запускается вручную отдельной кнопкой.',max:5,rank:p=>p.missileLvl,apply:p=>{p.missileLvl=Math.min(5,p.missileLvl+1);}},
     {id:'laser',icon:'🔦',tag:'ЛУЧ',title:'Квантовый лазер',desc:'Пробивает линию врагов. Максимум 5 уровней.',max:5,rank:p=>p.laserLvl,apply:p=>{p.laserLvl=Math.min(5,p.laserLvl+1);}},
     {id:'orbs',icon:'🛡️',tag:'ЗАЩИТА',title:'Орбитальные клинки',desc:'Добавляет вращающиеся клинки вокруг корабля. Максимум 6.',max:6,rank:p=>p.orbs,apply:p=>{p.orbs=Math.min(6,p.orbs+1);}},
     {id:'drone',icon:'🤖',tag:'СОЮЗНИК',title:'Боевой дрон',desc:'Автономный дрон атакует ближайшие цели. Максимум 4 уровня.',max:4,rank:p=>p.droneLvl,apply:p=>{p.droneLvl=Math.min(4,p.droneLvl+1);}},
@@ -1683,7 +1689,7 @@
       speed: 280 * spdMult, fireRate: 3.1 * (save.tree.arsenal2 ? 1.08 : 1) * (save.tree.arsenal3 ? 1.12 : 1), fireCd: 0, damage: 16 * dmgMult, multishot: 1,
       magnet: 115 * magMult, magnetLvl: 0, missileCharges: 0, orbs: 0,
       lightningLvl: 0, lightningCd: 1.4,
-      missileLvl: 0, missileCd: 2.0,
+      missileLvl: 0, missileCd: 0,
       laserLvl: 0, laserCd: 2.5,
       droneLvl: save.startDrone ? 1 : 0, droneCd: 0.7,
       dashWaveLvl: 0,
@@ -1862,10 +1868,17 @@
   document.getElementById('btn-pause-menu').addEventListener('click', goToMenu);
   document.getElementById('btn-resume').addEventListener('click', togglePause);
   document.getElementById('btn-pause').addEventListener('click', togglePause);
-  document.getElementById('btn-mute').addEventListener('click', e => {
-    Sound.init(); Sound.muted = !Sound.muted;
-    e.currentTarget.textContent = Sound.muted ? '🔇' : '🔊';
+  document.getElementById('btn-mute').addEventListener('click', () => {
+    const pause=document.getElementById('pause-screen');
+    if(state==='playing')togglePause();
+    pause.classList.add('show');
   });
+  const musicToggle=document.getElementById('music-enabled');
+  const sfxToggle=document.getElementById('sfx-enabled');
+  musicToggle.checked=Sound.musicEnabled;
+  sfxToggle.checked=Sound.sfxEnabled;
+  musicToggle.addEventListener('change',()=>{Sound.init();Sound.musicEnabled=musicToggle.checked;});
+  sfxToggle.addEventListener('change',()=>{Sound.init();Sound.sfxEnabled=sfxToggle.checked;});
 
   // ===== CONTROLS =====
   let joyId = null, joyBaseX = 0, joyBaseY = 0, joyX = 0, joyY = 0, joyActive = false;
@@ -1913,7 +1926,7 @@
   let missileButton=null;
   function refreshMissileButton(){if(!missileButton)return;const count=player?.missileCharges||0;missileButton.style.display=count>0&&state==='playing'?'flex':'none';missileButton.innerHTML='<span class="icon">🚀</span><span class="lbl">РАКЕТА ×'+count+'</span>';missileButton.setAttribute('aria-label','Запустить ракету. Зарядов: '+count);}
   function firePickupMissile(){if(state!=='playing'||!player||player.missileCharges<=0)return;const target=findNearestEnemy(player.x,player.y,900);if(!target){showRadio('НЕТ ЦЕЛИ В РАДИУСЕ РАКЕТЫ','#fbbf24');return;}const ang=Math.atan2(target.y-player.y,target.x-player.x);missiles.push({x:player.x,y:player.y,ang,spd:470,dmg:170+player.level*12,life:4.2,manual:true});player.missileCharges--;refreshMissileButton();Sound.missile();showRadio('РАКЕТА ЗАПУЩЕНА · ЦЕЛЬ ЗАХВАЧЕНА','#fbbf24');}
-  function ensureMissileButton(){if(missileButton)return;missileButton=document.createElement('button');missileButton.type='button';missileButton.id='pickup-missile-btn';missileButton.className='ability-slot-btn';missileButton.style.cssText='display:none;position:absolute;right:calc(18px + var(--sar));bottom:calc(120px + var(--sab));width:72px;height:62px;border-radius:16px;border-color:#fbbf24;background:linear-gradient(145deg,rgba(69,39,10,.98),rgba(20,13,5,.98));z-index:14;touch-action:manipulation;pointer-events:auto;align-items:center;justify-content:center;flex-direction:column;color:#fef3c7;';missileButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();firePickupMissile();},{passive:false});document.getElementById('hud').appendChild(missileButton);refreshMissileButton();}
+  function ensureMissileButton(){if(missileButton)return;missileButton=document.createElement('button');missileButton.type='button';missileButton.id='pickup-missile-btn';missileButton.className='ability-slot-btn';missileButton.style.cssText='display:none;position:fixed;right:calc(18px + var(--sar));bottom:calc(120px + var(--sab));width:72px;height:62px;border-radius:16px;border-color:#fbbf24;background:linear-gradient(145deg,rgba(69,39,10,.98),rgba(20,13,5,.98));z-index:14;touch-action:manipulation;pointer-events:auto;align-items:center;justify-content:center;flex-direction:column;color:#fef3c7;';missileButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();firePickupMissile();},{passive:false});document.body.appendChild(missileButton);refreshMissileButton();}
   ensureMissileButton();
 
   function triggerTeleport() {
@@ -2274,14 +2287,7 @@
       }
     }
 
-    if (player.missileLvl > 0) {
-      player.missileCd -= dt;
-      if (player.missileCd <= 0 && enemies.length > 0) {
-        missiles.push({ x: player.x, y: player.y, ang: Math.random() * Math.PI * 2, spd: 320, dmg: 32 + player.missileLvl * 14, life: 3.0 });
-        Sound.missile();
-        player.missileCd = Math.max(1.0, 2.6 - player.missileLvl * 0.28);
-      }
-    }
+    // Missile charges are launched only by the dedicated on-screen button.
 
     if (player.laserLvl > 0) {
       player.laserCd -= dt;
