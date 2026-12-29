@@ -3195,12 +3195,12 @@
     if(!perfPanel){
       perfPanel=document.createElement('div');perfPanel.id='boss-performance-panel';
       perfPanel.style.cssText='position:fixed;z-index:29;left:8px;bottom:8px;padding:5px 8px;border:1px solid rgba(103,232,249,.45);border-radius:7px;background:rgba(2,8,22,.86);color:#d8f7ff;font:10px/1.35 monospace;pointer-events:none;white-space:pre';
-      document.body.appendChild(perfPanel);
+      maxFrameGapMs=0;document.body.appendChild(perfPanel);
     }
     if(ts-perfWindowStart>=500){
       perfFps=Math.round(perfFrames*1000/(ts-perfWindowStart));perfFrames=0;perfWindowStart=ts;
     }
-    perfPanel.textContent='BOSS PERF  FPS '+perfFps+'  DPR '+DPR+'\\nUPDATE '+lastUpdateMs.toFixed(1)+'ms  DRAW '+lastRenderMs.toFixed(1)+'ms\\nFRAME GAP '+maxFrameGapMs.toFixed(0)+'ms  ENEMIES '+enemies.length;
+    perfPanel.textContent='BOSS PERF  FPS '+perfFps+'  DPR '+DPR+'\nUPDATE '+lastUpdateMs.toFixed(1)+'ms  DRAW '+lastRenderMs.toFixed(1)+'ms\nFRAME GAP '+maxFrameGapMs.toFixed(0)+'ms  ENEMIES '+enemies.length;
   }
   function loop(ts){
     const gap=ts-lastTs;maxFrameGapMs=Math.max(maxFrameGapMs,gap);lastTs=ts;perfFrames++;
