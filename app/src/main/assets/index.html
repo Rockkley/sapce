@@ -2189,11 +2189,11 @@
       let diff = targetAngle - player.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      player.angle+=diff*Math.min(1,dt*11);
-      const bankTarget=Math.max(-1,Math.min(1,diff*1.35));
-      player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*13));
+      player.angle+=diff*Math.min(1,dt*8.5);
+      const bankTarget=Math.max(-1,Math.min(1,diff*2.0));
+      player.bank+=(bankTarget-player.bank)*(1-Math.exp(-dt*10));
     } else {
-      player.bank+=(0-player.bank)*(1-Math.exp(-dt*7));
+      player.bank+=(0-player.bank)*(1-Math.exp(-dt*5.5));
     }
 
     for (let i=anomalies.length-1;i>=0;i--) {
@@ -2736,10 +2736,10 @@
       }
 
       if (player.invuln <= 0 || Math.floor(player.invuln * 18) % 2 === 0 || overdriveTimer > 0) {
-        ctx.save();const teleportProgress=teleportFx?Math.min(1,teleportFx.t/teleportFx.duration):1;const teleportScale=teleportFx?(teleportFx.switched?Math.max(.04,Math.min(1,(teleportProgress-.43)/.57)):Math.max(.04,1-teleportProgress/.43)):1;ctx.globalAlpha*=teleportFx?Math.min(1,teleportScale*1.35):1;ctx.translate(player.x,player.y);ctx.scale(teleportScale,teleportScale);ctx.rotate(player.angle+player.bank*.42);
+        ctx.save();const teleportProgress=teleportFx?Math.min(1,teleportFx.t/teleportFx.duration):1;const teleportScale=teleportFx?(teleportFx.switched?Math.max(.04,Math.min(1,(teleportProgress-.43)/.57)):Math.max(.04,1-teleportProgress/.43)):1;ctx.globalAlpha*=teleportFx?Math.min(1,teleportScale*1.35):1;ctx.translate(player.x,player.y);ctx.scale(teleportScale,teleportScale);ctx.rotate(player.angle+player.bank*.78);
         const turnLean=Math.abs(player.bank);
         ctx.transform(1,0,-player.bank*.10,1,0,0);
-        ctx.scale(1+turnLean*.035,1-turnLean*.06);
+        ctx.scale(1+turnLean*.055,1-turnLean*.09);
         if(turnLean>.07){
           // Banking is shown by the hull roll; no decorative side triangle.
         }
