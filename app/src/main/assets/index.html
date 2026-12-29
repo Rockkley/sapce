@@ -1219,6 +1219,7 @@
   refreshMenuBadges();
 
   function renderHangar() {
+    const oldContent=document.getElementById('hangar-tab-content');if(oldContent)hangarContentScroll=oldContent.scrollTop;
     refreshMenuBadges();
     const list = document.getElementById('hangar-list');
     list.innerHTML = '';
@@ -1242,6 +1243,7 @@
       list.appendChild(card);
     });
     renderMetaSystems();
+    const newContent=document.getElementById('hangar-tab-content');if(newContent)newContent.scrollTop=hangarContentScroll;
   }
 
   const TREE_NODES = [
@@ -1275,6 +1277,8 @@
   ];
   let selectedAbilitySlot = 1;
   let hangarNotice = '';
+  let activeHangarTab = 'special';
+  let hangarContentScroll = 0;
   function renderAbilityLoadout(root) {
     const catalog=root.querySelector('#ability-catalog');
     for(let slot=0;slot<2;slot++){
@@ -1355,11 +1359,11 @@
     const statsButton=document.createElement('button');statsButton.type='button';statsButton.className='hangar-stats-toggle';statsButton.textContent='ХАРАКТЕРИСТИКИ';
     const tabDefs=[['special','СПЕЦ. УМЕНИЯ'],['basic','БАЗОВЫЕ УЛУЧШЕНИЯ'],['appearance','ВНЕШНИЙ ВИД']],panels={};
     tabDefs.forEach(([id,label],index)=>{
-      const b=document.createElement('button');b.type='button';b.className='hangar-tab'+(index===0?' active':'');b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',index===0?'true':'false');
-      b.addEventListener('click',()=>{Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',active?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
-      tabs.appendChild(b);const panel=document.createElement('div');panel.className='hangar-tab-panel'+(index===0?' active':'');panel.dataset.tab=id;panels[id]=panel;tabContent.appendChild(panel);
+      const active=activeHangarTab===id;const b=document.createElement('button');b.type='button';b.className='hangar-tab'+(active?' active':'');b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',active?'true':'false');
+      b.addEventListener('click',()=>{activeHangarTab=id;hangarContentScroll=0;Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));tabs.querySelectorAll('.hangar-tab').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false');});statsPanel.classList.remove('active');tabContent.style.display='grid';tabs.style.display='grid';statsButton.textContent='ХАРАКТЕРИСТИКИ';});
+      tabs.appendChild(b);const panel=document.createElement('div');panel.className='hangar-tab-panel'+(active?' active':'');panel.dataset.tab=id;panels[id]=panel;tabContent.appendChild(panel);
     });
-    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);const feedback=document.createElement('div');feedback.className='hangar-feedback';feedback.id='hangar-feedback';feedback.textContent=hangarNotice||'Выберите слот и установите в него открытое умение.';host.append(toolbar,feedback,tabContent,statsPanel);
+    toolbar.appendChild(tabs);toolbar.appendChild(statsButton);const feedback=document.createElement('div');feedback.className='hangar-feedback';feedback.id='hangar-feedback';feedback.textContent=hangarNotice||'Выберите слот и установите в него открытое умение.';tabContent.scrollTop=hangarContentScroll;tabContent.addEventListener('scroll',()=>{hangarContentScroll=tabContent.scrollTop;},{passive:true});host.append(toolbar,feedback,tabContent,statsPanel);
     const makeSection=(parent,title,note)=>{const sec=document.createElement('section');sec.className='hangar-section';const h=document.createElement('h3');h.textContent=title;sec.appendChild(h);if(note){const p=document.createElement('p');p.className='hangar-note';p.textContent=note;sec.appendChild(p);}parent.appendChild(sec);return sec;};
     const buildTree=(parent,nodes,title,note)=>{
       if(!nodes.length)return;
