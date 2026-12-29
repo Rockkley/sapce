@@ -10,6 +10,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -49,6 +50,7 @@ public final class MainActivity extends Activity {
         gameView.setWebViewClient(new WebViewClient());
         gameView.setWebChromeClient(new WebChromeClient());
         setContentView(gameView);
+        gameView.addJavascriptInterface(new GameBridge(), "AndroidGame");
 
         try {
             String html = readBundledGame();
@@ -85,6 +87,14 @@ public final class MainActivity extends Activity {
             gameView.goBack();
         } else {
             super.onBackPressed();
+        }
+    }
+
+
+    private final class GameBridge {
+        @JavascriptInterface
+        public void exitApp() {
+            runOnUiThread(() -> finish());
         }
     }
 
