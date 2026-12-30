@@ -3083,8 +3083,8 @@
         if(!e.isBoss&&e.level>1){ctx.rotate(-e.angle);ctx.fillStyle='#f8fafc';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('УР.'+e.level,0,-e.r-9);}
         if(e.freezeTimer>0){ctx.strokeStyle='#bfdbfe';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r+10,0,Math.PI*2);ctx.stroke();}
         if (e.hitFlash > 0) ctx.drawImage(Sprites.flash, -30, -30);
-        ctx.restore();
         }
+        ctx.restore();
         if (spawning) {
           const pulse = 0.55 + 0.45 * Math.sin(tSec * 14);
           const ringR = e.r + 6 + (1 - e.spawnGrace / SPAWN_GRACE_SEC) * 4;
