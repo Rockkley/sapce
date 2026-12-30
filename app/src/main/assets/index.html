@@ -943,6 +943,8 @@
   #hangar-modal .card{height:96dvh;padding:8px 10px}.subpage-header{margin-bottom:10px}
 }
 
+button{touch-action:manipulation}
+@media (pointer:coarse){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 </head>
 <body>
@@ -2045,6 +2047,8 @@
   }
   function spawnPowerup(x, y) {
     const types = ['overdrive','nova','slow','magnet','heal','missile'];
+    const dup={overdrive:'overdrive',slow:'freeze',nova:'repulse'};
+    const pool=types.filter(t=>!save.equippedAbilities.includes(dup[t]));types.splice(0,types.length,...pool);
     powerups.push({ x, y, type: types[Math.floor(Math.random() * types.length)], life: 18, maxLife: 18, bob: Math.random() * 6 });
   }
 
@@ -2092,7 +2096,9 @@
     else if (state === 'paused') { state = 'playing'; document.getElementById('pause-screen').style.display = 'none'; }
   }
   function triggerGameOver() {
-    if(state!=='playing')return;clearInputState();state='gameover';Sound.hurt();
+    if(state!=='playing')return;
+    if(!player.revived){player.revived=true;player.hp=Math.round(player.maxHp*.35);player.invuln=3;shakeMag=18;updateHpUI();addRipple(player.x,player.y,'#f87171',260);showRadio('АВАРИЙНЫЙ РЕЗЕРВ: КОРАБЛЬ ВОССТАНОВЛЕН','#f87171');return;}
+    clearInputState();state='gameover';Sound.hurt();
     if (score > save.best) save.best = score;
     save.shards += runShards; persistSave();
     document.getElementById('go-score').textContent = score;
@@ -2337,6 +2343,20 @@
     enemies.push({x,y,type:t,r:d.r,hp,maxHp:hp,speed:d.speed*speedScale,xp:d.xp+enemyLevel*2,score:d.score+enemyLevel*3,color:d.color,dmg:Math.round(d.dmg*damageScale),level:enemyLevel,hitFlash:0,angle:0,spawnGrace:SPAWN_GRACE_SEC});
   }
 
+  function fx(id){let d=document.getElementById(id);if(!d){d=document.createElement('div');d.id=id;d.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4;background:'+(id==='boss-flash'?'radial-gradient(transparent 35%,#ff1744)':'#000');document.body.appendChild(d);}return d;}
+  let mapOn=false;const mapBtn=document.createElement('button'),mapCv=document.createElement('canvas');
+  mapBtn.textContent='КАРТА';mapBtn.style.cssText='position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;padding:8px 14px;background:#0b1225cc;color:#7dd3fc;border:1px solid #38bdf8;border-radius:8px;display:none';
+  mapCv.width=mapCv.height=220;mapCv.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;background:#020617dd;border:1px solid #38bdf8;display:none';
+  mapBtn.onclick=()=>{mapOn=!mapOn;};document.body.append(mapCv,mapBtn);
+  function drawOverlays(){
+    const on=state==='playing';fx('rift-dark').style.opacity=on&&teleportFx?.92*Math.sin(Math.PI*Math.min(1,teleportFx.t/teleportFx.duration)):0;
+    mapBtn.style.display=on?'block':'none';mapCv.style.display=on&&mapOn?'block':'none';
+    if(!on||!mapOn)return;const c=mapCv.getContext('2d');c.clearRect(0,0,220,220);
+    const dot=(o,col,r)=>{c.fillStyle=col;c.beginPath();c.arc(o.x/WORLD_W*220,o.y/WORLD_H*220,r,0,7);c.fill();};
+    anomalies.forEach(a=>dot(a,a.type==='radioactive'?'#84cc1688':'#a855f788',a.r/WORLD_W*220));
+    enemies.filter(e=>e.isBoss).forEach(e=>dot(e,'#ff3377',6));dot(player,'#38bdf8',4);
+  }
+
   function spawnBoss() {
     const b = currentBiome();
     const isSuper=sectorNum%6===0;
@@ -2360,7 +2380,8 @@
     if(isSuper){enemies=enemies.filter(e=>e.isBoss);enemyBullets=[];mines=[];telegraphs=[];shakeMag=8;hitstop=0;}
     const introGrace=3.5;
     enemies.push({x,y,type:b.bossType,bossId:b.id,name:label,isBoss:true,isSuperBoss:isSuper,level:Math.min(30,sectorNum),r:bossRadius,hp:baseHp,maxHp:baseHp,speed:isSuper?34:52+Math.min(48,sectorNum*6),xp:isSuper?1600:220,score:(isSuper?8000:500)*sectorNum,color:isSuper?'#f0abfc':b.accent,dmg:isSuper?36:24,hitFlash:0,angle:0,atkCd:introGrace+1.2,phase:1,dashTimer:0,spawnGrace:introGrace,spawnGraceMax:introGrace});
-    Sound.bossHorn();
+    Sound.bossHorn();shakeMag=14;addRipple(x,y,'#ffffff',320);
+    fx('boss-flash').animate([{opacity:0},{opacity:.55},{opacity:0},{opacity:.4},{opacity:0}],1400);
     addRipple(x,y,isSuper?'#f0abfc':b.accent,220);
     showRadio(isSuper?'ПРОТОКОЛ КАТАСТРОФЫ: КОЛОСС НУЛЕВОЙ ТОЧКИ ОБНАРУЖЕН':'ОБНАРУЖЕН БОСС «'+label+'»',isSuper?'#f0abfc':'#ff3377');
   }
@@ -2408,10 +2429,12 @@
     if (isBoss) {
       for (let i = 0; i < 6; i++) addGem(e.x + (Math.random() - 0.5) * 46, e.y + (Math.random() - 0.5) * 46, 40);
       spawnPowerup(e.x, e.y);
+      if(!hasActiveBoss()){telegraphs=[];enemyBullets=[];mines=[];beams=[];}
       advanceSector();
       const hazardTypes=['magnetic','radioactive','temporal'];
       const hazardType=hazardTypes[(sectorNum+e.bossId)%hazardTypes.length];
       anomalies.push({x:e.x,y:e.y,r:hazardType==='magnetic'?245:190+Math.min(55,sectorNum*4),type:hazardType,life:hazardType==='magnetic'?32:24+Math.min(18,sectorNum*2),maxLife:42,tick:0,phase:Math.random()*Math.PI*2});
+      if(hazardType!=='radioactive')anomalies.push({x:e.x+380,y:e.y,r:200,type:'radioactive',life:28,maxLife:42,tick:0,phase:0});
       showRadio(hazardType==='magnetic'?'ОСТАТОЧНОЕ ПОЛЕ: ГРАВИТАЦИОННАЯ ВОРОНКА — УДЕРЖИВАЕТ КОРАБЛЬ И СТЯГИВАЕТ ОСКОЛКИ':hazardType==='radioactive'?'ОСТАТОЧНОЕ ПОЛЕ: РАДИОАКТИВНОЕ ЗАГРЯЗНЕНИЕ — НАНОСИТ ПЕРИОДИЧЕСКИЙ УРОН':'ОСТАТОЧНОЕ ПОЛЕ: ИСКАЖЕНИЕ ВРЕМЕНИ — СИЛЬНО ЗАМЕДЛЯЕТ ДВИЖЕНИЕ','#f59e0b');
     } else {
       addGem(e.x, e.y, e.xp);
@@ -2532,7 +2555,7 @@
       const dx=an.x-player.x,dy=an.y-player.y,d=Math.hypot(dx,dy);
       if(d<an.r){
         if(!an.type&&d>10){player.vx+=(dx/d)*140*dt;player.vy+=(dy/d)*140*dt;}
-        else if(an.type==='magnetic'&&d>10){const proximity=1-d/an.r,strength=620+Math.max(0,proximity)*720;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;player.vx=Math.max(-430,Math.min(430,player.vx));player.vy=Math.max(-430,Math.min(430,player.vy));}
+        else if(an.type==='magnetic'&&d>10){const proximity=1-d/an.r,strength=620+Math.max(0,proximity)*720;player.x+=(dx/d)*(130+Math.max(0,proximity)*170)*dt;player.y+=(dy/d)*(130+Math.max(0,proximity)*170)*dt;player.vx+=(dx/d)*strength*dt;player.vy+=(dy/d)*strength*dt;player.vx=Math.max(-430,Math.min(430,player.vx));player.vy=Math.max(-430,Math.min(430,player.vy));}
         else if(an.type==='radioactive'&&an.tick<=0&&player.invuln<=0){player.hp=Math.max(0,player.hp-3);an.tick=.8;updateHpUI();if(player.hp<=0){triggerGameOver();return;}}
         else if(an.type==='temporal'){player.vx*=Math.max(.78,1-dt*2.2);player.vy*=Math.max(.78,1-dt*2.2);}
       }
@@ -2635,15 +2658,20 @@
     }
 
     spawnTimer -= wDt;
-    if (spawnTimer <= 0 && enemies.length < 48 && !hasActiveBoss()) {
+    if (spawnTimer <= 0 && enemies.length < (hasActiveBoss()?12:48)) {
       spawnEnemy();
       if (timeSec > 25 && Math.random() < 0.45) spawnEnemy();
-      spawnTimer = Math.max(0.42, 1.38 - timeSec * 0.004);
+      spawnTimer = Math.max(0.42, 1.38 - timeSec * 0.004) * (hasActiveBoss()?2.2:1);
     }
 
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+      b.age=(b.age||0)+dt;
+      if(b.age>0.3&&player.invuln<=0&&Math.hypot(b.x-player.x,b.y-player.y)<player.r+4){
+        bullets.splice(i,1);player.hp-=6;player.invuln=0.5;updateHpUI();Sound.hurt();
+        if(player.hp<=0){triggerGameOver();return;}continue;
+      }
       if (b.life <= 0 || covers.some(c => Math.hypot(b.x - c.x, b.y - c.y) < c.r)) {
         if (b.life > 0) spawnBurst(b.x, b.y, '#ffaa22', 3, 90);
         bullets.splice(i, 1); continue;
@@ -3198,6 +3226,7 @@
     const updateStart=performance.now();
     try{if(state==='playing')update(dt);}catch(e){reportRuntimeFault('UPDATE',e);}
     lastUpdateMs=performance.now()-updateStart;
+    drawOverlays();
     const bossActive=state==='playing'&&enemies.some(e=>e.isBoss);
     const renderInterval=state==='playing'?(bossActive?1000/30:0):(state==='paused'?1000/20:1000/30);
     if(renderInterval===0||ts-lastRenderTs>=renderInterval){
